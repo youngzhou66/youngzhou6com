@@ -85,13 +85,19 @@ Write-Host ("  wrangler {0}" -f (& node $wrangler --version))
 # ---------- 1. 登录 ----------
 Step '登录 Cloudflare'
 
-$credFile = Join-Path $env:USERPROFILE '.wrangler\config\default.toml'
+# wrangler 4 把凭据存在 %APPDATA%\xdg.config\.wrangler\config\default.toml，
+# 不是老的 ~\.wrangler\...；而且未登录时 whoami 的退出码也是 0，
+# 所以只能靠 whoami 的输出文本来判断。
+$credFile = Join-Path $env:APPDATA 'xdg.config\.wrangler\config\default.toml'
 
 function Test-LoggedIn {
-  if (-not (Test-Path $credFile)) { return $false }
-
   $who = Invoke-Wrangler -Arguments @('whoami') -Quiet
-  return ($who.Output -notmatch 'not authenticated')
+
+  if ($who.Output -match 'not authenticated') { return $false }
+  if ($who.Output -match 'You are logged in') { return $true }
+
+  # 输出格式万一变了，退回看凭据文件是否非空
+  return (Test-Path $credFile) -and ((Get-Item $credFile).Length -gt 0)
 }
 
 if (-not (Test-LoggedIn)) {
