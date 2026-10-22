@@ -157,6 +157,11 @@ const server = http.createServer(async (req, res) => {
         return sendJson(res, 200, { ok: true, match: normalized });
       }
 
+      if (pathname === '/api/shutdown' && req.method === 'POST') {
+        sendJson(res, 200, { ok: true });
+        setTimeout(() => process.exit(0), 300);
+        return;
+      }
       if (pathname === '/api/upload' && req.method === 'POST') {
         const body = await readBody(req);
         if (!body?.match) throw new Error('缺少 match 数据');
@@ -189,7 +194,8 @@ server.listen(PORT, HOST, () => {
   const url = `http://${HOST}:${PORT}`;
   console.log(`\n  Match uploader is running\n  ${url}\n`);
   console.log(`  config file: ${configPath()}`);
-  console.log('  Keep the LOL client logged in, then click "Read recent matches" in the page.\n');
+  console.log('  Keep the LOL client logged in, then click Read recent matches in the page.');
+  console.log('  Press the Quit button in the page when you are done.\n');
 
   if (readConfig().autoOpen) {
     exec(`start "" "${url}"`);

@@ -260,4 +260,17 @@ $('#close-preview').addEventListener('click', () => {
   state.current = null;
 });
 
+$('#quit').addEventListener('click', async () => {
+  if (!window.confirm('退出工具后需要重新双击启动才能再用，确定退出吗？')) return;
+
+  try {
+    await fetch('/api/shutdown', { method: 'POST' });
+  } catch {
+    // 服务已经退出也算成功
+  }
+
+  document.body.innerHTML =
+    '<main class="shell"><div class="byebye">工具已退出，可以直接关掉这个页面了。</div></main>';
+});
+
 loadStatus();
