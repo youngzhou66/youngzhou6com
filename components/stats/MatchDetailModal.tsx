@@ -416,7 +416,7 @@ export default function MatchDetailModal({
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-4" style={{ background: "rgba(3,10,18,.72)" }}
       onClick={onClose}
     >
       <div

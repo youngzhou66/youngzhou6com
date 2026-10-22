@@ -73,7 +73,7 @@ function PlayerCard({ row, rank }: { row: Row; rank: number }) {
   const rankColor = RANK_COLOR[rank - 1] ?? 'var(--hex-muted)';
 
   return (
-    <div className="hex-card p-3">
+    <div className="hex-card p-3.5">
       <div className="flex items-start justify-between gap-2">
         <div className="flex min-w-0 items-center gap-2">
           <span
@@ -211,7 +211,7 @@ function RankTable({ rows }: { rows: Row[] }) {
                 style={{ borderColor: 'rgba(200,155,60,.1)' }}
               >
                 <td
-                  className="py-1.5 pl-1"
+                  className="py-2 pl-1"
                   style={{ color: RANK_COLOR[index] ?? 'var(--hex-muted)' }}
                 >
                   {index + 1}
@@ -315,7 +315,7 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
       try {
         const [stats, recent] = await Promise.all([
           fetchPlayerStats(),
-          fetchRecentMatches(10),
+          fetchRecentMatches(20),
         ]);
 
         if (cancelled) return;
