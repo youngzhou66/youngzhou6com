@@ -96,13 +96,13 @@ npx wrangler deploy
 成功后会输出一个地址，类似：
 
 ```
-https://lol-stats-api.youngzhou66.workers.dev
+https://stats-api.youngzhou6.space
 ```
 
 验证：
 
 ```powershell
-curl https://lol-stats-api.youngzhou66.workers.dev/api/health
+curl https://stats-api.youngzhou6.space/api/health
 ```
 
 返回 `{"ok":true,"service":"lol-stats-api"}` 就通了。
@@ -119,7 +119,7 @@ curl https://lol-stats-api.youngzhou66.workers.dev/api/health
 2. **Settings** → **Environment variables**
 3. 添加一条：
    - Name：`NEXT_PUBLIC_STATS_API_BASE`
-   - Value：`https://lol-stats-api.youngzhou66.workers.dev`（换成你自己的）
+   - Value：`https://stats-api.youngzhou6.space`（换成你自己的）
 4. 保存后 **重新部署一次**（Deployments → Retry deployment，或重新 push 代码）
 
 > 为什么必须重新部署：`NEXT_PUBLIC_` 开头的变量是打包时写进 JS 的，
@@ -128,7 +128,7 @@ curl https://lol-stats-api.youngzhou66.workers.dev/api/health
 本地开发也一样，在项目根目录建 `.env.local`：
 
 ```
-NEXT_PUBLIC_STATS_API_BASE=https://lol-stats-api.youngzhou66.workers.dev
+NEXT_PUBLIC_STATS_API_BASE=https://stats-api.youngzhou6.space
 ```
 
 ---
@@ -154,7 +154,7 @@ cd tools\lol-uploader
 
 双击 `start.cmd`（或 `node src/server.mjs`），浏览器打开 `http://127.0.0.1:8787`，然后：
 
-1. 「后端地址」填 `https://lol-stats-api.youngzhou66.workers.dev`
+1. 「后端地址」填 `https://stats-api.youngzhou6.space`
 2. 「上传密钥」填第 4 步设的那串
 3. 点保存
 4. 打开英雄联盟客户端并登录
@@ -164,7 +164,7 @@ cd tools\lol-uploader
 
 ## 9. 可选：给后端绑个好记的域名
 
-默认的 `xxx.workers.dev` 在国内访问不算快，可以绑到自己的域名上：
+默认的 `xxx.workers.dev` 在国内**经常连不上**（浏览器会直接报 `Failed to fetch`），所以本项目已经绑到自己的域名上：
 
 1. 域名必须已经托管在同一个 Cloudflare 账号下（`youngzhou6.space` 应该已经是了）
 2. Dashboard → **Workers & Pages** → 选你的 Worker → **Settings** → **Domains & Routes**

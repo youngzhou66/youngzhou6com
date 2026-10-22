@@ -22,14 +22,14 @@ npx wrangler d1 execute lol-stats --remote --file=./db/schema.sql
 # 5. 设置上传密钥（自己随便定一串，本地工具要用同一个）
 npx wrangler secret put UPLOAD_KEY
 
-# 6. 部署，输出里会给你一个 https://xxx.workers.dev 域名
+# 6. 部署，输出里会给你一个 https://xxx.workers.dev 域名（国内建议再绑自定义域名）
 npx wrangler deploy
 ```
 
 验证：
 
 ```bash
-curl https://lol-stats-api.<你的子域>.workers.dev/api/health
+curl https://stats-api.youngzhou6.space/api/health
 # -> {"ok":true,"service":"lol-stats-api"}
 ```
 

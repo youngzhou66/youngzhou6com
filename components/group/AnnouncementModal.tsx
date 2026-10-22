@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v1.81 · 2026-10-21
+                  当前版本 v1.8.1-flash（测试版） · 2026-10-22
                 </p>
               </div>
               <button
@@ -45,9 +45,49 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.07] p-4">
+                <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
+                  🧪 v1.8.1-flash · 2026-10-22
+                  <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1.5 py-0.5 text-[10px] font-normal">
+                    测试版
+                  </span>
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    新增<span className="text-white">「内战战绩」</span>：在「分组与英雄设置」
+                    上方，默认收起，展开才加载数据，不挡分组流程
+                  </li>
+                  <li>
+                    <span className="text-white">选手看板</span>：评分 / 胜率 / KDA / 补刀卡片，
+                    按评分自动排名；带可排序排行榜（按评分 / 胜率 / KDA / CS 每分钟）
+                  </li>
+                  <li>
+                    <span className="text-white">战绩看板</span>：对局按时间倒序，点任意一局看详情
+                  </li>
+                  <li>
+                    对局详情：蓝红双方分区、<span className="text-white">装备</span>、
+                    <span className="text-white">符文</span>、<span className="text-white">BAN</span>、
+                    MVP / SVP、表现徽章（三杀 / 四杀 / 五杀 / 超神 / 一血）、
+                    全场第一（伤害 / 承伤 / 经济 / 补刀 / 击杀）
+                  </li>
+                  <li>
+                    数据来自本地<span className="text-white">上传工具</span>（只读英雄联盟客户端战绩，
+                    不碰游戏），一局只需一个人传，重复上传自动去重
+                  </li>
+                  <li>
+                    视觉换成<span className="text-white">海克斯风</span>（深底 + 金 / 青），
+                    卡片每页 12 位、排行榜每页 20 名、对局每页 20 局
+                  </li>
+                  <li>
+                    <span className="text-amber-300">这是测试版本</span>：功能与样式还会继续迭代，
+                    发现数据不对或样式问题直接群里说
+                  </li>
+                </ul>
+              </div>
+
               <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
                 <div className="text-sm font-bold text-cyan-300">
-                  🆕 v1.81 · 2026-10-21
+                  v1.81 · 2026-10-21
                 </div>
                 <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
                   <li>
