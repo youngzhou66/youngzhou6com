@@ -308,3 +308,83 @@ a {
     background: linear-gradient(90deg, var(--hex-gold), #e8c87a);
   }
 }
+
+/* 对局详情里用到的紧凑行 / 位置标签（照参考站的比例做） */
+@layer components {
+  .hex-pos {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 2px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .hex-pos-top {
+    background: rgba(205, 109, 55, 0.15);
+    color: #cd6d37;
+    border: 1px solid rgba(205, 109, 55, 0.3);
+  }
+
+  .hex-pos-jungle {
+    background: rgba(10, 200, 185, 0.15);
+    color: #0ac8b9;
+    border: 1px solid rgba(10, 200, 185, 0.3);
+  }
+
+  .hex-pos-mid {
+    background: rgba(155, 125, 204, 0.15);
+    color: #9b7dcc;
+    border: 1px solid rgba(155, 125, 204, 0.3);
+  }
+
+  .hex-pos-bottom {
+    background: rgba(232, 64, 87, 0.15);
+    color: #e84057;
+    border: 1px solid rgba(232, 64, 87, 0.3);
+  }
+
+  .hex-pos-support {
+    background: rgba(0, 191, 255, 0.15);
+    color: #00bfff;
+    border: 1px solid rgba(0, 191, 255, 0.3);
+  }
+
+  .hex-side-blue {
+    background: linear-gradient(90deg, rgba(0, 191, 255, 0.1), rgba(0, 191, 255, 0.01));
+    border-left: 2px solid rgba(0, 191, 255, 0.6);
+  }
+
+  .hex-side-red {
+    background: linear-gradient(90deg, rgba(232, 64, 87, 0.1), rgba(232, 64, 87, 0.01));
+    border-left: 2px solid rgba(232, 64, 87, 0.6);
+  }
+
+  .hex-row {
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+    transition: background 0.12s ease;
+  }
+
+  .hex-row:hover {
+    background: rgba(200, 155, 60, 0.06);
+  }
+
+  .hex-badge {
+    display: inline-block;
+    padding: 0 4px;
+    font-size: 9px;
+    font-weight: 700;
+    line-height: 14px;
+    letter-spacing: 0.04em;
+  }
+
+  .hex-badge-mvp {
+    color: #06121a;
+    background: #c89b3c;
+  }
+
+  .hex-badge-svp {
+    color: #06121a;
+    background: #0ac8b9;
+  }
+}

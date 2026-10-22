@@ -1,7 +1,8 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { fetchMatchDetail, type MatchDetail, type MatchParticipant } from '@/lib/stats/api';
+import { scorePlayer } from '@/lib/stats/score';
 
 /** 英雄头像：CommunityDragon 支持数字 ID */
 function championIcon(id: number): string {
@@ -35,20 +36,14 @@ function spellIcon(id: number, patch: string): string {
   return `https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${name}.png`;
 }
 
-const POSITION_LABEL: Record<string, string> = {
-  TOP: '上',
-  JUNGLE: '野',
-  MID: '中',
-  BOTTOM: '下',
-  UTILITY: '辅',
-};
-
-const POSITION_COLOR: Record<string, string> = {
-  TOP: '#CD6D37',
-  JUNGLE: '#0AC8B9',
-  MID: '#9B7DCC',
-  BOTTOM: '#E84057',
-  UTILITY: '#00BFFF',
+const POSITION: Record<string, { label: string; className: string }> = {
+  TOP: { label: '上', className: 'hex-pos hex-pos-top' },
+  JUNGLE: { label: '野', className: 'hex-pos hex-pos-jungle' },
+  MID: { label: '中', className: 'hex-pos hex-pos-mid' },
+  MIDDLE: { label: '中', className: 'hex-pos hex-pos-mid' },
+  BOTTOM: { label: '下', className: 'hex-pos hex-pos-bottom' },
+  UTILITY: { label: '辅', className: 'hex-pos hex-pos-support' },
+  SUPPORT: { label: '辅', className: 'hex-pos hex-pos-support' },
 };
 
 function parseIds(json: string | null): number[] {
@@ -56,95 +51,171 @@ function parseIds(json: string | null): number[] {
 
   try {
     const value = JSON.parse(json);
-    return Array.isArray(value) ? value.filter((item) => typeof item === 'number' && item > 0) : [];
+    return Array.isArray(value)
+      ? value.filter((item) => typeof item === 'number' && item > 0)
+      : [];
   } catch {
     return [];
   }
 }
 
-function money(value: number): string {
-  return `${(value / 10000).toFixed(1)}w`;
+function concise(value: number): string {
+  if (value >= 10000) return `${(value / 10000).toFixed(1)}w`;
+  if (value >= 1000) return `${(value / 1000).toFixed(1)}k`;
+
+  return String(value);
 }
 
-function damage(value: number): string {
-  return value >= 10000 ? `${Math.round(value / 10000)}w` : String(value);
+interface Row extends MatchParticipant {
+  items: number[];
+  spells: number[];
+  /** 单场评分（0~100），按与选手评分同一套公式，胜率项用本场胜负 */
+  gameScore: number;
 }
 
-function PlayerRow({ player, patch }: { player: MatchParticipant; patch: string }) {
-  const items = parseIds(player.items_json);
-  const spells = parseIds(player.spells_json);
-  const position = player.position ?? '';
-  const posColor = POSITION_COLOR[position] ?? 'var(--hex-text-dim)';
+function toRow(player: MatchParticipant, durationSec: number): Row {
+  const minutes = Math.max(durationSec / 60, 1);
+  const kda =
+    (player.kills + player.assists) / (player.deaths === 0 ? 1 : player.deaths);
 
+  const score = scorePlayer({
+    winRate: player.win ? 1 : 0,
+    avgKda: kda,
+    avgCsPerMin: player.cs / minutes,
+    avgDamage: player.damage_to_champions,
+    avgVision: player.vision_score,
+  });
+
+  return {
+    ...player,
+    items: parseIds(player.items_json),
+    spells: parseIds(player.spells_json),
+    gameScore: score.total,
+  };
+}
+
+function TeamBlock({
+  rows,
+  label,
+  side,
+  won,
+  patch,
+  teamKills,
+  teamDeaths,
+  teamAssists,
+  mvpName,
+  svpName,
+}: {
+  rows: Row[];
+  label: string;
+  side: 'blue' | 'red';
+  won: boolean;
+  patch: string;
+  teamKills: number;
+  teamDeaths: number;
+  teamAssists: number;
+  mvpName: string | null;
+  svpName: string | null;
+}) {
   return (
-    <div
-      className="flex items-center gap-2 border-b py-1.5"
-      style={{ borderColor: 'rgba(255,255,255,.05)' }}
-    >
-      <span
-        className="hex-tech w-4 shrink-0 text-center text-[11px]"
-        style={{ color: posColor }}
-        title={position}
+    <section className={`${side === 'blue' ? 'hex-side-blue' : 'hex-side-red'}`}>
+      <header
+        className="flex items-center justify-between px-3 py-1.5"
+        style={{ borderBottom: '1px solid rgba(255,255,255,.06)' }}
       >
-        {POSITION_LABEL[position] ?? '?'}
-      </span>
+        <div className="flex items-center gap-2">
+          <span
+            className="hex-tech text-xs font-semibold uppercase tracking-wider"
+            style={{ color: side === 'blue' ? '#00BFFF' : '#E84057' }}
+          >
+            {label}
+          </span>
+          <span
+            className="hex-tech border px-1.5 text-[10px] leading-4"
+            style={{
+              color: won ? 'var(--hex-teal)' : 'var(--hex-crimson)',
+              borderColor: won ? 'rgba(10,200,185,.45)' : 'rgba(232,64,87,.45)',
+            }}
+          >
+            {won ? '胜利' : '失败'}
+          </span>
+        </div>
+        <span className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
+          {teamKills} / {teamDeaths} / {teamAssists}
+        </span>
+      </header>
 
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={championIcon(player.champion_id ?? 0)}
-        alt={player.champion_name ?? ''}
-        loading="lazy"
-        className="h-7 w-7 shrink-0 rounded-full border"
-        style={{ borderColor: posColor }}
-      />
+      {rows.map((row) => {
+        const position = POSITION[row.position ?? ''] ?? {
+          label: '?',
+          className: 'hex-pos',
+        };
+        const isMvp = mvpName === row.player_name;
+        const isSvp = svpName === row.player_name;
 
-      <div className="flex min-w-0 shrink-0 items-center gap-1">
-        {spells.map((id) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={id}
-            src={spellIcon(id, patch)}
-            alt=""
-            loading="lazy"
-            className="h-4 w-4 rounded-sm"
-          />
-        ))}
-      </div>
+        return (
+          <div key={`${row.summoner_name}-${row.position}`} className="hex-row flex items-center gap-2 px-3 py-1.5">
+            <span className={position.className}>{position.label}</span>
 
-      <div className="min-w-0 flex-1 truncate text-xs" style={{ color: 'var(--hex-text)' }}>
-        {player.player_name}
-      </div>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={championIcon(row.champion_id ?? 0)}
+              alt={row.champion_name ?? ''}
+              loading="lazy"
+              className="h-8 w-8 shrink-0 rounded-full border"
+              style={{ borderColor: 'rgba(200,155,60,.25)' }}
+            />
 
-      <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
-        {items.slice(0, 7).map((id, index) => (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img
-            key={`${id}-${index}`}
-            src={itemIcon(id)}
-            alt=""
-            loading="lazy"
-            className="h-5 w-5 rounded-sm border"
-            style={{ borderColor: 'rgba(200,155,60,.25)' }}
-          />
-        ))}
-      </div>
+            <div className="flex shrink-0 flex-col gap-0.5">
+              {row.spells.slice(0, 2).map((id) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={id}
+                  src={spellIcon(id, patch)}
+                  alt=""
+                  loading="lazy"
+                  className="h-4 w-4 rounded-sm"
+                />
+              ))}
+            </div>
 
-      <div className="hex-tech shrink-0 text-right text-[11px]" style={{ width: '64px', color: 'var(--hex-text)' }}>
-        {player.kills}/{player.deaths}/{player.assists}
-      </div>
-      <div className="hex-tech hidden shrink-0 text-right text-[11px] sm:block" style={{ width: '40px', color: 'var(--hex-text-dim)' }}>
-        {player.cs}
-      </div>
-      <div className="hex-tech hidden shrink-0 text-right text-[11px] md:block" style={{ width: '46px', color: 'var(--hex-gold)' }}>
-        {money(player.gold)}
-      </div>
-      <div className="hex-tech hidden shrink-0 text-right text-[11px] md:block" style={{ width: '58px', color: 'var(--hex-teal)' }}>
-        伤{damage(player.damage_to_champions)}
-      </div>
-      <div className="hex-tech hidden shrink-0 text-right text-[11px] lg:block" style={{ width: '58px', color: 'var(--hex-crimson)' }}>
-        承{damage(player.damage_taken)}
-      </div>
-    </div>
+            <div className="min-w-0 flex-1">
+              <div className="flex items-center gap-1.5">
+                <span className="truncate text-xs" style={{ color: 'var(--hex-gold-bright)' }}>
+                  {row.player_name}
+                </span>
+                {isMvp && <span className="hex-badge hex-badge-mvp">MVP</span>}
+                {isSvp && <span className="hex-badge hex-badge-svp">SVP</span>}
+              </div>
+              <div className="hex-tech mt-0.5 flex items-center gap-2 text-[11px]">
+                <span style={{ color: 'var(--hex-text)' }}>
+                  {row.kills}/{row.deaths}/{row.assists}
+                </span>
+                <span style={{ color: 'var(--hex-gold)' }}>{row.gameScore.toFixed(1)}</span>
+                <span style={{ color: 'var(--hex-text-dim)' }}>金{concise(row.gold)}</span>
+                <span style={{ color: 'var(--hex-teal)' }}>伤{concise(row.damage_to_champions)}</span>
+                <span style={{ color: 'var(--hex-crimson)' }}>承{concise(row.damage_taken)}</span>
+                <span style={{ color: 'var(--hex-text-dim)' }}>刀{row.cs}</span>
+              </div>
+            </div>
+
+            <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
+              {row.items.slice(0, 7).map((id, index) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={`${id}-${index}`}
+                  src={itemIcon(id)}
+                  alt=""
+                  loading="lazy"
+                  className="h-6 w-6 rounded-sm border"
+                  style={{ borderColor: 'rgba(200,155,60,.22)' }}
+                />
+              ))}
+            </div>
+          </div>
+        );
+      })}
+    </section>
   );
 }
 
@@ -183,105 +254,106 @@ export default function MatchDetailModal({
     return () => window.removeEventListener('keydown', onKey);
   }, [onClose]);
 
-  const blue = (detail?.participants ?? []).filter((player) => player.team_id === 100);
-  const red = (detail?.participants ?? []).filter((player) => player.team_id === 200);
+  const model = useMemo(() => {
+    if (!detail) return null;
 
-  const teamKills = (list: MatchParticipant[]) =>
-    list.reduce((sum, player) => sum + player.kills, 0);
+    const duration = detail.match.duration_sec;
+    const rows = detail.participants.map((player) => toRow(player, duration));
+    const blue = rows.filter((row) => row.team_id === 100);
+    const red = rows.filter((row) => row.team_id === 200);
 
-  const patch = detail?.match.patch ?? '';
+    const totals = (list: Row[]) => ({
+      kills: list.reduce((sum, row) => sum + row.kills, 0),
+      deaths: list.reduce((sum, row) => sum + row.deaths, 0),
+      assists: list.reduce((sum, row) => sum + row.assists, 0),
+    });
+
+    const bestOf = (list: Row[]) =>
+      list.length === 0
+        ? null
+        : list.reduce((best, row) => (row.gameScore > best.gameScore ? row : best));
+
+    const mvp = bestOf(blue);
+    const svp = bestOf(red);
+
+    return {
+      blue,
+      red,
+      blueTotals: totals(blue),
+      redTotals: totals(red),
+      mvpName: mvp?.player_name ?? null,
+      svpName: svp?.player_name ?? null,
+      blueWon: detail.match.winning_team === 100,
+    };
+  }, [detail]);
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/75 p-4 backdrop-blur-sm"
+      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
-      <div
-        className="hex-panel my-8 w-full max-w-4xl"
-        onClick={(event) => event.stopPropagation()}
-      >
+      <div className="hex-panel my-6 w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
         <div
-          className="flex items-center justify-between border-b px-4 py-2.5"
-          style={{ borderColor: 'rgba(200,155,60,.2)' }}
+          className="flex items-center justify-between border-b px-3 py-2"
+          style={{ borderColor: 'rgba(200,155,60,.22)' }}
         >
           <div className="hex-title text-sm">
             {detail
-              ? `${detail.match.mode || '自定义'} · ${new Date(detail.match.played_at).toLocaleString('zh-CN')}`
+              ? `召唤师峡谷（自定义） · ${new Date(detail.match.played_at).toLocaleString('zh-CN')}`
               : '对局详情'}
           </div>
           <button
             onClick={onClose}
-            className="hex-tech px-2 text-sm"
+            className="hex-tech px-2 text-base leading-none"
             style={{ color: 'var(--hex-text-dim)' }}
           >
             ✕
           </button>
         </div>
 
-        <div className="p-3">
+        <div className="p-2">
           {error && (
-            <p className="hex-tech text-xs" style={{ color: 'var(--hex-crimson)' }}>
+            <p className="hex-tech p-3 text-xs" style={{ color: 'var(--hex-crimson)' }}>
               {error}
             </p>
           )}
 
           {!detail && !error && (
-            <p className="hex-tech text-xs" style={{ color: 'var(--hex-text-dim)' }}>
+            <p className="hex-tech p-3 text-xs" style={{ color: 'var(--hex-text-dim)' }}>
               正在读取对局…
             </p>
           )}
 
-          {detail && (
-            <div className="space-y-3">
-              {[
-                { list: blue, teamId: 100, label: '蓝色方', color: '#00BFFF' },
-                { list: red, teamId: 200, label: '红色方', color: '#E84057' },
-              ].map(({ list, teamId, label, color }) => {
-                const won = detail.match.winning_team === teamId;
+          {detail && model && (
+            <div className="space-y-2">
+              <TeamBlock
+                rows={model.blue}
+                label="蓝色方"
+                side="blue"
+                won={model.blueWon}
+                patch={detail.match.patch ?? ''}
+                teamKills={model.blueTotals.kills}
+                teamDeaths={model.blueTotals.deaths}
+                teamAssists={model.blueTotals.assists}
+                mvpName={model.mvpName}
+                svpName={model.svpName}
+              />
 
-                return (
-                  <div key={teamId}>
-                    <div
-                      className="flex items-center justify-between border-b pb-1"
-                      style={{ borderColor: `${color}55` }}
-                    >
-                      <span className="hex-tech flex items-center gap-2 text-xs" style={{ color }}>
-                        <span className="h-2 w-2" style={{ background: color }} />
-                        {label}
-                        <span
-                          className="border px-1 text-[10px]"
-                          style={{
-                            color: won ? 'var(--hex-teal)' : 'var(--hex-crimson)',
-                            borderColor: won ? 'rgba(10,200,185,.4)' : 'rgba(232,64,87,.4)',
-                          }}
-                        >
-                          {won ? '胜利' : '失败'}
-                        </span>
-                      </span>
-                      <span className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
-                        {teamKills(list)} 击杀 · {detail.match.duration_sec >= 0
-                          ? `${Math.floor(detail.match.duration_sec / 60)}:${String(
-                              detail.match.duration_sec % 60
-                            ).padStart(2, '0')}`
-                          : ''}
-                      </span>
-                    </div>
+              <TeamBlock
+                rows={model.red}
+                label="红色方"
+                side="red"
+                won={!model.blueWon}
+                patch={detail.match.patch ?? ''}
+                teamKills={model.redTotals.kills}
+                teamDeaths={model.redTotals.deaths}
+                teamAssists={model.redTotals.assists}
+                mvpName={model.mvpName}
+                svpName={model.svpName}
+              />
 
-                    <div>
-                      {list.map((player) => (
-                        <PlayerRow
-                          key={`${player.summoner_name}-${player.position}`}
-                          player={player}
-                          patch={patch}
-                        />
-                      ))}
-                    </div>
-                  </div>
-                );
-              })}
-
-              <p className="hex-tech text-[10px]" style={{ color: 'var(--hex-muted)' }}>
-                头像 / 装备来自 CommunityDragon 与腾讯 CDN，技能图标来自 Data Dragon
+              <p className="hex-tech px-2 pb-1 text-[10px]" style={{ color: 'var(--hex-muted)' }}>
+                MVP 取胜方单场评分最高，SVP 取败方最高；评分为本场数据代入同一套公式得出
               </p>
             </div>
           )}
