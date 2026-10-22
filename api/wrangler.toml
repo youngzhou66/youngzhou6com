@@ -16,3 +16,8 @@ ALLOWED_ORIGINS = "https://youngzhou6.space,http://localhost:3000,http://127.0.0
 
 # 上传用的共享密钥请用 secret 设置，不要写在这里：
 #   npx wrangler secret put UPLOAD_KEY
+
+# 自定义域名（workers.dev 在国内经常连不上，换成自己域名走 Cloudflare CDN）
+[[routes]]
+pattern = "stats-api.youngzhou6.space"
+custom_domain = true

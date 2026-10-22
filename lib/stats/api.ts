@@ -73,6 +73,53 @@ export async function fetchPlayerStats(): Promise<PlayerStatsResponse> {
   };
 }
 
+export interface MatchDetailRow {
+  id: string;
+  queue_id: number;
+  mode: string | null;
+  patch: string | null;
+  played_at: string;
+  duration_sec: number;
+  winning_team: number;
+}
+
+export interface MatchParticipant {
+  summoner_name: string;
+  player_name: string;
+  team_id: number;
+  position: string | null;
+  champion_id: number | null;
+  champion_name: string | null;
+  win: number;
+  kills: number;
+  deaths: number;
+  assists: number;
+  cs: number;
+  gold: number;
+  damage_to_champions: number;
+  damage_taken: number;
+  vision_score: number;
+  wards_placed: number;
+  wards_killed: number;
+  items_json: string | null;
+  spells_json: string | null;
+}
+
+export interface MatchDetail {
+  match: MatchDetailRow;
+  participants: MatchParticipant[];
+}
+
+export async function fetchMatchDetail(id: string): Promise<MatchDetail> {
+  const data = await requestJson<{
+    ok: boolean;
+    match: MatchDetailRow;
+    participants: MatchParticipant[];
+  }>(`/api/matches/${encodeURIComponent(id)}`);
+
+  return { match: data.match, participants: data.participants ?? [] };
+}
+
 export async function fetchRecentMatches(limit = 20): Promise<MatchSummary[]> {
   const data = await requestJson<{ ok: boolean; matches: MatchSummary[] }>(
     `/api/matches?limit=${limit}`

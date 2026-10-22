@@ -196,3 +196,115 @@ a {
     scroll-behavior: auto !important;
   }
 }
+
+/* ---------------------------------------------------------------
+ * 海克斯（Hextech）风格 —— 赛事数据面板用
+ * 取自英雄联盟官方视觉：深黑底 + 金 #C89B3C + 青 #0AC8B9 + 切角
+ * ------------------------------------------------------------- */
+:root {
+  --hex-abyss: #010a13;
+  --hex-deep: #0a1428;
+  --hex-card: #1e2328;
+  --hex-gold: #c89b3c;
+  --hex-gold-bright: #f0e6d2;
+  --hex-teal: #0ac8b9;
+  --hex-crimson: #e84057;
+  --hex-text: #c4b99a;
+  --hex-text-dim: #8c8778;
+  --hex-muted: #6b675e;
+  --hex-line: rgba(200, 155, 60, 0.18);
+  --hex-line-strong: rgba(200, 155, 60, 0.38);
+  --hex-bevel: polygon(
+    0 0,
+    calc(100% - 10px) 0,
+    100% 10px,
+    100% 100%,
+    10px 100%,
+    0 calc(100% - 10px)
+  );
+}
+
+@layer components {
+  .hex-panel {
+    background:
+      linear-gradient(180deg, rgba(30, 35, 40, 0.94), rgba(10, 20, 40, 0.94));
+    border: 1px solid var(--hex-line);
+    clip-path: var(--hex-bevel);
+    box-shadow:
+      inset 0 1px 0 rgba(240, 230, 210, 0.06),
+      0 20px 44px -30px #000;
+  }
+
+  .hex-card {
+    background: linear-gradient(180deg, rgba(30, 35, 40, 0.9), rgba(10, 20, 40, 0.86));
+    border: 1px solid var(--hex-line);
+    clip-path: polygon(
+      0 0,
+      calc(100% - 8px) 0,
+      100% 8px,
+      100% 100%,
+      8px 100%,
+      0 calc(100% - 8px)
+    );
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hex-card:hover {
+    border-color: var(--hex-line-strong);
+  }
+
+  .hex-title {
+    font-family: 'ZCOOL QingKe HuangYou', var(--font-sans, system-ui), sans-serif;
+    letter-spacing: 0.06em;
+    color: var(--hex-gold-bright);
+  }
+
+  .hex-tech {
+    font-family: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.02em;
+  }
+
+  .hex-label {
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--hex-muted);
+  }
+
+  .hex-divider {
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(200, 155, 60, 0.45),
+      transparent
+    );
+  }
+
+  .hex-tab {
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--hex-text-dim);
+    border: 1px solid transparent;
+    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+  }
+
+  .hex-tab-active {
+    color: var(--hex-gold-bright);
+    background: rgba(200, 155, 60, 0.12);
+    border-color: var(--hex-line-strong);
+  }
+
+  .hex-bar {
+    height: 4px;
+    background: rgba(200, 155, 60, 0.12);
+    overflow: hidden;
+  }
+
+  .hex-bar > span {
+    display: block;
+    height: 100%;
+    background: linear-gradient(90deg, var(--hex-gold), #e8c87a);
+  }
+}

@@ -9,38 +9,22 @@ import {
   type PlayerStat,
 } from '@/lib/stats/api';
 import { scorePlayer, type Grade, type ScoreBreakdown } from '@/lib/stats/score';
+import MatchDetailModal from '@/components/stats/MatchDetailModal';
 
 type Row = PlayerStat & { score: ScoreBreakdown };
 type SortKey = 'score' | 'winRate' | 'kda' | 'cs';
 type Tab = 'players' | 'matches';
 
-const GRADE_STYLE: Record<Grade, { text: string; ring: string; chip: string }> = {
-  S: {
-    text: 'text-amber-300',
-    ring: 'ring-amber-300/50',
-    chip: 'bg-amber-400/15 text-amber-300 border-amber-300/40',
-  },
-  A: {
-    text: 'text-cyan-300',
-    ring: 'ring-cyan-300/50',
-    chip: 'bg-cyan-400/15 text-cyan-300 border-cyan-300/40',
-  },
-  B: {
-    text: 'text-emerald-300',
-    ring: 'ring-emerald-300/40',
-    chip: 'bg-emerald-400/15 text-emerald-300 border-emerald-300/40',
-  },
-  C: {
-    text: 'text-slate-300',
-    ring: 'ring-slate-300/30',
-    chip: 'bg-slate-400/15 text-slate-300 border-slate-300/30',
-  },
-  D: {
-    text: 'text-rose-300',
-    ring: 'ring-rose-300/40',
-    chip: 'bg-rose-400/15 text-rose-300 border-rose-300/40',
-  },
+/** 海克斯风配色（取自英雄联盟官方视觉） */
+const GRADE_COLOR: Record<Grade, string> = {
+  S: '#C89B3C',
+  A: '#0AC8B9',
+  B: '#A09B8C',
+  C: '#8C8778',
+  D: '#E84057',
 };
+
+const RANK_COLOR = ['#C89B3C', '#A09B8C', '#CD6D37'];
 
 const SORT_LABEL: Record<SortKey, string> = {
   score: '评分',
@@ -73,93 +57,91 @@ function withScore(player: PlayerStat): Row {
   };
 }
 
-function PlayerCard({ row, rank, compact }: { row: Row; rank: number; compact: boolean }) {
-  const style = GRADE_STYLE[row.score.grade];
-
+function StatCell({ label, value }: { label: string; value: string }) {
   return (
-    <div
-      className={`rounded-xl border border-white/10 bg-white/[0.03] ${compact ? 'p-3' : 'p-4'}`}
-    >
-      <div className="flex items-start justify-between gap-2">
-        <div className="flex min-w-0 items-center gap-2">
-          <div
-            className={`flex ${compact ? 'h-8 w-8 text-sm' : 'h-11 w-11 text-lg'} items-center justify-center rounded-full bg-white/[0.06] font-semibold text-white ring-2 ${style.ring}`}
-          >
-            {row.playerName.slice(0, 1).toUpperCase()}
-          </div>
-          <div className="min-w-0">
-            <div
-              className={`truncate font-semibold text-white ${compact ? 'text-sm' : ''}`}
-            >
-              {row.playerName}
-            </div>
-            <div className="mt-0.5 text-[11px] text-gray-500">
-              第 {rank} 名 · {row.games} 场
-            </div>
-          </div>
-        </div>
-        <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-bold ${style.chip}`}>
-          {row.score.grade}
-        </span>
+    <div>
+      <div className="hex-label">{label}</div>
+      <div className="hex-tech mt-0.5 text-sm" style={{ color: 'var(--hex-text)' }}>
+        {value}
       </div>
-
-      <div className={`tnum flex items-end gap-2 ${compact ? 'mt-2' : 'mt-4'}`}>
-        <span className={`font-bold ${style.text} ${compact ? 'text-2xl' : 'text-3xl'}`}>
-          {row.score.total.toFixed(1)}
-        </span>
-        <span className="pb-1 text-[11px] text-gray-500">评分</span>
-      </div>
-
-      <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-white/10">
-        <div
-          className="h-full rounded-full bg-gradient-to-r from-cyan-400 to-amber-300"
-          style={{ width: `${Math.min(row.score.total, 100)}%` }}
-        />
-      </div>
-
-      <dl
-        className={`tnum mt-3 grid grid-cols-2 gap-x-3 ${compact ? 'gap-y-1.5 text-[11px]' : 'gap-y-2 text-xs'}`}
-      >
-        <div>
-          <dt className="text-gray-500">胜率</dt>
-          <dd className="mt-0.5 font-medium text-white">{percent(row.winRate)}</dd>
-        </div>
-        <div>
-          <dt className="text-gray-500">战绩</dt>
-          <dd className="mt-0.5 font-medium text-white">
-            <span className="text-emerald-300">{row.wins}</span>
-            <span className="text-gray-600"> / </span>
-            <span className="text-rose-300">{row.losses}</span>
-          </dd>
-        </div>
-        <div>
-          <dt className="text-gray-500">KDA</dt>
-          <dd className="mt-0.5 font-medium text-white">{row.avgKda.toFixed(2)}</dd>
-        </div>
-        <div>
-          <dt className="text-gray-500">CS/分</dt>
-          <dd className="mt-0.5 font-medium text-white">{row.avgCsPerMin.toFixed(1)}</dd>
-        </div>
-        {!compact && (
-          <>
-            <div>
-              <dt className="text-gray-500">场均伤害</dt>
-              <dd className="mt-0.5 font-medium text-white">
-                {Math.round(row.avgDamage).toLocaleString('zh-CN')}
-              </dd>
-            </div>
-            <div>
-              <dt className="text-gray-500">场均视野</dt>
-              <dd className="mt-0.5 font-medium text-white">{row.avgVision.toFixed(0)}</dd>
-            </div>
-          </>
-        )}
-      </dl>
     </div>
   );
 }
 
-function RankTable({ rows, compact }: { rows: Row[]; compact: boolean }) {
+function PlayerCard({ row, rank }: { row: Row; rank: number }) {
+  const gradeColor = GRADE_COLOR[row.score.grade];
+  const rankColor = RANK_COLOR[rank - 1] ?? 'var(--hex-muted)';
+
+  return (
+    <div className="hex-card p-3">
+      <div className="flex items-start justify-between gap-2">
+        <div className="flex min-w-0 items-center gap-2">
+          <span
+            className="hex-tech shrink-0 text-lg font-semibold leading-none"
+            style={{ color: rankColor }}
+          >
+            {String(rank).padStart(2, '0')}
+          </span>
+          <div className="min-w-0">
+            <div
+              className="truncate text-sm font-semibold"
+              style={{ color: 'var(--hex-gold-bright)' }}
+            >
+              {row.playerName}
+            </div>
+            <div className="hex-label mt-0.5">{row.games} 场</div>
+          </div>
+        </div>
+
+        <span
+          className="hex-tech shrink-0 border px-1.5 py-0.5 text-[11px] font-bold leading-none"
+          style={{ color: gradeColor, borderColor: `${gradeColor}66` }}
+        >
+          {row.score.grade}
+        </span>
+      </div>
+
+      <div className="mt-3 flex items-end justify-between gap-2">
+        <div>
+          <div className="hex-label">评分</div>
+          <div
+            className="hex-tech text-3xl font-bold leading-none"
+            style={{ color: 'var(--hex-gold-bright)' }}
+          >
+            {row.score.total.toFixed(1)}
+          </div>
+        </div>
+        <div className="text-right">
+          <div className="hex-label">胜率</div>
+          <div
+            className="hex-tech text-xl font-semibold leading-none"
+            style={{ color: 'var(--hex-teal)' }}
+          >
+            {percent(row.winRate)}
+          </div>
+        </div>
+      </div>
+
+      <div className="hex-bar mt-2">
+        <span style={{ width: `${Math.min(row.score.total, 100)}%` }} />
+      </div>
+
+      <div
+        className="mt-3 grid grid-cols-3 gap-2 border-t pt-2"
+        style={{ borderColor: 'rgba(200,155,60,.12)' }}
+      >
+        <StatCell label="KDA" value={row.avgKda.toFixed(2)} />
+        <StatCell label="CS/分" value={row.avgCsPerMin.toFixed(1)} />
+        <StatCell
+          label="伤害"
+          value={`${Math.round(row.avgDamage / 1000)}k`}
+        />
+      </div>
+    </div>
+  );
+}
+
+function RankTable({ rows }: { rows: Row[] }) {
   const [sortKey, setSortKey] = useState<SortKey>('score');
 
   const sorted = useMemo(() => {
@@ -184,17 +166,19 @@ function RankTable({ rows, compact }: { rows: Row[]; compact: boolean }) {
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-        <h3 className="text-xs font-semibold text-gray-400">排行榜</h3>
+        <h3 className="hex-label">排行榜</h3>
         <div className="flex gap-1">
           {(Object.keys(SORT_LABEL) as SortKey[]).map((key) => (
             <button
               key={key}
               onClick={() => setSortKey(key)}
-              className={`rounded-md px-2 py-0.5 text-[11px] transition-colors ${
-                sortKey === key
-                  ? 'bg-cyan-400/20 text-cyan-200'
-                  : 'text-gray-500 hover:text-gray-300'
+              className={`hex-tech border px-2 py-0.5 text-[11px] transition-colors ${
+                sortKey === key ? 'hex-tab-active' : ''
               }`}
+              style={{
+                borderColor: sortKey === key ? undefined : 'transparent',
+                color: sortKey === key ? undefined : 'var(--hex-muted)',
+              }}
             >
               按{SORT_LABEL[key]}
             </button>
@@ -203,37 +187,64 @@ function RankTable({ rows, compact }: { rows: Row[]; compact: boolean }) {
       </div>
 
       <div className="overflow-x-auto">
-        <table className={`w-full border-collapse ${compact ? 'text-xs' : 'text-sm'}`}>
+        <table className="w-full border-collapse text-xs">
           <thead>
-            <tr className="text-left text-[11px] text-gray-500">
-              <th className="py-1.5 pl-1">#</th>
-              <th className="py-1.5">选手</th>
-              <th className="py-1.5">评分</th>
-              <th className="py-1.5">场次</th>
-              <th className="py-1.5">胜负</th>
-              <th className="py-1.5">胜率</th>
-              <th className="py-1.5">KDA</th>
-              <th className="py-1.5 pr-1">CS/分</th>
+            <tr
+              className="hex-label border-b text-left"
+              style={{ borderColor: 'rgba(200,155,60,.28)' }}
+            >
+              <th className="py-1.5 pl-1 font-normal">#</th>
+              <th className="py-1.5 font-normal">选手</th>
+              <th className="py-1.5 font-normal">评分</th>
+              <th className="py-1.5 font-normal">场次</th>
+              <th className="py-1.5 font-normal">胜负</th>
+              <th className="py-1.5 font-normal">胜率</th>
+              <th className="py-1.5 font-normal">KDA</th>
+              <th className="py-1.5 pr-1 font-normal">CS/分</th>
             </tr>
           </thead>
-          <tbody className="tnum">
+          <tbody className="hex-tech">
             {sorted.map((row, index) => (
-              <tr key={row.playerName} className="border-t border-white/[0.07]">
-                <td className="py-1.5 pl-1 text-gray-600">{index + 1}</td>
-                <td className="py-1.5 font-medium text-white">{row.playerName}</td>
-                <td className={`py-1.5 font-semibold ${GRADE_STYLE[row.score.grade].text}`}>
+              <tr
+                key={row.playerName}
+                className="border-b transition-colors hover:bg-[rgba(200,155,60,.05)]"
+                style={{ borderColor: 'rgba(200,155,60,.1)' }}
+              >
+                <td
+                  className="py-1.5 pl-1"
+                  style={{ color: RANK_COLOR[index] ?? 'var(--hex-muted)' }}
+                >
+                  {index + 1}
+                </td>
+                <td className="py-1.5" style={{ color: 'var(--hex-gold-bright)' }}>
+                  {row.playerName}
+                </td>
+                <td
+                  className="py-1.5 font-semibold"
+                  style={{ color: GRADE_COLOR[row.score.grade] }}
+                >
                   {row.score.total.toFixed(1)}
-                  <span className="ml-1 text-[10px] text-gray-500">{row.score.grade}</span>
+                  <span className="ml-1 text-[10px]" style={{ color: 'var(--hex-muted)' }}>
+                    {row.score.grade}
+                  </span>
                 </td>
-                <td className="py-1.5 text-gray-300">{row.games}</td>
-                <td className="py-1.5 text-gray-400">
-                  <span className="text-emerald-300">{row.wins}</span>
-                  {' / '}
-                  <span className="text-rose-300">{row.losses}</span>
+                <td className="py-1.5" style={{ color: 'var(--hex-text)' }}>
+                  {row.games}
                 </td>
-                <td className="py-1.5 text-cyan-300">{percent(row.winRate)}</td>
-                <td className="py-1.5 text-gray-300">{row.avgKda.toFixed(2)}</td>
-                <td className="py-1.5 pr-1 text-gray-400">{row.avgCsPerMin.toFixed(1)}</td>
+                <td className="py-1.5">
+                  <span style={{ color: 'var(--hex-teal)' }}>{row.wins}</span>
+                  <span style={{ color: 'var(--hex-muted)' }}> / </span>
+                  <span style={{ color: 'var(--hex-crimson)' }}>{row.losses}</span>
+                </td>
+                <td className="py-1.5" style={{ color: 'var(--hex-teal)' }}>
+                  {percent(row.winRate)}
+                </td>
+                <td className="py-1.5" style={{ color: 'var(--hex-text)' }}>
+                  {row.avgKda.toFixed(2)}
+                </td>
+                <td className="py-1.5 pr-1" style={{ color: 'var(--hex-text)' }}>
+                  {row.avgCsPerMin.toFixed(1)}
+                </td>
               </tr>
             ))}
           </tbody>
@@ -243,15 +254,23 @@ function RankTable({ rows, compact }: { rows: Row[]; compact: boolean }) {
   );
 }
 
-function RecentMatches({ matches, compact }: { matches: MatchSummary[]; compact: boolean }) {
+function RecentMatches({
+  matches,
+  onSelect,
+}: {
+  matches: MatchSummary[];
+  onSelect: (id: string) => void;
+}) {
   return (
-    <ul className={`tnum divide-y divide-white/[0.07] ${compact ? 'text-xs' : 'text-sm'}`}>
+    <ul>
       {matches.map((match) => (
         <li
           key={match.id}
-          className="flex flex-wrap items-center justify-between gap-2 py-2"
+          onClick={() => onSelect(match.id)}
+          className="flex cursor-pointer flex-wrap items-center justify-between gap-2 border-b py-2 transition-colors hover:bg-[rgba(200,155,60,.06)]"
+          style={{ borderColor: 'rgba(200,155,60,.1)' }}
         >
-          <span className="text-gray-300">
+          <span className="hex-tech text-xs" style={{ color: 'var(--hex-text)' }}>
             {new Date(match.played_at).toLocaleString('zh-CN', {
               month: '2-digit',
               day: '2-digit',
@@ -259,7 +278,7 @@ function RecentMatches({ matches, compact }: { matches: MatchSummary[]; compact:
               minute: '2-digit',
             })}
           </span>
-          <span className="text-gray-500">
+          <span className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
             {match.mode || '自定义'} · {duration(match.duration_sec)} · {match.player_count} 人
             {match.patch ? ` · ${match.patch}` : ''}
           </span>
@@ -282,6 +301,7 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('players');
+  const [detailId, setDetailId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!statsApiConfigured) {
@@ -317,94 +337,88 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
 
   const rows = useMemo(() => players.map(withScore), [players]);
 
-  const summary = useMemo(() => {
-    if (rows.length === 0) return null;
-
-    const bestWin = [...rows].sort((a, b) => b.winRate - a.winRate)[0];
-    const bestScore = [...rows].sort((a, b) => b.score.total - a.score.total)[0];
-
-    return { bestWin, bestScore };
-  }, [rows]);
-
   if (!statsApiConfigured) {
     return (
-      <p className="text-xs text-gray-500">
-        战绩后端还没配置（构建时需设置 NEXT_PUBLIC_STATS_API_BASE），详见
-        docs/CLOUDFLARE-SETUP.md
+      <p className="hex-tech text-xs" style={{ color: 'var(--hex-text-dim)' }}>
+        战绩后端还没配置（构建时需设置 NEXT_PUBLIC_STATS_API_BASE）
       </p>
     );
   }
 
   if (loading) {
-    return <p className="text-xs text-gray-500">正在读取战绩…</p>;
+    return (
+      <p className="hex-tech text-xs" style={{ color: 'var(--hex-text-dim)' }}>
+        正在读取战绩…
+      </p>
+    );
   }
 
   if (error) {
-    return <p className="text-xs text-rose-300">加载失败：{error}</p>;
+    return (
+      <p className="hex-tech text-xs" style={{ color: 'var(--hex-crimson)' }}>
+        加载失败：{error}
+      </p>
+    );
   }
 
   if (totalMatches === 0) {
     return (
-      <p className="text-xs text-gray-500">
-        还没有战绩数据。用 tools/lol-uploader 上传一局后就会出现在这里。
+      <p className="hex-tech text-xs" style={{ color: 'var(--hex-text-dim)' }}>
+        还没有战绩数据。用本地工具上传一局后就会出现在这里。
       </p>
     );
   }
 
   return (
     <div>
-      {!compact && summary && (
-        <p className="mb-3 text-xs text-gray-400">
-          共 {totalMatches} 局 · {rows.length} 位选手 · 最高胜率{' '}
-          <span className="text-cyan-300">
-            {summary.bestWin.playerName} {percent(summary.bestWin.winRate)}
-          </span>{' '}
-          · 最高评分 <span className="text-amber-300">{summary.bestScore.playerName}</span>
-        </p>
-      )}
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <div className="flex gap-1">
+          <button
+            onClick={() => setTab('players')}
+            className={`hex-tab hex-tech border ${tab === 'players' ? 'hex-tab-active' : ''}`}
+            style={{ borderColor: tab === 'players' ? undefined : 'rgba(200,155,60,.18)' }}
+          >
+            选手看板 <span style={{ color: 'var(--hex-muted)' }}>{rows.length}</span>
+          </button>
+          <button
+            onClick={() => setTab('matches')}
+            className={`hex-tab hex-tech border ${tab === 'matches' ? 'hex-tab-active' : ''}`}
+            style={{ borderColor: tab === 'matches' ? undefined : 'rgba(200,155,60,.18)' }}
+          >
+            战绩看板 <span style={{ color: 'var(--hex-muted)' }}>{totalMatches}</span>
+          </button>
+        </div>
 
-      <div className="mb-3 inline-flex gap-1 rounded-lg bg-black/30 p-1">
-        <button
-          onClick={() => setTab('players')}
-          className={`rounded-md px-3 py-1 text-xs transition-colors ${
-            tab === 'players' ? 'bg-cyan-400/20 text-cyan-200' : 'text-gray-400 hover:text-gray-200'
-          }`}
-        >
-          选手看板（{rows.length}）
-        </button>
-        <button
-          onClick={() => setTab('matches')}
-          className={`rounded-md px-3 py-1 text-xs transition-colors ${
-            tab === 'matches'
-              ? 'bg-cyan-400/20 text-cyan-200'
-              : 'text-gray-400 hover:text-gray-200'
-          }`}
-        >
-          战绩看板（{totalMatches}）
-        </button>
+        <div className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
+          共 {totalMatches} 局 · {rows.length} 位选手
+        </div>
       </div>
+
+      <div className="hex-divider mb-3" />
 
       {tab === 'players' ? (
         <div className="space-y-3">
-          <div
-            className={`grid gap-2 ${compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3'}`}
-          >
+          <div className={`grid gap-2.5 ${compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`}>
             {rows.map((row, index) => (
-              <PlayerCard key={row.playerName} row={row} rank={index + 1} compact={compact} />
+              <PlayerCard key={row.playerName} row={row} rank={index + 1} />
             ))}
           </div>
 
-          <RankTable rows={rows} compact={compact} />
+          <RankTable rows={rows} />
         </div>
       ) : (
         <div className="space-y-3">
-          <RecentMatches matches={matches} compact={compact} />
-          <p className="text-[11px] leading-relaxed text-gray-500">
-            评分算法：胜率 35 + KDA 25 + 补刀（CS/分）15 + 对英雄伤害 15 + 视野 10；
-            各项有满分线（KDA 5、CS 8/分、伤害 2.5 万、视野 40），超过按满分算。
+          <RecentMatches matches={matches} onSelect={setDetailId} />
+          <p className="hex-tech text-[11px] leading-relaxed" style={{ color: 'var(--hex-muted)' }}>
+            评分 = 胜率 35 + KDA 25 + 补刀 15 + 伤害 15 + 视野 10；各项有满分线
+            （KDA 5、CS 8/分、伤害 2.5 万、视野 40），超过按满分算。
             等级：S ≥ 75、A ≥ 65、B ≥ 55、C ≥ 45。
           </p>
         </div>
+      )}
+
+      {detailId && (
+        <MatchDetailModal matchId={detailId} onClose={() => setDetailId(null)} />
       )}
     </div>
   );
