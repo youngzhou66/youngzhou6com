@@ -5,65 +5,127 @@
 #
 # 会在需要你操作的地方停下来：登录授权（浏览器点一下）、输入上传密钥。
 # 其余（建库、填 database_id、建表、部署）自动完成。
-# 任何一步失败都可以按 docs/CLOUDFLARE-SETUP.md 里的命令手动补。
+# 全程日志写到 api/setup.log，出问题把它发出来即可。
 
-$ErrorActionPreference = 'Stop'
+# ---- 控制台编码：中文 Windows 下避免乱码 ----
+try {
+  [Console]::OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+  $OutputEncoding = New-Object System.Text.UTF8Encoding($false)
+} catch {
+  # 个别受限环境不允许改控制台编码，忽略即可
+}
+
+# ---- 关键：不要把原生程序的 stderr 当成致命错误 ----
+# wrangler 在"未登录"等情况下会把提示写到 stderr，
+# 如果这里用 'Stop'，PowerShell 会直接终止脚本，根本走不到后面的步骤。
+$ErrorActionPreference = 'Continue'
+
 Set-Location -Path $PSScriptRoot
 
-function Step($text) {
-  Write-Host ""
-  Write-Host "=== $text ===" -ForegroundColor Cyan
-}
-
-function Fail($text) {
-  Write-Host "  ✗ $text" -ForegroundColor Red
-  exit 1
-}
-
-# ---------- 0. 环境检查 ----------
-Step '0/6 环境检查'
-
-$node = Get-Command node -ErrorAction SilentlyContinue
-if (-not $node) { Fail '没有找到 node，请先安装 Node.js 18+：https://nodejs.org' }
-Write-Host ("  node {0}" -f (& node -v))
-
-if (-not (Test-Path 'node_modules\wrangler\bin\wrangler.js')) {
-  Write-Host '  正在安装依赖（首次约 30~50MB）…'
-  & npm install --no-audit --no-fund --legacy-peer-deps
-  if ($LASTEXITCODE -ne 0) { Fail 'npm install 失败' }
+$logPath = Join-Path $PSScriptRoot 'setup.log'
+try {
+  Start-Transcript -Path $logPath -Force | Out-Null
+} catch {
+  Write-Host '（无法写日志文件，继续执行）' -ForegroundColor DarkYellow
 }
 
 $wrangler = Join-Path $PSScriptRoot 'node_modules\wrangler\bin\wrangler.js'
+$stepNo = 0
+
+function Step($text) {
+  $script:stepNo++
+  Write-Host ''
+  Write-Host ("=== [{0}] {1} ===" -f $script:stepNo, $text) -ForegroundColor Cyan
+}
+
+function Fail($text) {
+  Write-Host ''
+  Write-Host ("  ✗ 失败：{0}" -f $text) -ForegroundColor Red
+  Write-Host ("  日志已保存：{0}" -f $logPath) -ForegroundColor Yellow
+  Write-Host '  可以把这份日志发给开发者排查。' -ForegroundColor Yellow
+  try { Stop-Transcript | Out-Null } catch { }
+  exit 1
+}
+
+# 调用 wrangler，统一处理退出码与输出
+function Invoke-Wrangler {
+  param(
+    [string[]]$Arguments,
+    [switch]$Quiet
+  )
+
+  $output = (& node $wrangler @Arguments 2>&1 | Out-String)
+  $code = $LASTEXITCODE
+
+  if (-not $Quiet -and $output.Trim()) {
+    Write-Host $output.TrimEnd()
+  }
+
+  return [pscustomobject]@{ Code = $code; Output = $output }
+}
+
+# ---------- 0. 环境检查 ----------
+Step '环境检查'
+
+$node = Get-Command node -ErrorAction SilentlyContinue
+if (-not $node) {
+  Fail '没有找到 node，请先安装 Node.js 18+：https://nodejs.org'
+}
+Write-Host ("  node {0}" -f (& node -v))
+
+if (-not (Test-Path $wrangler)) {
+  Write-Host '  正在安装依赖（首次约 30~50MB，请耐心等）…'
+  & npm install --no-audit --no-fund --legacy-peer-deps
+  if ($LASTEXITCODE -ne 0) {
+    Fail 'npm install 失败（检查网络，或手动在 api 目录执行 npm install）'
+  }
+}
 Write-Host ("  wrangler {0}" -f (& node $wrangler --version))
 
 # ---------- 1. 登录 ----------
-Step '1/6 登录 Cloudflare'
+Step '登录 Cloudflare'
 
-& node $wrangler whoami *> $null
-if ($LASTEXITCODE -ne 0) {
-  Write-Host '  需要登录：即将打开浏览器，点 Allow 授权' -ForegroundColor Yellow
-  & node $wrangler login
-  if ($LASTEXITCODE -ne 0) { Fail '登录失败' }
-} else {
-  Write-Host '  已登录'
+$whoami = Invoke-Wrangler -Arguments @('whoami') -Quiet
+
+# 注意：wrangler 4 在"未登录"时退出码也是 0，只能看输出和凭据文件
+$credFile = Join-Path $env:USERPROFILE '.wrangler\config\default.toml'
+$notLoggedIn = ($whoami.Output -match 'not authenticated') -or (-not (Test-Path $credFile))
+
+if ($notLoggedIn) {
+  Write-Host '  尚未登录。接下来会打开浏览器，请在网页里点 "Allow" 授权。' -ForegroundColor Yellow
+  Write-Host '  如果浏览器没自动打开，脚本会打印一个链接，手动复制到浏览器。' -ForegroundColor DarkGray
+
+  $login = Invoke-Wrangler -Arguments @('login')
+  if ($login.Code -ne 0) {
+    Fail '登录失败（浏览器里没有完成授权？）'
+  }
+
+  if (-not (Test-Path $credFile)) {
+    Fail '浏览器授权没有完成写入凭据，请重试。也可以手动执行：npx wrangler login'
+  }
 }
+Write-Host '  已登录' -ForegroundColor Green
 
 # ---------- 2. 创建数据库 ----------
-Step '2/6 创建 D1 数据库'
+Step '创建 D1 数据库'
 
 $tomlPath = Join-Path $PSScriptRoot 'wrangler.toml'
-$toml = Get-Content $tomlPath -Raw -Encoding UTF8
+$toml = [System.IO.File]::ReadAllText($tomlPath, [System.Text.Encoding]::UTF8)
 
 if ($toml -match 'database_id\s*=\s*"[0-9a-fA-F\-]{20,}"') {
-  Write-Host '  wrangler.toml 里已经有 database_id，跳过创建'
+  Write-Host '  wrangler.toml 里已有 database_id，跳过创建'
 } else {
   Write-Host '  正在创建 lol-stats …'
-  $createOut = (& node $wrangler d1 create lol-stats 2>&1 | Out-String)
-  Write-Host $createOut
+  $create = Invoke-Wrangler -Arguments @('d1', 'create', 'lol-stats')
 
-  $match = [regex]::Match($createOut, 'database_id\s*=\s*"([0-9a-fA-F\-]{20,})"')
+  $match = [regex]::Match($create.Output, 'database_id\s*=\s*"([0-9a-fA-F\-]{20,})"')
   if (-not $match.Success) {
-    Fail '没能从输出里解析出 database_id。请手动复制到 api/wrangler.toml 后再运行本脚本'
+    if ($create.Output -match 'not authenticated|Authentication error|10000') {
+      Fail '建库时提示未认证：请先在浏览器完成 wrangler login 授权后重跑'
+    }
+    Fail ('没能从输出里解析出 database_id。' +
+      ' 如果提示数据库已存在，请到 Cloudflare Dashboard → Storage & Databases → D1 复制 UUID，' +
+      '手动填到 api/wrangler.toml 的 database_id，然后重新运行本脚本。')
   }
 
   $dbId = $match.Groups[1].Value
@@ -73,14 +135,16 @@ if ($toml -match 'database_id\s*=\s*"[0-9a-fA-F\-]{20,}"') {
 }
 
 # ---------- 3. 建表 ----------
-Step '3/6 初始化数据表'
+Step '初始化数据表'
 
-& node $wrangler d1 execute lol-stats --remote --file=./db/schema.sql
-if ($LASTEXITCODE -ne 0) { Fail '建表失败（可以手动执行 npm run db:init 看详细输出）' }
+$schema = Invoke-Wrangler -Arguments @('d1', 'execute', 'lol-stats', '--remote', '--file=./db/schema.sql')
+if ($schema.Code -ne 0) {
+  Fail '建表失败（可手动执行 npm run db:init 看详细信息）'
+}
 Write-Host '  表已就绪（重复执行是安全的）' -ForegroundColor Green
 
 # ---------- 4. 上传密钥 ----------
-Step '4/6 设置上传密钥'
+Step '设置上传密钥'
 
 $keyPath = Join-Path $PSScriptRoot '.upload-key.txt'
 $uploadKey = $null
@@ -89,30 +153,37 @@ if (Test-Path $keyPath) {
   $uploadKey = (Get-Content $keyPath -Raw).Trim()
   Write-Host '  检测到上次保存的密钥，直接复用'
 } else {
-  $uploadKey = Read-Host '  给上传接口定一串密钥（随便打，越乱越好，之后本地工具要填同一个）'
-  if ([string]::IsNullOrWhiteSpace($uploadKey)) { Fail '密钥不能为空' }
+  Write-Host '  给上传接口定一串密钥，比如 lol-stats-2026-xyz' -ForegroundColor Yellow
+  Write-Host '  （只用字母数字和连字符，之后本地工具要填同一个）' -ForegroundColor DarkGray
+  $uploadKey = Read-Host '  请输入上传密钥'
+
+  if ([string]::IsNullOrWhiteSpace($uploadKey)) {
+    Fail '密钥不能为空'
+  }
+
   Set-Content -Path $keyPath -Value $uploadKey -Encoding UTF8 -NoNewline
   Write-Host ("  已保存到 {0}（已加入 .gitignore）" -f $keyPath) -ForegroundColor DarkGray
 }
 
-$uploadKey | & node $wrangler secret put UPLOAD_KEY
-if ($LASTEXITCODE -ne 0) {
-  Fail '设置密钥失败，可以手动执行 npx wrangler secret put UPLOAD_KEY'
+$secret = Invoke-Wrangler -Arguments @('secret', 'put', 'UPLOAD_KEY') -Quiet
+if ($secret.Code -ne 0) {
+  Fail '设置密钥失败（可手动执行 npx wrangler secret put UPLOAD_KEY）'
 }
 Write-Host '  密钥已写入' -ForegroundColor Green
 
 # ---------- 5. 部署 ----------
-Step '5/6 部署 Worker'
+Step '部署 Worker'
 
-$deployOut = (& node $wrangler deploy 2>&1 | Out-String)
-Write-Host $deployOut
-if ($LASTEXITCODE -ne 0) { Fail '部署失败' }
+$deploy = Invoke-Wrangler -Arguments @('deploy')
+if ($deploy.Code -ne 0) {
+  Fail '部署失败（看上方 wrangler 的报错）'
+}
 
-$urlMatch = [regex]::Match($deployOut, 'https://[a-zA-Z0-9\.\-]+\.workers\.dev')
+$urlMatch = [regex]::Match($deploy.Output, 'https://[a-zA-Z0-9\.\-]+\.workers\.dev')
 $backendUrl = if ($urlMatch.Success) { $urlMatch.Value } else { '' }
 
-# ---------- 6. 收尾提示 ----------
-Step '6/6 完成'
+# ---------- 6. 收尾 ----------
+Step '完成'
 
 if ($backendUrl) {
   Write-Host ("  后端地址：{0}" -f $backendUrl) -ForegroundColor Green
@@ -126,14 +197,14 @@ if ($backendUrl) {
 
   Write-Host ''
   Write-Host '  接下来两件事：' -ForegroundColor Cyan
-  Write-Host ("   1) Cloudflare Pages → 你的项目 → Settings → Environment variables")
-  Write-Host ("      添加 NEXT_PUBLIC_STATS_API_BASE = {0}" -f $backendUrl)
-  Write-Host ("      然后重新部署一次前端")
-  Write-Host ("   2) 打开 tools\lol-uploader\start.cmd，填：")
+  Write-Host '   1) Cloudflare Pages → 你的项目 → Settings → Environment variables'
+  Write-Host ("      添加 NEXT_PUBLIC_STATS_API_BASE = {0}，然后重新部署前端" -f $backendUrl)
+  Write-Host '   2) 打开 tools\lol-uploader\start.cmd，填：'
   Write-Host ("      后端地址 = {0}" -f $backendUrl)
   Write-Host ("      上传密钥 = {0}" -f $uploadKey)
 } else {
-  Write-Host '  部署完成，但没能从输出里解析出地址，请到 Cloudflare Dashboard 查看 Worker 域名'
+  Write-Host '  部署命令执行了，但没解析出地址，请到 Cloudflare Dashboard 查看 Worker 域名'
 }
 
 Write-Host ''
+try { Stop-Transcript | Out-Null } catch { }
