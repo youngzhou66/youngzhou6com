@@ -31,6 +31,39 @@ function pickPosition(participant) {
   return upper;
 }
 
+
+/** 从 LCU 的 stats 里推导表现徽章（前端按 key 渲染） */
+function deriveBadges(p) {
+  const badges = [];
+  if (statOf(p, 'tripleKills') > 0) badges.push('kill3');
+  if (statOf(p, 'quadraKills') > 0) badges.push('kill4');
+  if (statOf(p, 'pentaKills') > 0) badges.push('kill5');
+  if (statOf(p, 'largestKillingSpree') >= 8) badges.push('god');
+  if (statOf(p, 'firstBloodKill') > 0) badges.push('firstBlood');
+  return badges;
+}
+
+/** 从 detail.teams[].bans 提取双方 BAN（championId <= 0 表示空 ban 位） */
+function extractBans(detail) {
+  const bans = [];
+  const teams = Array.isArray(detail?.teams) ? detail.teams : [];
+
+  for (const team of teams) {
+    const teamId = Number(team?.teamId);
+    if (teamId !== 100 && teamId !== 200) continue;
+
+    const list = Array.isArray(team?.bans) ? team.bans : [];
+    for (const ban of list) {
+      const championId = Number(ban?.championId ?? 0);
+      if (!Number.isFinite(championId) || championId <= 0) continue;
+
+      const pickTurn = Number(ban?.pickTurn ?? 0);
+      bans.push({ teamId, championId, ...(pickTurn > 0 ? { pickTurn } : {}) });
+    }
+  }
+
+  return bans;
+}
 function statOf(participant, key) {
   const value = participant?.stats?.[key];
   return typeof value === 'number' && Number.isFinite(value) ? value : 0;
@@ -93,6 +126,7 @@ export function normalizeMatch(detail, nameMap = {}) {
         .filter((id) => typeof id === 'number' && id > 0),
       spells: [p?.spell1Id, p?.spell2Id].filter((id) => typeof id === 'number' && id > 0),
       perks: p?.perks?.perkIds ? { perkIds: p.perks.perkIds } : undefined,
+      badges: deriveBadges(p),
     };
   });
 
@@ -109,6 +143,7 @@ export function normalizeMatch(detail, nameMap = {}) {
     playedAt: new Date(detail?.gameCreation ?? Date.now()).toISOString(),
     durationSec: Math.round(detail?.gameDuration ?? 0),
     winningTeam,
+    bans: extractBans(detail),
     participants,
   };
 }

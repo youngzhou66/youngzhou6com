@@ -18,6 +18,7 @@ CREATE TABLE IF NOT EXISTS matches (
   winning_team  INTEGER NOT NULL,          -- 100 / 200
   uploaded_by   TEXT,                      -- 报了谁（可选）
   raw_json      TEXT,                      -- 原始归一化 JSON（留档）
+  bans_json     TEXT,                      -- 双方 BAN：[{teamId,championId,pickTurn}]
   created_at    TEXT NOT NULL DEFAULT (datetime('now'))
 );
 
@@ -45,6 +46,7 @@ CREATE TABLE IF NOT EXISTS participants (
   items_json          TEXT,
   spells_json         TEXT,
   perks_json          TEXT,
+  badges_json         TEXT,                  -- 表现徽章：kill3/kill4/kill5/god/...
   PRIMARY KEY (match_id, summoner_name),
   FOREIGN KEY (match_id) REFERENCES matches (id) ON DELETE CASCADE
 );

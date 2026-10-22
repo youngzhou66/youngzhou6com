@@ -25,6 +25,57 @@ function optionalIntArray(value: unknown): number[] | undefined {
   return value.filter((item): item is number => typeof item === 'number');
 }
 
+/** 表现徽章白名单（与前端展示保持一致） */
+const BADGE_KEYS = new Set([
+  'kill3',
+  'kill4',
+  'kill5',
+  'god',
+  'money',
+  'soldier',
+  'hurt',
+  'attack',
+  'firstBlood',
+]);
+
+function parseBadges(value: unknown): string[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+
+  const badges: string[] = [];
+  for (const item of value) {
+    if (typeof item !== 'string') continue;
+    if (!BADGE_KEYS.has(item)) continue;
+    if (badges.includes(item)) continue;
+    badges.push(item);
+  }
+
+  return badges.length > 0 ? badges : undefined;
+}
+
+function parseBans(value: unknown): { teamId: number; championId: number; pickTurn?: number }[] | undefined {
+  if (!Array.isArray(value)) return undefined;
+
+  const bans: { teamId: number; championId: number; pickTurn?: number }[] = [];
+
+  for (const item of value) {
+    if (!isRecord(item)) continue;
+
+    const championId = Math.round(num(item.championId, 0));
+    if (championId <= 0) continue;
+
+    const teamId = Math.round(num(item.teamId, 0));
+    if (teamId !== 100 && teamId !== 200) continue;
+
+    bans.push({
+      teamId,
+      championId,
+      pickTurn: item.pickTurn === undefined ? undefined : Math.round(num(item.pickTurn, 0)),
+    });
+  }
+
+  return bans.length > 0 ? bans : undefined;
+}
+
 function parseParticipant(raw: unknown): ParticipantPayload | null {
   if (!isRecord(raw)) return null;
 
@@ -57,6 +108,7 @@ function parseParticipant(raw: unknown): ParticipantPayload | null {
     items: optionalIntArray(raw.items),
     spells: optionalIntArray(raw.spells),
     perks: raw.perks,
+    badges: parseBadges(raw.badges),
   };
 }
 
@@ -114,6 +166,7 @@ export function validateMatchPayload(raw: unknown): ValidationResult {
       durationSec,
       winningTeam: winningTeam === 200 ? 200 : 100,
       uploadedBy: str(raw.uploadedBy) || undefined,
+      bans: parseBans(raw.bans),
       participants,
     },
   };

@@ -36,8 +36,8 @@ export async function handleMatchesPost(
 
   const insertMatch = env.DB.prepare(
     `INSERT INTO matches
-       (id, queue_id, mode, patch, played_at, duration_sec, winning_team, uploaded_by, raw_json)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`
+       (id, queue_id, mode, patch, played_at, duration_sec, winning_team, uploaded_by, raw_json, bans_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   ).bind(
     match.gameId,
     match.queueId,
@@ -47,15 +47,16 @@ export async function handleMatchesPost(
     match.durationSec,
     match.winningTeam,
     match.uploadedBy ?? null,
-    JSON.stringify(match).slice(0, 200_000)
+    JSON.stringify(match).slice(0, 200_000),
+    match.bans ? JSON.stringify(match.bans) : null
   );
 
   const insertParticipant = env.DB.prepare(
     `INSERT INTO participants
        (match_id, summoner_name, player_name, team_id, position, champion_id, champion_name,
         win, kills, deaths, assists, cs, gold, damage_to_champions, damage_taken,
-        vision_score, wards_placed, wards_killed, items_json, spells_json, perks_json)
-     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
+        vision_score, wards_placed, wards_killed, items_json, spells_json, perks_json, badges_json)
+     VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`
   );
 
   const statements = [
@@ -82,7 +83,8 @@ export async function handleMatchesPost(
         p.wardsKilled,
         p.items ? JSON.stringify(p.items) : null,
         p.spells ? JSON.stringify(p.spells) : null,
-        p.perks ? JSON.stringify(p.perks) : null
+        p.perks ? JSON.stringify(p.perks) : null,
+        p.badges ? JSON.stringify(p.badges) : null
       )
     ),
   ];
@@ -132,7 +134,7 @@ export async function handleMatchGet(
   const { results } = await env.DB.prepare(
     `SELECT summoner_name, player_name, team_id, position, champion_id, champion_name,
             win, kills, deaths, assists, cs, gold, damage_to_champions, damage_taken,
-            vision_score, wards_placed, wards_killed, items_json, spells_json
+            vision_score, wards_placed, wards_killed, items_json, spells_json, perks_json, badges_json
      FROM participants WHERE match_id = ? ORDER BY team_id, position`
   )
     .bind(id)

@@ -36,6 +36,23 @@ function spellIcon(id: number, patch: string): string {
   return `https://ddragon.leagueoflegends.com/cdn/${version}/img/spell/${name}.png`;
 }
 
+/** 符文图标：腾讯 CDN 支持数字 ID */
+function runeIcon(id: number): string {
+  return `https://game.gtimg.cn/images/lol/act/img/rune/${id}.png`;
+}
+
+const BADGE_LABEL: Record<string, string> = {
+  kill3: '三杀',
+  kill4: '四杀',
+  kill5: '五杀',
+  god: '超神',
+  firstBlood: '一血',
+  money: '经济',
+  soldier: '补刀',
+  hurt: '承伤',
+  attack: '输出',
+};
+
 const POSITION: Record<string, { label: string; className: string }> = {
   TOP: { label: '上', className: 'hex-pos hex-pos-top' },
   JUNGLE: { label: '野', className: 'hex-pos hex-pos-jungle' },
@@ -59,6 +76,50 @@ function parseIds(json: string | null): number[] {
   }
 }
 
+function parsePerkIds(json: string | null): number[] {
+  if (!json) return [];
+
+  try {
+    const value = JSON.parse(json);
+    const ids = Array.isArray(value?.perkIds) ? value.perkIds : [];
+
+    return ids.filter((item: unknown) => typeof item === 'number' && item > 0).slice(0, 6);
+  } catch {
+    return [];
+  }
+}
+
+function parseBadges(json: string | null): string[] {
+  if (!json) return [];
+
+  try {
+    const value = JSON.parse(json);
+    return Array.isArray(value) ? value.filter((item) => typeof item === 'string') : [];
+  } catch {
+    return [];
+  }
+}
+
+function parseBans(json: string | null): { teamId: number; championId: number }[] {
+  if (!json) return [];
+
+  try {
+    const value = JSON.parse(json);
+
+    return Array.isArray(value)
+      ? value.filter(
+          (item) =>
+            item &&
+            (item.teamId === 100 || item.teamId === 200) &&
+            typeof item.championId === 'number' &&
+            item.championId > 0
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+
 function concise(value: number): string {
   if (value >= 10000) return `${(value / 10000).toFixed(1)}w`;
   if (value >= 1000) return `${(value / 1000).toFixed(1)}k`;
@@ -69,6 +130,8 @@ function concise(value: number): string {
 interface Row extends MatchParticipant {
   items: number[];
   spells: number[];
+  runes: number[];
+  badges: string[];
   /** 单场评分（0~100），按与选手评分同一套公式，胜率项用本场胜负 */
   gameScore: number;
 }
@@ -90,6 +153,8 @@ function toRow(player: MatchParticipant, durationSec: number): Row {
     ...player,
     items: parseIds(player.items_json),
     spells: parseIds(player.spells_json),
+    runes: parsePerkIds(player.perks_json),
+    badges: parseBadges(player.badges_json),
     gameScore: score.total,
   };
 }
@@ -105,6 +170,7 @@ function TeamBlock({
   teamAssists,
   mvpName,
   svpName,
+  bans,
 }: {
   rows: Row[];
   label: string;
@@ -116,6 +182,7 @@ function TeamBlock({
   teamAssists: number;
   mvpName: string | null;
   svpName: string | null;
+  bans: number[];
 }) {
   return (
     <section className={`${side === 'blue' ? 'hex-side-blue' : 'hex-side-red'}`}>
@@ -145,6 +212,30 @@ function TeamBlock({
         </span>
       </header>
 
+      {bans.length > 0 && (
+        <div
+          className="flex items-center gap-1.5 px-3 py-1"
+          style={{ borderBottom: '1px solid rgba(255,255,255,.04)' }}
+        >
+          <span className="hex-label" style={{ color: 'var(--hex-muted)' }}>
+            BAN
+          </span>
+          <div className="flex gap-1">
+            {bans.map((id) => (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img
+                key={id}
+                src={championIcon(id)}
+                alt=""
+                loading="lazy"
+                className="h-5 w-5 rounded-sm opacity-70 grayscale"
+                style={{ border: '1px solid rgba(255,255,255,.12)' }}
+              />
+            ))}
+          </div>
+        </div>
+      )}
+
       {rows.map((row) => {
         const position = POSITION[row.position ?? ''] ?? {
           label: '?',
@@ -154,7 +245,10 @@ function TeamBlock({
         const isSvp = svpName === row.player_name;
 
         return (
-          <div key={`${row.summoner_name}-${row.position}`} className="hex-row flex items-center gap-2 px-3 py-1.5">
+          <div
+            key={`${row.summoner_name}-${row.position}`}
+            className="hex-row flex items-center gap-2 px-3 py-1.5"
+          >
             <span className={position.className}>{position.label}</span>
 
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -186,6 +280,19 @@ function TeamBlock({
                 </span>
                 {isMvp && <span className="hex-badge hex-badge-mvp">MVP</span>}
                 {isSvp && <span className="hex-badge hex-badge-svp">SVP</span>}
+                {row.badges.slice(0, 3).map((badge) => (
+                  <span
+                    key={badge}
+                    className="hex-tech border px-1 text-[9px] leading-4"
+                    style={{
+                      color: 'var(--hex-gold)',
+                      borderColor: 'rgba(200,155,60,.35)',
+                      background: 'rgba(200,155,60,.08)',
+                    }}
+                  >
+                    {BADGE_LABEL[badge] ?? badge}
+                  </span>
+                ))}
               </div>
               <div className="hex-tech mt-0.5 flex items-center gap-2 text-[11px]">
                 <span style={{ color: 'var(--hex-text)' }}>
@@ -199,18 +306,34 @@ function TeamBlock({
               </div>
             </div>
 
-            <div className="hidden shrink-0 items-center gap-0.5 sm:flex">
-              {row.items.slice(0, 7).map((id, index) => (
-                // eslint-disable-next-line @next/next/no-img-element
-                <img
-                  key={`${id}-${index}`}
-                  src={itemIcon(id)}
-                  alt=""
-                  loading="lazy"
-                  className="h-6 w-6 rounded-sm border"
-                  style={{ borderColor: 'rgba(200,155,60,.22)' }}
-                />
-              ))}
+            <div className="hidden shrink-0 flex-col items-end gap-0.5 sm:flex">
+              <div className="flex items-center gap-0.5">
+                {row.items.slice(0, 7).map((id, index) => (
+                  // eslint-disable-next-line @next/next/no-img-element
+                  <img
+                    key={`${id}-${index}`}
+                    src={itemIcon(id)}
+                    alt=""
+                    loading="lazy"
+                    className="h-6 w-6 rounded-sm border"
+                    style={{ borderColor: 'rgba(200,155,60,.22)' }}
+                  />
+                ))}
+              </div>
+              {row.runes.length > 0 && (
+                <div className="flex items-center gap-0.5">
+                  {row.runes.map((id) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={id}
+                      src={runeIcon(id)}
+                      alt=""
+                      loading="lazy"
+                      className="h-4 w-4 rounded-full opacity-90"
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           </div>
         );
@@ -276,6 +399,8 @@ export default function MatchDetailModal({
     const mvp = bestOf(blue);
     const svp = bestOf(red);
 
+    const bans = parseBans(detail.match.bans_json);
+
     return {
       blue,
       red,
@@ -284,6 +409,8 @@ export default function MatchDetailModal({
       mvpName: mvp?.player_name ?? null,
       svpName: svp?.player_name ?? null,
       blueWon: detail.match.winning_team === 100,
+      blueBans: bans.filter((ban) => ban.teamId === 100).map((ban) => ban.championId),
+      redBans: bans.filter((ban) => ban.teamId === 200).map((ban) => ban.championId),
     };
   }, [detail]);
 
@@ -337,6 +464,7 @@ export default function MatchDetailModal({
                 teamAssists={model.blueTotals.assists}
                 mvpName={model.mvpName}
                 svpName={model.svpName}
+                bans={model.blueBans}
               />
 
               <TeamBlock
@@ -350,6 +478,7 @@ export default function MatchDetailModal({
                 teamAssists={model.redTotals.assists}
                 mvpName={model.mvpName}
                 svpName={model.svpName}
+                bans={model.redBans}
               />
 
               <p className="hex-tech px-2 pb-1 text-[10px]" style={{ color: 'var(--hex-muted)' }}>

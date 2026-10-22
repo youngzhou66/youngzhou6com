@@ -27,6 +27,14 @@ export interface ParticipantPayload {
   items?: number[];
   spells?: number[];
   perks?: unknown;
+  /** 表现徽章：kill3 / kill4 / kill5 / god / ... */
+  badges?: string[];
+}
+
+export interface BanEntry {
+  teamId: number;
+  championId: number;
+  pickTurn?: number;
 }
 
 export interface MatchPayload {
@@ -39,5 +47,6 @@ export interface MatchPayload {
   durationSec: number;
   winningTeam: number;
   uploadedBy?: string;
+  bans?: BanEntry[];
   participants: ParticipantPayload[];
 }

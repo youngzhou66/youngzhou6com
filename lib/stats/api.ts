@@ -81,6 +81,7 @@ export interface MatchDetailRow {
   played_at: string;
   duration_sec: number;
   winning_team: number;
+  bans_json: string | null;
 }
 
 export interface MatchParticipant {
@@ -103,6 +104,8 @@ export interface MatchParticipant {
   wards_killed: number;
   items_json: string | null;
   spells_json: string | null;
+  perks_json: string | null;
+  badges_json: string | null;
 }
 
 export interface MatchDetail {
