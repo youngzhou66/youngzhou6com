@@ -141,8 +141,57 @@ function PlayerCard({ row, rank }: { row: Row; rank: number }) {
   );
 }
 
+const CARD_PAGE_SIZE = 12;
+const RANK_PAGE_SIZE = 20;
+
+/** 通用分页条（不足一页时自动隐藏） */
+function Pager({
+  page,
+  totalPages,
+  onChange,
+  label,
+}: {
+  page: number;
+  totalPages: number;
+  onChange: (next: number) => void;
+  label: string;
+}) {
+  if (totalPages <= 1) return null;
+
+  return (
+    <div className="flex flex-wrap items-center justify-between gap-2">
+      <span className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
+        {label}
+      </span>
+
+      <div className="flex items-center gap-1">
+        <button
+          onClick={() => onChange(Math.max(0, page - 1))}
+          disabled={page === 0}
+          className="hex-tech border px-2 py-1 text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+          style={{ borderColor: 'rgba(200,155,60,.3)', color: 'var(--hex-gold)' }}
+        >
+          ‹ 上一页
+        </button>
+        <span className="hex-tech px-2 text-[11px]" style={{ color: 'var(--hex-text)' }}>
+          {page + 1} / {totalPages}
+        </span>
+        <button
+          onClick={() => onChange(Math.min(totalPages - 1, page + 1))}
+          disabled={page >= totalPages - 1}
+          className="hex-tech border px-2 py-1 text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+          style={{ borderColor: 'rgba(200,155,60,.3)', color: 'var(--hex-gold)' }}
+        >
+          下一页 ›
+        </button>
+      </div>
+    </div>
+  );
+}
+
 function RankTable({ rows }: { rows: Row[] }) {
   const [sortKey, setSortKey] = useState<SortKey>('score');
+  const [page, setPage] = useState(0);
 
   const sorted = useMemo(() => {
     const list = [...rows];
@@ -162,6 +211,15 @@ function RankTable({ rows }: { rows: Row[] }) {
 
     return list;
   }, [rows, sortKey]);
+
+  // 换排序方式时回到第一页，避免停在越界页
+  useEffect(() => {
+    setPage(0);
+  }, [sortKey]);
+
+  const totalPages = Math.max(1, Math.ceil(sorted.length / RANK_PAGE_SIZE));
+  const safePage = Math.min(page, totalPages - 1);
+  const current = sorted.slice(safePage * RANK_PAGE_SIZE, (safePage + 1) * RANK_PAGE_SIZE);
 
   return (
     <div>
@@ -204,7 +262,7 @@ function RankTable({ rows }: { rows: Row[] }) {
             </tr>
           </thead>
           <tbody className="hex-tech">
-            {sorted.map((row, index) => (
+            {current.map((row, index) => (
               <tr
                 key={row.playerName}
                 className="border-b transition-colors hover:bg-[rgba(200,155,60,.05)]"
@@ -212,9 +270,12 @@ function RankTable({ rows }: { rows: Row[] }) {
               >
                 <td
                   className="py-2 pl-1"
-                  style={{ color: RANK_COLOR[index] ?? 'var(--hex-muted)' }}
+                  style={{
+                    color:
+                      RANK_COLOR[safePage * RANK_PAGE_SIZE + index] ?? 'var(--hex-muted)',
+                  }}
                 >
-                  {index + 1}
+                  {safePage * RANK_PAGE_SIZE + index + 1}
                 </td>
                 <td className="py-1.5" style={{ color: 'var(--hex-gold-bright)' }}>
                   {row.playerName}
@@ -249,6 +310,18 @@ function RankTable({ rows }: { rows: Row[] }) {
             ))}
           </tbody>
         </table>
+      </div>
+
+      <div className="mt-2">
+        <Pager
+          page={safePage}
+          totalPages={totalPages}
+          onChange={setPage}
+          label={`第 ${safePage * RANK_PAGE_SIZE + 1}–${Math.min(
+            (safePage + 1) * RANK_PAGE_SIZE,
+            sorted.length
+          )} 名 / 共 ${sorted.length} 人`}
+        />
       </div>
     </div>
   );
@@ -307,6 +380,7 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('players');
   const [detailId, setDetailId] = useState<string | null>(null);
+  const [cardPage, setCardPage] = useState(0);
 
   // 选手聚合：只需拉一次
   useEffect(() => {
@@ -362,8 +436,19 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
     };
   }, [page]);
 
-  const rows = useMemo(() => players.map(withScore), [players]);
+  // 按评分降序，卡片与排行榜的"名次"含义保持一致
+  const rows = useMemo(
+    () => players.map(withScore).sort((a, b) => b.score.total - a.score.total),
+    [players]
+  );
   const totalPages = Math.max(1, Math.ceil(matchTotal / PAGE_SIZE));
+
+  const cardTotalPages = Math.max(1, Math.ceil(rows.length / CARD_PAGE_SIZE));
+  const safeCardPage = Math.min(cardPage, cardTotalPages - 1);
+  const visibleCards = rows.slice(
+    safeCardPage * CARD_PAGE_SIZE,
+    (safeCardPage + 1) * CARD_PAGE_SIZE
+  );
 
   if (!statsApiConfigured) {
     return (
@@ -427,10 +512,24 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
         {tab === 'players' ? (
           <div className="space-y-3">
             <div className={`grid gap-2.5 ${compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`}>
-              {rows.map((row, index) => (
-                <PlayerCard key={row.playerName} row={row} rank={index + 1} />
+              {visibleCards.map((row, index) => (
+                <PlayerCard
+                  key={row.playerName}
+                  row={row}
+                  rank={safeCardPage * CARD_PAGE_SIZE + index + 1}
+                />
               ))}
             </div>
+
+            <Pager
+              page={safeCardPage}
+              totalPages={cardTotalPages}
+              onChange={setCardPage}
+              label={`第 ${safeCardPage * CARD_PAGE_SIZE + 1}–${Math.min(
+                (safeCardPage + 1) * CARD_PAGE_SIZE,
+                rows.length
+              )} 位 / 共 ${rows.length} 人`}
+            />
 
             <RankTable rows={rows} />
           </div>
