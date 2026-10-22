@@ -187,9 +187,9 @@ const server = http.createServer(async (req, res) => {
 
 server.listen(PORT, HOST, () => {
   const url = `http://${HOST}:${PORT}`;
-  console.log(`\n  内战战绩上传工具已启动\n  ${url}\n`);
-  console.log(`  配置文件：${configPath()}`);
-  console.log('  提示：客户端保持登录状态，打完一局后点「读取最近对局」\n');
+  console.log(`\n  Match uploader is running\n  ${url}\n`);
+  console.log(`  config file: ${configPath()}`);
+  console.log('  Keep the LOL client logged in, then click "Read recent matches" in the page.\n');
 
   if (readConfig().autoOpen) {
     exec(`start "" "${url}"`);
@@ -198,7 +198,7 @@ server.listen(PORT, HOST, () => {
 
 server.on('error', (error) => {
   if (error.code === 'EADDRINUSE') {
-    console.error(`端口 ${PORT} 已被占用，换个端口：set PORT=8788 && node src/server.mjs`);
+    console.error(`Port ${PORT} is already in use. Try: set PORT=8788 then run start.cmd again`);
   } else {
     console.error(error.message);
   }

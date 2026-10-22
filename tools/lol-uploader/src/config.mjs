@@ -18,9 +18,23 @@ const DEFAULTS = {
 
 export function readConfig() {
   try {
-    const raw = fs.readFileSync(CONFIG_PATH, 'utf8');
+    let raw = fs.readFileSync(CONFIG_PATH, 'utf8');
+
+    // 记事本 / PowerShell 保存的 JSON 可能带 BOM，JSON.parse 会直接报错
+    if (raw.charCodeAt(0) === 0xfeff) raw = raw.slice(1);
+    raw = raw.trim();
+
+    if (!raw) return { ...DEFAULTS };
+
     const parsed = JSON.parse(raw);
-    return { ...DEFAULTS, ...parsed, nameMap: parsed.nameMap ?? {} };
+
+    return {
+      ...DEFAULTS,
+      ...parsed,
+      nameMap: parsed.nameMap ?? {},
+      uploadKey: typeof parsed.uploadKey === 'string' ? parsed.uploadKey.trim() : '',
+      apiBase: typeof parsed.apiBase === 'string' ? parsed.apiBase.trim() : '',
+    };
   } catch {
     return { ...DEFAULTS };
   }
