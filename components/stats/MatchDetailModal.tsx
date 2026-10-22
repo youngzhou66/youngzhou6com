@@ -136,6 +136,15 @@ interface Row extends MatchParticipant {
   gameScore: number;
 }
 
+/** 全场第一的选手名（谁在哪项上最高） */
+interface Leaders {
+  damage: string | null;
+  taken: string | null;
+  gold: string | null;
+  cs: string | null;
+  kills: string | null;
+}
+
 function toRow(player: MatchParticipant, durationSec: number): Row {
   const minutes = Math.max(durationSec / 60, 1);
   const kda =
@@ -171,6 +180,7 @@ function TeamBlock({
   mvpName,
   svpName,
   bans,
+  leaders,
 }: {
   rows: Row[];
   label: string;
@@ -183,6 +193,7 @@ function TeamBlock({
   mvpName: string | null;
   svpName: string | null;
   bans: number[];
+  leaders: Leaders;
 }) {
   return (
     <section className={`${side === 'blue' ? 'hex-side-blue' : 'hex-side-red'}`}>
@@ -293,6 +304,28 @@ function TeamBlock({
                     {BADGE_LABEL[badge] ?? badge}
                   </span>
                 ))}
+                {(() => {
+                  const marks: string[] = [];
+                  if (leaders.damage === row.player_name) marks.push('伤害最高');
+                  if (leaders.taken === row.player_name) marks.push('承伤最高');
+                  if (leaders.gold === row.player_name) marks.push('经济最高');
+                  if (leaders.cs === row.player_name) marks.push('补刀最多');
+                  if (leaders.kills === row.player_name) marks.push('击杀最多');
+
+                  return marks.slice(0, 2).map((mark) => (
+                    <span
+                      key={mark}
+                      className="hex-tech border px-1 text-[9px] leading-4"
+                      style={{
+                        color: 'var(--hex-teal)',
+                        borderColor: 'rgba(10,200,185,.4)',
+                        background: 'rgba(10,200,185,.1)',
+                      }}
+                    >
+                      {mark}
+                    </span>
+                  ));
+                })()}
               </div>
               <div className="hex-tech mt-0.5 flex items-center gap-2 text-[11px]">
                 <span style={{ color: 'var(--hex-text)' }}>
@@ -401,6 +434,25 @@ export default function MatchDetailModal({
 
     const bans = parseBans(detail.match.bans_json);
 
+    // 全场第一：伤害 / 承伤 / 经济 / 补刀 / 击杀（对应 WeGame 表现徽章的语义）
+    const allRows = [...blue, ...red];
+    const topBy = (pick: (row: Row) => number): string | null => {
+      let best: Row | null = null;
+      for (const row of allRows) {
+        if (!best || pick(row) > pick(best)) best = row;
+      }
+
+      return best?.player_name ?? null;
+    };
+
+    const leaders: Leaders = {
+      damage: topBy((row) => row.damage_to_champions),
+      taken: topBy((row) => row.damage_taken),
+      gold: topBy((row) => row.gold),
+      cs: topBy((row) => row.cs),
+      kills: topBy((row) => row.kills),
+    };
+
     return {
       blue,
       red,
@@ -411,12 +463,13 @@ export default function MatchDetailModal({
       blueWon: detail.match.winning_team === 100,
       blueBans: bans.filter((ban) => ban.teamId === 100).map((ban) => ban.championId),
       redBans: bans.filter((ban) => ban.teamId === 200).map((ban) => ban.championId),
+      leaders,
     };
   }, [detail]);
 
   return (
     <div
-      className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto p-4" style={{ background: "rgba(3,10,18,.72)" }}
+      className="fixed inset-0 z-[70] flex items-center justify-center overflow-y-auto p-4 backdrop-blur-md" style={{ background: "rgba(2,8,15,.84)" }}
       onClick={onClose}
     >
       <div
@@ -477,6 +530,7 @@ export default function MatchDetailModal({
                 mvpName={model.mvpName}
                 svpName={model.svpName}
                 bans={model.blueBans}
+                leaders={model.leaders}
               />
 
               <TeamBlock
@@ -491,6 +545,7 @@ export default function MatchDetailModal({
                 mvpName={model.mvpName}
                 svpName={model.svpName}
                 bans={model.redBans}
+                leaders={model.leaders}
               />
               </div>
 
