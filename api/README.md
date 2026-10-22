@@ -53,9 +53,24 @@ curl https://lol-stats-api.<你的子域>.workers.dev/api/health
 **为什么存 `raw_json`**：现在只做胜率，以后想加「伤害转化率」「参团率」这类指标时，
 如果当初没存下来的字段就要重新抓历史对局。留一份原始 JSON，加统计时直接回填。
 
+## 本地自测（不需要 Cloudflare 账号、不需要联网）
+
+```bash
+npm test
+```
+
+它会：用 esbuild 把 Worker 打包 → 用 Node 内置的 `node:sqlite` 建一个真 SQLite 库
+→ 套一层 D1 兼容层 → 直接调用 Worker 的 fetch handler，跑 32 条断言（路由、鉴权、
+参数校验、去重、统计聚合、CORS、404）。
+
+改完后端代码后先跑这个，通过了再 `npm run deploy`。
+
 ## 本地开发
 
 ```bash
-npm run db:init:local   # 建本地库
+npm run db:init:local   # 建本地库（需要 wrangler 能正常跑）
 npm run dev             # 起 wrangler dev，默认 http://localhost:8787
 ```
+
+> 注：`wrangler d1 execute --local` 在部分受限环境（比如靠子进程通信被拦的沙箱）会报
+> `write EOF`，这是 wrangler 自身的问题，不影响 `npm test` 和线上部署。

@@ -38,3 +38,4 @@ node_modules/
 /api/.wrangler
 /api/.dev.vars
 /tools/lol-uploader/config.json
+/api/.upload-key.txt
