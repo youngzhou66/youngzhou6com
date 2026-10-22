@@ -1,12 +1,12 @@
 @echo off
-chcp 65001 >nul
-title 内战战绩上传工具
+title LOL Match Uploader
 cd /d "%~dp0"
 
 echo.
-echo   正在启动，请稍等几秒...
-echo   浏览器会自动打开，这个窗口不要关。
-echo   用完直接关掉这个窗口，或者点页面右上角的「退出工具」。
+echo   Starting... the browser will open in a few seconds.
+echo.
+echo   Keep this window open while using the tool.
+echo   Close this window (or click Quit in the page) when you are done.
 echo.
 
 if exist "%~dp0node.exe" goto portable
@@ -21,9 +21,9 @@ goto end
 :end
 if errorlevel 1 (
   echo.
-  echo   启动失败。常见原因：
-  echo     - 没装 Node.js（请用免安装版压缩包）
-  echo     - 上次的工具还没退出，先点页面上的「退出工具」
+  echo   Failed to start. Common causes:
+  echo     - Node.js not installed  ^(use the portable package^)
+  echo     - The tool is already running  ^(click Quit in the page first^)
   echo.
   pause
 )
