@@ -1,0 +1,18 @@
+# Cloudflare 静态资源缓存策略
+# 放到 public/ 下，Next 静态导出时会复制到 out/ 根目录，
+# Cloudflare Pages / Workers Static Assets 会自动读取本文件。
+#
+# 之前的现象：所有资源都是 max-age=0, must-revalidate，
+# 浏览器每次打开都要把 JS / 字体重新验证一遍，弱网下非常慢。
+
+# 带 hash 的构建产物：内容变了文件名就变，可以永久缓存
+/_next/static/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# 自托管字体（文件名固定，更新时需改文件名；一年缓存）
+/fonts/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# HTML 保持短缓存，保证发版后能及时拿到新版本
+/*
+  Cache-Control: public, max-age=0, must-revalidate
