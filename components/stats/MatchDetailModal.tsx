@@ -214,7 +214,7 @@ function TeamBlock({
 
       {bans.length > 0 && (
         <div
-          className="flex items-center gap-1.5 px-3 py-1"
+          className="flex items-center gap-2 px-3 py-1.5"
           style={{ borderBottom: '1px solid rgba(255,255,255,.04)' }}
         >
           <span className="hex-label" style={{ color: 'var(--hex-muted)' }}>
@@ -247,7 +247,7 @@ function TeamBlock({
         return (
           <div
             key={`${row.summoner_name}-${row.position}`}
-            className="hex-row flex items-center gap-2 px-3 py-1.5"
+            className="hex-row flex items-center gap-2 px-3 py-2"
           >
             <span className={position.className}>{position.label}</span>
 
@@ -329,7 +329,7 @@ function TeamBlock({
                       src={runeIcon(id)}
                       alt=""
                       loading="lazy"
-                      className="h-4 w-4 rounded-full opacity-90"
+                      className="h-3.5 w-3.5 rounded-full opacity-90"
                     />
                   ))}
                 </div>
@@ -419,15 +419,26 @@ export default function MatchDetailModal({
       className="fixed inset-0 z-[70] flex items-start justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
-      <div className="hex-panel my-6 w-full max-w-5xl" onClick={(event) => event.stopPropagation()}>
+      <div
+        className="hex-panel my-6 flex max-h-[90vh] w-full max-w-6xl flex-col overflow-hidden"
+        onClick={(event) => event.stopPropagation()}
+      >
         <div
-          className="flex items-center justify-between border-b px-3 py-2"
+          className="flex shrink-0 items-center justify-between border-b px-3 py-2"
           style={{ borderColor: 'rgba(200,155,60,.22)' }}
         >
-          <div className="hex-title text-sm">
-            {detail
-              ? `召唤师峡谷（自定义） · ${new Date(detail.match.played_at).toLocaleString('zh-CN')}`
-              : '对局详情'}
+          <div className="hex-title flex items-center gap-2 text-sm">
+            <span>
+              {detail
+                ? `召唤师峡谷（自定义） · ${new Date(detail.match.played_at).toLocaleString('zh-CN')}`
+                : '对局详情'}
+            </span>
+            {detail && (
+              <span className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
+                {detail.participants.length} 人 ·{' '}
+                {Math.floor(detail.match.duration_sec / 60)} 分钟
+              </span>
+            )}
           </div>
           <button
             onClick={onClose}
@@ -438,7 +449,7 @@ export default function MatchDetailModal({
           </button>
         </div>
 
-        <div className="p-2">
+        <div className="min-h-0 flex-1 overflow-y-auto p-3">
           {error && (
             <p className="hex-tech p-3 text-xs" style={{ color: 'var(--hex-crimson)' }}>
               {error}
@@ -452,7 +463,8 @@ export default function MatchDetailModal({
           )}
 
           {detail && model && (
-            <div className="space-y-2">
+            <div className="space-y-3">
+              <div className="grid gap-3 lg:grid-cols-2">
               <TeamBlock
                 rows={model.blue}
                 label="蓝色方"
@@ -480,6 +492,7 @@ export default function MatchDetailModal({
                 svpName={model.svpName}
                 bans={model.redBans}
               />
+              </div>
 
               <p className="hex-tech px-2 pb-1 text-[10px]" style={{ color: 'var(--hex-muted)' }}>
                 MVP 取胜方单场评分最高，SVP 取败方最高；评分为本场数据代入同一套公式得出
