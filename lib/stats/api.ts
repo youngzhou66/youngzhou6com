@@ -123,10 +123,24 @@ export async function fetchMatchDetail(id: string): Promise<MatchDetail> {
   return { match: data.match, participants: data.participants ?? [] };
 }
 
-export async function fetchRecentMatches(limit = 20): Promise<MatchSummary[]> {
-  const data = await requestJson<{ ok: boolean; matches: MatchSummary[] }>(
-    `/api/matches?limit=${limit}`
-  );
+export interface MatchPage {
+  matches: MatchSummary[];
+  total: number;
+  limit: number;
+  offset: number;
+}
 
-  return data.matches ?? [];
+export async function fetchRecentMatches(limit = 20, offset = 0): Promise<MatchPage> {
+  const data = await requestJson<{
+    ok: boolean;
+    matches: MatchSummary[];
+    total?: number;
+  }>(`/api/matches?limit=${limit}&offset=${offset}`);
+
+  return {
+    matches: data.matches ?? [],
+    total: data.total ?? (data.matches ?? []).length,
+    limit,
+    offset,
+  };
 }

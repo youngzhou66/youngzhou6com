@@ -98,25 +98,35 @@ export async function handleMatchesPost(
   );
 }
 
-/** GET /api/matches?limit=20 —— 最近对局列表 */
+/** GET /api/matches?limit=20&offset=0 —— 对局列表（分页，按时间倒序） */
 export async function handleMatchesGet(
   url: URL,
   env: Env,
   cors: Record<string, string>
 ): Promise<Response> {
   const limit = Math.min(Math.max(Number(url.searchParams.get('limit') ?? 20), 1), 100);
+  const offset = Math.max(Number(url.searchParams.get('offset') ?? 0) || 0, 0);
 
-  const { results } = await env.DB.prepare(
-    `SELECT m.id, m.queue_id, m.mode, m.patch, m.played_at, m.duration_sec, m.winning_team,
-            (SELECT COUNT(*) FROM participants p WHERE p.match_id = m.id) AS player_count
-     FROM matches m
-     ORDER BY m.played_at DESC
-     LIMIT ?`
-  )
-    .bind(limit)
-    .all();
+  const [totalRow, { results }] = await Promise.all([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM matches').first<{ n: number }>(),
+    env.DB.prepare(
+      `SELECT m.id, m.queue_id, m.mode, m.patch, m.played_at, m.duration_sec, m.winning_team,
+              (SELECT COUNT(*) FROM participants p WHERE p.match_id = m.id) AS player_count
+       FROM matches m
+       ORDER BY m.played_at DESC, m.id DESC
+       LIMIT ? OFFSET ?`
+    )
+      .bind(limit, offset)
+      .all(),
+  ]);
 
-  return json({ ok: true, matches: results ?? [] }, 200, cors);
+  const total = totalRow?.n ?? 0;
+
+  return json(
+    { ok: true, matches: results ?? [], total, limit, offset },
+    200,
+    cors
+  );
 }
 
 /** GET /api/matches/:id —— 单局详情 */

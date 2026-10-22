@@ -293,16 +293,22 @@ export interface StatsBoardProps {
   variant?: 'page' | 'panel';
 }
 
+const PAGE_SIZE = 20;
+
 export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
   const compact = variant === 'panel';
   const [players, setPlayers] = useState<PlayerStat[]>([]);
   const [matches, setMatches] = useState<MatchSummary[]>([]);
   const [totalMatches, setTotalMatches] = useState(0);
+  const [matchTotal, setMatchTotal] = useState(0);
+  const [page, setPage] = useState(0);
   const [loading, setLoading] = useState(true);
+  const [matchLoading, setMatchLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>('players');
   const [detailId, setDetailId] = useState<string | null>(null);
 
+  // 选手聚合：只需拉一次
   useEffect(() => {
     if (!statsApiConfigured) {
       setLoading(false);
@@ -313,16 +319,12 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
 
     (async () => {
       try {
-        const [stats, recent] = await Promise.all([
-          fetchPlayerStats(),
-          fetchRecentMatches(20),
-        ]);
+        const stats = await fetchPlayerStats();
 
         if (cancelled) return;
 
         setPlayers(stats.players);
         setTotalMatches(stats.totalMatches);
-        setMatches(recent);
       } catch (err) {
         if (!cancelled) setError(err instanceof Error ? err.message : '加载失败');
       } finally {
@@ -335,7 +337,33 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
     };
   }, []);
 
+  // 对局列表：跟随页码翻页（战绩多了也不怕）
+  useEffect(() => {
+    if (!statsApiConfigured) return;
+
+    let cancelled = false;
+    setMatchLoading(true);
+
+    fetchRecentMatches(PAGE_SIZE, page * PAGE_SIZE)
+      .then((result) => {
+        if (cancelled) return;
+        setMatches(result.matches);
+        setMatchTotal(result.total);
+      })
+      .catch(() => {
+        if (!cancelled) setMatches([]);
+      })
+      .finally(() => {
+        if (!cancelled) setMatchLoading(false);
+      });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [page]);
+
   const rows = useMemo(() => players.map(withScore), [players]);
+  const totalPages = Math.max(1, Math.ceil(matchTotal / PAGE_SIZE));
 
   if (!statsApiConfigured) {
     return (
@@ -385,37 +413,74 @@ export default function StatsBoard({ variant = 'page' }: StatsBoardProps) {
             className={`hex-tab hex-tech border ${tab === 'matches' ? 'hex-tab-active' : ''}`}
             style={{ borderColor: tab === 'matches' ? undefined : 'rgba(200,155,60,.18)' }}
           >
-            战绩看板 <span style={{ color: 'var(--hex-muted)' }}>{totalMatches}</span>
-          </button>
-        </div>
-
-        <div className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
-          共 {totalMatches} 局 · {rows.length} 位选手
-        </div>
-      </div>
-
-      <div className="hex-divider mb-3" />
-
-      {tab === 'players' ? (
-        <div className="space-y-3">
-          <div className={`grid gap-2.5 ${compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`}>
-            {rows.map((row, index) => (
-              <PlayerCard key={row.playerName} row={row} rank={index + 1} />
-            ))}
+             战绩看板 <span style={{ color: 'var(--hex-muted)' }}>{matchTotal}</span>
+            </button>
           </div>
 
-          <RankTable rows={rows} />
+          <div className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
+            共 {totalMatches} 局 · {rows.length} 位选手
+          </div>
         </div>
-      ) : (
-        <div className="space-y-3">
-          <RecentMatches matches={matches} onSelect={setDetailId} />
-          <p className="hex-tech text-[11px] leading-relaxed" style={{ color: 'var(--hex-muted)' }}>
-            评分 = 胜率 35 + KDA 25 + 补刀 15 + 伤害 15 + 视野 10；各项有满分线
-            （KDA 5、CS 8/分、伤害 2.5 万、视野 40），超过按满分算。
-            等级：S ≥ 75、A ≥ 65、B ≥ 55、C ≥ 45。
-          </p>
-        </div>
-      )}
+
+        <div className="hex-divider mb-3" />
+
+        {tab === 'players' ? (
+          <div className="space-y-3">
+            <div className={`grid gap-2.5 ${compact ? 'sm:grid-cols-2 lg:grid-cols-3' : 'sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4'}`}>
+              {rows.map((row, index) => (
+                <PlayerCard key={row.playerName} row={row} rank={index + 1} />
+              ))}
+            </div>
+
+            <RankTable rows={rows} />
+          </div>
+        ) : (
+          <div className="space-y-3">
+            {matchLoading && matches.length === 0 ? (
+              <p className="hex-tech text-xs" style={{ color: 'var(--hex-text-dim)' }}>
+                正在读取对局…
+              </p>
+            ) : (
+              <RecentMatches matches={matches} onSelect={setDetailId} />
+            )}
+
+            {matchTotal > PAGE_SIZE && (
+              <div className="flex flex-wrap items-center justify-between gap-2 pt-1">
+                <span className="hex-tech text-[11px]" style={{ color: 'var(--hex-text-dim)' }}>
+                  {page * PAGE_SIZE + 1}–{Math.min((page + 1) * PAGE_SIZE, matchTotal)} / 共 {matchTotal} 局
+                </span>
+
+                <div className="flex items-center gap-1">
+                  <button
+                    onClick={() => setPage((value) => Math.max(0, value - 1))}
+                    disabled={page === 0}
+                    className="hex-tech border px-2 py-1 text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+                    style={{ borderColor: 'rgba(200,155,60,.3)', color: 'var(--hex-gold)' }}
+                  >
+                    ‹ 上一页
+                  </button>
+                  <span className="hex-tech px-2 text-[11px]" style={{ color: 'var(--hex-text)' }}>
+                    {page + 1} / {totalPages}
+                  </span>
+                  <button
+                    onClick={() => setPage((value) => Math.min(totalPages - 1, value + 1))}
+                    disabled={page >= totalPages - 1}
+                    className="hex-tech border px-2 py-1 text-[11px] transition-colors disabled:cursor-not-allowed disabled:opacity-35"
+                    style={{ borderColor: 'rgba(200,155,60,.3)', color: 'var(--hex-gold)' }}
+                  >
+                    下一页 ›
+                  </button>
+                </div>
+              </div>
+            )}
+
+            <p className="hex-tech text-[11px] leading-relaxed" style={{ color: 'var(--hex-muted)' }}>
+              评分 = 胜率 35 + KDA 25 + 补刀 15 + 伤害 15 + 视野 10；各项有满分线
+              （KDA 5、CS 8/分、伤害 2.5 万、视野 40），超过按满分算。
+              等级：S ≥ 75、A ≥ 65、B ≥ 55、C ≥ 45。
+            </p>
+          </div>
+        )}
 
       {detailId && (
         <MatchDetailModal matchId={detailId} onClose={() => setDetailId(null)} />
