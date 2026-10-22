@@ -307,3 +307,30 @@ th {
 .message.bad {
   color: var(--bad);
 }
+
+/* 高级设置折叠条：默认收起，别让使用者以为要自己配置 */
+details.card {
+  padding: 10px 14px;
+}
+
+.config-summary {
+  cursor: pointer;
+  font-size: 13px;
+  color: var(--muted, #94a3b8);
+  list-style: none;
+  user-select: none;
+}
+
+.config-summary::-webkit-details-marker {
+  display: none;
+}
+
+details[open].card .config-summary {
+  margin-bottom: 10px;
+  color: var(--text, #e2e8f0);
+}
+/* hidden 属性可能被 .card 的 display 覆盖，这里强制生效：
+   没选对局时不应该出现空的「对局预览」和「上传这局」 */
+[hidden] {
+  display: none !important;
+}

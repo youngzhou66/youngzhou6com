@@ -79,6 +79,12 @@ async function loadStatus() {
       ? '已保存（留空则不修改）'
       : '和后端 UPLOAD_KEY 一致';
     $('#config-hint').textContent = `配置文件：${data.configPath}`;
+
+    // 已经配好后端地址和密钥时，把这块收起来，别让使用者以为要自己填
+    const configCard = $('#config-card');
+    if (configCard && !(data.backend.apiBase && data.backend.hasKey)) {
+      configCard.open = true;
+    }
   } catch (error) {
     setMessage(error.message, 'bad');
   }
