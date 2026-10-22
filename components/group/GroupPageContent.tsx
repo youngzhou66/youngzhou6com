@@ -48,6 +48,7 @@ import GroupSettings from './GroupSettings';
 import PairConstraintEditor from './PairConstraintEditor';
 import PlayerSelector from './PlayerSelector';
 import PositionLockEditor from './PositionLockEditor';
+import StatsPanel from './StatsPanel';
 import TeamResult from './TeamResult';
 import TierTable from './TierTable';
 
@@ -505,6 +506,9 @@ export default function GroupPageContent() {
               onRemoveCustomPlayer={removeCustomPlayer}
               onClearCustomPlayers={clearCustomPlayers}
             />
+
+            <StatsPanel />
+
             <GroupSettings
               selectedCount={selected.length}
               sortMode={sortMode}
