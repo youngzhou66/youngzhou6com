@@ -1,0 +1,41 @@
+import {
+  handleMatchGet,
+  handleMatchesGet,
+  handleMatchesPost,
+} from './handlers/matches';
+import { handlePlayerStats } from './handlers/stats';
+import { corsHeaders, json, preflight } from './lib/http';
+import type { Env } from './types';
+
+const MATCH_DETAIL_RE = /^\/api\/matches\/([^/]+)$/;
+
+export default {
+  async fetch(request: Request, env: Env): Promise<Response> {
+    const url = new URL(request.url);
+    const path = url.pathname.replace(/\/+$/, '') || '/';
+    const cors = corsHeaders(request, env);
+
+    if (request.method === 'OPTIONS') return preflight(cors);
+
+    if (path === '/api/health') {
+      return json({ ok: true, service: 'lol-stats-api' }, 200, cors);
+    }
+
+    if (path === '/api/matches') {
+      if (request.method === 'POST') return handleMatchesPost(request, env, cors);
+      if (request.method === 'GET') return handleMatchesGet(url, env, cors);
+      return json({ ok: false, error: 'method_not_allowed' }, 405, cors);
+    }
+
+    const detail = path.match(MATCH_DETAIL_RE);
+    if (detail && request.method === 'GET') {
+      return handleMatchGet(decodeURIComponent(detail[1]), env, cors);
+    }
+
+    if (path === '/api/stats/players' && request.method === 'GET') {
+      return handlePlayerStats(env, cors);
+    }
+
+    return json({ ok: false, error: 'not_found' }, 404, cors);
+  },
+};

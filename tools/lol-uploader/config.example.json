@@ -1,0 +1,8 @@
+{
+  "apiBase": "https://lol-stats-api.<你的子域>.workers.dev",
+  "uploadKey": "<和后端 UPLOAD_KEY 保持一致>",
+  "nameMap": {
+    "游戏里的召唤师名": "站内玩家名"
+  },
+  "autoOpen": true
+}

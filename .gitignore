@@ -32,3 +32,9 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# 后端 / 工具目录的依赖与本地状态
+node_modules/
+/api/.wrangler
+/api/.dev.vars
+/tools/lol-uploader/config.json

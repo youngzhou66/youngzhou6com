@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>内战战绩上传</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="head">
+        <h1>内战战绩上传</h1>
+        <div class="badges">
+          <span id="client-badge" class="badge">客户端：检测中…</span>
+          <span id="backend-badge" class="badge">后端：未配置</span>
+        </div>
+      </header>
+
+      <section class="card">
+        <div class="row">
+          <label>
+            后端地址
+            <input id="api-base" placeholder="https://xxx.workers.dev" />
+          </label>
+          <label>
+            上传密钥
+            <input id="upload-key" type="password" placeholder="和后端 UPLOAD_KEY 一致" />
+          </label>
+          <button id="save-config" class="btn ghost">保存</button>
+        </div>
+        <p class="hint" id="config-hint"></p>
+      </section>
+
+      <section class="card">
+        <div class="row spread">
+          <h2>最近对局</h2>
+          <div class="row">
+            <select id="count">
+              <option value="10">10 局</option>
+              <option value="20" selected>20 局</option>
+              <option value="40">40 局</option>
+            </select>
+            <button id="refresh" class="btn">读取最近对局</button>
+          </div>
+        </div>
+        <div id="games" class="games"></div>
+      </section>
+
+      <section class="card" id="preview-card" hidden>
+        <div class="row spread">
+          <h2 id="preview-title">对局预览</h2>
+          <div class="row">
+            <button id="close-preview" class="btn ghost">关闭</button>
+            <button id="upload" class="btn primary">上传这局</button>
+          </div>
+        </div>
+        <p class="hint">下面可以改「站内玩家名」：左边是游戏里的召唤师名，右边填你们群里的名字。</p>
+        <div class="table-wrap">
+          <table id="preview-table">
+            <thead>
+              <tr>
+                <th>队伍</th>
+                <th>位置</th>
+                <th>英雄</th>
+                <th>召唤师名</th>
+                <th>站内玩家名</th>
+                <th>K/D/A</th>
+                <th>补刀</th>
+                <th>结果</th>
+              </tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+      </section>
+
+      <p id="message" class="message"></p>
+    </main>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

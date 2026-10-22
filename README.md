@@ -477,6 +477,18 @@ npm run build
 编辑 `data/players.ts` 中的 `TIER_INFO`（影响 ELO 值、颜色、图标）或
 `PLAYERS` 数组中的玩家位置配置。
 
+## 📁 项目结构
+
+| 目录 | 是什么 | 部署 |
+|---|---|---|
+| `app/` `components/` `lib/` `data/` | 前端（Next.js 静态导出，纯静态） | Cloudflare Pages |
+| `api/` | 战绩后端（Cloudflare Worker + D1），见 `api/README.md` | Cloudflare Workers（免费） |
+| `tools/lol-uploader/` | 本地小网页，读客户端对局并上传，见其 `README.md` | 本地运行，不部署 |
+
+前后端唯一耦合点是 HTTP 接口：前端所有后端调用都收敛在 `lib/stats/api.ts`，
+后端地址通过构建变量 `NEXT_PUBLIC_STATS_API_BASE` 注入。不配这个变量时，
+`/stats` 页面会显示配置指引，站点其它功能完全不受影响。
+
 ---
 
 Made with ❤️ using Next.js & Tailwind CSS

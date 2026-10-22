@@ -1,0 +1,18 @@
+name = "lol-stats-api"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+
+# Cloudflare D1（SQLite）绑定
+# 第一次部署前：npx wrangler d1 create lol-stats
+# 然后把输出的 database_id 填到下面
+[[d1_databases]]
+binding = "DB"
+database_name = "lol-stats"
+database_id = "<把 npx wrangler d1 create 输出的 database_id 填这里>"
+
+[vars]
+# 允许跨域的来源（逗号分隔）：线上站点 + 本地开发
+ALLOWED_ORIGINS = "https://youngzhou6.space,http://localhost:3000,http://127.0.0.1:3000"
+
+# 上传用的共享密钥请用 secret 设置，不要写在这里：
+#   npx wrangler secret put UPLOAD_KEY

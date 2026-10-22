@@ -1,0 +1,13 @@
+{
+  "name": "lol-uploader",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "本地小网页：读取英雄联盟客户端最近对局并上传到战绩后端",
+  "scripts": {
+    "start": "node src/server.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

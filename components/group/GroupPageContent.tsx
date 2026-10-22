@@ -8,6 +8,7 @@ import {
   useState,
 } from 'react';
 import { motion } from 'framer-motion';
+import Link from 'next/link';
 import {
   PLAYERS as BASE_PLAYERS,
   type Player,
@@ -547,6 +548,15 @@ export default function GroupPageContent() {
           />
 
           <TierTable />
+
+          <div className="mt-6 text-center">
+            <Link
+              href="/stats"
+              className="text-sm text-cyan-300/80 transition-colors hover:text-cyan-200"
+            >
+              📊 查看内战战绩 →
+            </Link>
+          </div>
         </div>
       </div>
 
