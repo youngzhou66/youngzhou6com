@@ -85,23 +85,36 @@ Write-Host ("  wrangler {0}" -f (& node $wrangler --version))
 # ---------- 1. 登录 ----------
 Step '登录 Cloudflare'
 
-$whoami = Invoke-Wrangler -Arguments @('whoami') -Quiet
-
-# 注意：wrangler 4 在"未登录"时退出码也是 0，只能看输出和凭据文件
 $credFile = Join-Path $env:USERPROFILE '.wrangler\config\default.toml'
-$notLoggedIn = ($whoami.Output -match 'not authenticated') -or (-not (Test-Path $credFile))
 
-if ($notLoggedIn) {
-  Write-Host '  尚未登录。接下来会打开浏览器，请在网页里点 "Allow" 授权。' -ForegroundColor Yellow
-  Write-Host '  如果浏览器没自动打开，脚本会打印一个链接，手动复制到浏览器。' -ForegroundColor DarkGray
+function Test-LoggedIn {
+  if (-not (Test-Path $credFile)) { return $false }
 
-  $login = Invoke-Wrangler -Arguments @('login')
-  if ($login.Code -ne 0) {
-    Fail '登录失败（浏览器里没有完成授权？）'
-  }
+  $who = Invoke-Wrangler -Arguments @('whoami') -Quiet
+  return ($who.Output -notmatch 'not authenticated')
+}
 
-  if (-not (Test-Path $credFile)) {
-    Fail '浏览器授权没有完成写入凭据，请重试。也可以手动执行：npx wrangler login'
+if (-not (Test-LoggedIn)) {
+  Write-Host '  尚未登录。' -ForegroundColor Yellow
+  Write-Host '  浏览器会自动打开 Cloudflare 授权页，登录后点 "Allow"。' -ForegroundColor DarkGray
+  Write-Host '  如果浏览器没打开，把下面打印的链接复制到浏览器里。' -ForegroundColor DarkGray
+  Write-Host ''
+
+  # 关键：登录必须让 wrangler 直接连终端，不能用管道捕获输出，
+  # 否则它检测到 stdout 不是 TTY，交互流程会直接坏掉。
+  & node $wrangler login
+
+  if (-not (Test-LoggedIn)) {
+    Write-Host ''
+    Write-Host '  自动登录没成功，请另开一个窗口手动执行下面两条命令：' -ForegroundColor Yellow
+    Write-Host ("    cd {0}" -f $PSScriptRoot) -ForegroundColor White
+    Write-Host '    node node_modules\wrangler\bin\wrangler.js login' -ForegroundColor White
+    Write-Host ''
+    Read-Host '  授权完成、看到成功提示后，回到这里按回车继续'
+
+    if (-not (Test-LoggedIn)) {
+      Fail '仍未检测到登录凭据（~\.wrangler\config\default.toml 不存在），请确认浏览器里点了 Allow'
+    }
   }
 }
 Write-Host '  已登录' -ForegroundColor Green
@@ -165,9 +178,11 @@ if (Test-Path $keyPath) {
   Write-Host ("  已保存到 {0}（已加入 .gitignore）" -f $keyPath) -ForegroundColor DarkGray
 }
 
-$secret = Invoke-Wrangler -Arguments @('secret', 'put', 'UPLOAD_KEY') -Quiet
-if ($secret.Code -ne 0) {
-  Fail '设置密钥失败（可手动执行 npx wrangler secret put UPLOAD_KEY）'
+# 密钥用 stdin 喂给 wrangler；这里也不能用管道捕获输出（会破坏它的交互）
+$uploadKey | & node $wrangler secret put UPLOAD_KEY
+if ($LASTEXITCODE -ne 0) {
+  Fail ('设置密钥失败。也可以手动执行：' +
+    'node node_modules\wrangler\bin\wrangler.js secret put UPLOAD_KEY，然后粘贴密钥回车')
 }
 Write-Host '  密钥已写入' -ForegroundColor Green
 
