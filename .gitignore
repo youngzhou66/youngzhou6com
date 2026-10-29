@@ -40,3 +40,9 @@ node_modules/
 /tools/lol-uploader/config.json
 /api/.upload-key.txt
 /api/setup.log
+
+# 发版脚本的产物
+/dist/
+
+# 上传工具打包产物
+/_dist/
