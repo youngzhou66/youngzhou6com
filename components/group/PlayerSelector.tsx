@@ -17,8 +17,6 @@ import {
 } from '@/lib/players/search';
 import {
   MAX_PLAYER_NAME_LENGTH,
-  PLAYER_CARD_HEIGHT,
-  PLAYER_CARD_WIDTH,
   tagStyleFor,
 } from '@/lib/players/tags';
 import TagPicker from './TagPicker';
@@ -365,7 +363,7 @@ export default function PlayerSelector({
           </button>
         </div>
       ) : (
-        <div className="flex flex-wrap gap-2">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(140px,1fr))] gap-2.5">
           {visiblePlayers.map((player) => {
             const isCustom = customPlayers.some(
               (customPlayer) => customPlayer.name === player.name
@@ -376,12 +374,18 @@ export default function PlayerSelector({
             return (
               <div
                 key={player.name}
-                className={`${PLAYER_CARD_WIDTH} ${PLAYER_CARD_HEIGHT} flex flex-col justify-center rounded-xl border px-2 py-1.5 transition-all ${
+                className={`group relative flex min-h-[86px] flex-col justify-center rounded-2xl border px-2.5 py-2 transition-all ${
                   isSelected
                     ? 'border-cyan-400/70 bg-cyan-400/[0.16] shadow-[0_0_0_1px_rgba(34,211,238,0.32),0_10px_24px_-16px_rgba(34,211,238,0.9)]'
                     : 'border-white/10 bg-white/[0.04] hover:border-white/25 hover:bg-white/[0.08]'
                 } ${isCustom ? 'ring-1 ring-cyan-400/50' : ''}`}
               >
+                {isSelected && (
+                  <span className="absolute right-1.5 top-1.5 flex h-4 w-4 items-center justify-center rounded-full bg-cyan-400 text-[10px] font-bold text-slate-900">
+                    ✓
+                  </span>
+                )}
+
                 <button
                   onClick={() => onTogglePlayer(player.name)}
                   title={player.name}
@@ -393,16 +397,27 @@ export default function PlayerSelector({
                 </button>
 
                 {tags.length > 0 && (
-                  <div
-                    className="mt-1 flex items-center justify-center gap-1"
-                    title={tags.join(' / ')}
-                  >
-                    <TagChip label={tags[0]} />
-                    {tags.length > 1 && (
-                      <span className="text-[10px] leading-none text-gray-500">
-                        +{tags.length - 1}
+                  <div className="mt-1.5 flex flex-wrap items-center justify-center gap-1">
+                    {tags.slice(0, 2).map((tag) => (
+                      <TagChip key={tag} label={tag} />
+                    ))}
+                    {tags.length > 2 && (
+                      <span
+                        className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] leading-tight text-gray-400"
+                        title={tags.join(' / ')}
+                      >
+                        +{tags.length - 2}
                       </span>
                     )}
+                  </div>
+                )}
+
+                {/* 悬停时浮出完整标签，避免卡片里塞不下 */}
+                {tags.length > 2 && (
+                  <div className="pointer-events-none absolute left-1/2 top-full z-20 mt-1 hidden w-max max-w-[220px] -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-lg border border-white/15 bg-[#0b1220]/95 px-2 py-1.5 shadow-lg group-hover:flex">
+                    {tags.map((tag) => (
+                      <TagChip key={tag} label={tag} />
+                    ))}
                   </div>
                 )}
               </div>
