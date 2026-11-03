@@ -50,6 +50,12 @@ import PlayerSelector from './PlayerSelector';
 import PositionLockEditor from './PositionLockEditor';
 import StatsPanel from './StatsPanel';
 import TeamResult from './TeamResult';
+import GroupHistoryModal from './GroupHistoryModal';
+import {
+  appendGroupHistory,
+  readGroupHistory,
+  type GroupHistoryEntry,
+} from '@/lib/grouping/history';
 import TierTable from './TierTable';
 
 export default function GroupPageContent() {
@@ -71,6 +77,14 @@ export default function GroupPageContent() {
   const [threshold, setThreshold] = useState(DEFAULT_ELO_THRESHOLD);
   const [showAddForm, setShowAddForm] = useState(false);
   const [showAlgorithm, setShowAlgorithm] = useState(false);
+  const [showHistory, setShowHistory] = useState(false);
+  const [history, setHistory] = useState<GroupHistoryEntry[]>([]);
+
+  // 历史只存在本浏览器，挂载时读一次
+  useEffect(() => {
+    setHistory(readGroupHistory());
+  }, []);
+
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [newPlayerName, setNewPlayerName] = useState('');
   const [newPlayerTiers, setNewPlayerTiers] = useState<
@@ -210,6 +224,29 @@ export default function GroupPageContent() {
         totalWeightedElo: weightedElo2,
       },
     ]);
+
+    // 记一笔分组历史，方便以后核对"某人是不是总在同一位置"
+    if (result.team1.length > 0) {
+      setHistory(
+        appendGroupHistory({
+          mode: sortMode,
+          threshold,
+          diff: Math.abs(weightedElo1 - weightedElo2),
+          blue: result.team1.map((entry) => ({
+            name: entry.player.name,
+            position: entry.position,
+            tier: entry.tier,
+            weightedElo: entry.weightedElo,
+          })),
+          red: result.team2.map((entry) => ({
+            name: entry.player.name,
+            position: entry.position,
+            tier: entry.tier,
+            weightedElo: entry.weightedElo,
+          })),
+        })
+      );
+    }
   }, [
     selected,
     sortMode,
@@ -560,6 +597,13 @@ export default function GroupPageContent() {
             >
               📊 查看内战战绩 →
             </Link>
+
+            <button
+              onClick={() => setShowHistory(true)}
+              className="text-sm text-gray-400 transition-colors hover:text-white"
+            >
+              📜 分组历史{history.length > 0 ? `（${history.length}）` : ''}
+            </button>
           </div>
         </div>
       </div>
@@ -576,6 +620,12 @@ export default function GroupPageContent() {
       <AnnouncementModal
         isOpen={showAnnouncement}
         onClose={() => setShowAnnouncement(false)}
+      />
+      <GroupHistoryModal
+        open={showHistory}
+        history={history}
+        onChange={setHistory}
+        onClose={() => setShowHistory(false)}
       />
     </div>
   );

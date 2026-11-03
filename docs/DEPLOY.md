@@ -118,7 +118,7 @@ git commit -m "说明这次改了什么"
 git -c http.proxy=http://127.0.0.1:7892 -c https.proxy=http://127.0.0.1:7892 push origin master_lol
 ```
 
-> 版本号只在 `package.json` / 公告 / README 里，不改也不算错——
+> 版本号只在 `package.json` / 公告 / README 里，不改也不算错——  
 > 只有正式发版（对外说"更新了 vX.Y"）才需要同步改这三处。
 
 ---
@@ -137,23 +137,23 @@ git -c http.proxy=http://127.0.0.1:7892 -c https.proxy=http://127.0.0.1:7892 pus
 
 ## 6. 出问题怎么查
 
-| 现象 | 大概率原因 | 怎么办 |
-|---|---|---|
-| 构建报错 | 类型或测试没过 | 看 `release.cmd` 停在哪一步，把报错发我 |
-| 页面打不开 / 白屏 | 上传的是 `out` 文件夹而不是里面的内容 | 重新传，根目录要有 `index.html` |
-| 战绩面板显示"后端还没配置" | 构建时没读到 `.env.production` | 确认 `.env.production` 存在，重新 `release.cmd` |
-| 战绩面板"加载失败" | 浏览器连不上 `stats-api.youngzhou6.space` | 浏览器打开 `https://stats-api.youngzhou6.space/api/health`，看到 `{"ok":true}` 就说明通了 |
-| 朋友那边打不开 / 很慢 | 缓存头没生效 | 确认 `out/_headers` 传上去了；否则在 CF 加 Cache Rules |
-| 上传战绩 401 | 密钥不对 | `cd api && npx wrangler secret put UPLOAD_KEY` 重设，同步改工具 `config.json` |
+| 现象             | 大概率原因                               | 怎么办                                                                          |
+| -------------- | ----------------------------------- | ---------------------------------------------------------------------------- |
+| 构建报错           | 类型或测试没过                             | 看 `release.cmd` 停在哪一步，把报错发我                                                  |
+| 页面打不开 / 白屏     | 上传的是 `out` 文件夹而不是里面的内容              | 重新传，根目录要有 `index.html`                                                       |
+| 战绩面板显示"后端还没配置" | 构建时没读到 `.env.production`            | 确认 `.env.production` 存在，重新 `release.cmd`                                     |
+| 战绩面板"加载失败"     | 浏览器连不上 `stats-api.youngzhou6.space` | 浏览器打开 `https://stats-api.youngzhou6.space/api/health`，看到 `{"ok":true}` 就说明通了 |
+| 朋友那边打不开 / 很慢   | 缓存头没生效                              | 确认 `out/_headers` 传上去了；否则在 CF 加 Cache Rules                                  |
+| 上传战绩 401       | 密钥不对                                | `cd api && npx wrangler secret put UPLOAD_KEY` 重设，同步改工具 `config.json`        |
 
 ---
 
 ## 7. 一次完整发版的耗时
 
-| 步骤 | 时间 |
-|---|---|
+| 步骤                               | 时间     |
+| -------------------------------- | ------ |
 | `release.cmd`（检查 + 测试 + 构建 + 打包） | 约 40 秒 |
-| 上传 Cloudflare | 约 20 秒 |
-| 验证 | 1 分钟 |
+| 上传 Cloudflare                    | 约 20 秒 |
+| 验证                               | 1 分钟   |
 
 **后端不用每次发**，只有改接口或表结构时才需要。

@@ -94,5 +94,5 @@ export const PLAYERS: Player[] = [
   { name: '爱的日记',     tags: ['ikun战神'], positions: { top: 'hang', jungle: 'hangbaole', mid: 'hangbaole', adc: 'hangbaole', support: 'hangbaole' } },
   { name: '小碗儿凶巴巴',     tags: ['ikun战神'], positions: { top: 'hang', jungle: 'hangbaole', mid: 'hangbaole', adc: 'hangbaole', support: 'hang' } },
   { name: '热河路',     tags: ['ikun战神'], positions: { top: 'hang', jungle: 'hangbaole', mid: 'hangbaole', adc: 'hangbaole', support: 'hang' } },
-  { name: '向日葵班阿呆', tags: [], positions: { top: 'hang', jungle: 'hangbaole', mid: 'hangbaole', adc: 'hang', support: 'hangbaole' } },
+  { name: '向日葵班阿呆', tags: ['ikun战神'], positions: { top: 'hang', jungle: 'hangbaole', mid: 'hangbaole', adc: 'hang', support: 'hangbaole' } },
 ];
