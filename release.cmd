@@ -42,7 +42,7 @@ if errorlevel 1 (
 echo [4/4] 打包 out 为 zip...
 if not exist dist mkdir dist
 if exist dist\site.zip del /q dist\site.zip
-powershell -NoProfile -Command "Compress-Archive -Path 'out\*' -DestinationPath 'dist\site.zip' -Force"
+powershell -NoProfile -ExecutionPolicy Bypass -File "scripts\make-site-zip.ps1"
 if errorlevel 1 (
   echo   [X] 打包失败
   pause
