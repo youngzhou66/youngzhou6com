@@ -50,14 +50,22 @@ export default function ChampionPickCard({
   const title = `${champion.name} · OP.GG #${champion.rank} · 胜率 ${champion.winRate.toFixed(1)}% · 登场率 ${champion.pickRate.toFixed(1)}%`;
 
   if (compact) {
+    const compactWinColor =
+      champion.winRate >= 50 ? 'text-emerald-300' : 'text-red-300';
+
     return (
       <div
         title={title}
-        className="flex min-w-0 flex-col items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-1 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
+        className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-white/10 bg-white/[0.04] px-1 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
       >
         <ChampionIcon name={champion.name} url={champion.imageUrl} sizeClass="h-8 w-8" />
         <div className="w-full break-words text-center text-[10px] font-medium leading-[1.15] text-gray-200">
           {champion.name}
+        </div>
+        {/* 3 个英雄时也要能看到胜率/登场率，压成一行小字 */}
+        <div className="tnum flex items-center gap-1 text-[9px] leading-none">
+          <span className={compactWinColor}>胜{champion.winRate.toFixed(1)}</span>
+          <span className="text-sky-300/80">登{champion.pickRate.toFixed(1)}</span>
         </div>
       </div>
     );
