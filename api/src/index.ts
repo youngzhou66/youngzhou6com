@@ -4,6 +4,11 @@ import {
   handleMatchesPost,
 } from './handlers/matches';
 import { handlePlayerStats } from './handlers/stats';
+import {
+  handleGroupSessionPost,
+  handleGroupSessionsGet,
+  handleGroupStatsGet,
+} from './handlers/groups';
 import { corsHeaders, json, preflight } from './lib/http';
 import type { Env } from './types';
 
@@ -34,6 +39,16 @@ export default {
 
     if (path === '/api/stats/players' && request.method === 'GET') {
       return handlePlayerStats(env, cors);
+    }
+
+    if (path === '/api/group-sessions') {
+      if (request.method === 'POST') return handleGroupSessionPost(request, env, cors);
+      if (request.method === 'GET') return handleGroupSessionsGet(url, env, cors);
+      return json({ ok: false, error: 'method_not_allowed' }, 405, cors);
+    }
+
+    if (path === '/api/group-stats' && request.method === 'GET') {
+      return handleGroupStatsGet(url, env, cors);
     }
 
     return json({ ok: false, error: 'not_found' }, 404, cors);

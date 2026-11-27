@@ -51,6 +51,8 @@ import PositionLockEditor from './PositionLockEditor';
 import StatsPanel from './StatsPanel';
 import TeamResult from './TeamResult';
 import GroupHistoryModal from './GroupHistoryModal';
+import GroupDiceBoard from './GroupDiceBoard';
+import { postGroupSession } from '@/lib/grouping/remote';
 import {
   appendGroupHistory,
   readGroupHistory,
@@ -246,6 +248,26 @@ export default function GroupPageContent() {
           })),
         })
       );
+
+      // 同时写一份到服务端，页面底部的「摇骰子记录」读它（失败不影响本次分组）
+      void postGroupSession({
+        createdAt: new Date().toISOString(),
+        mode: sortMode,
+        threshold,
+        diff: Math.abs(weightedElo1 - weightedElo2),
+        blue: result.team1.map((entry) => ({
+          name: entry.player.name,
+          position: entry.position,
+          tier: entry.tier,
+          weightElo: entry.weightedElo,
+        })),
+        red: result.team2.map((entry) => ({
+          name: entry.player.name,
+          position: entry.position,
+          tier: entry.tier,
+          weightElo: entry.weightedElo,
+        })),
+      });
     }
   }, [
     selected,
@@ -589,6 +611,8 @@ export default function GroupPageContent() {
           />
 
           <TierTable />
+
+          <GroupDiceBoard />
 
           <div className="mt-6 text-center">
             <Link

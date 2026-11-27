@@ -1,0 +1,284 @@
+import type { Env } from '../types';
+
+/** 合法的位置与档位（与前端 data/players.ts 保持一致） */
+const POSITIONS = new Set(['top', 'jungle', 'mid', 'adc', 'support']);
+const TIERS = new Set([
+  'hangbaole',
+  'hang',
+  'dingji',
+  'renshangren',
+  'npc',
+  'lawanle',
+  'renji',
+]);
+
+interface EntryPayload {
+  name: string;
+  position: string;
+  tier: string;
+  weightElo: number;
+}
+
+interface SessionPayload {
+  createdAt: string;
+  mode: 'balanced' | 'random';
+  threshold: number;
+  diff: number;
+  blue: EntryPayload[];
+  red: EntryPayload[];
+}
+
+function isRecord(value: unknown): value is Record<string, unknown> {
+  return typeof value === 'object' && value !== null && !Array.isArray(value);
+}
+
+/** 取字符串并裁剪长度（空串表示不合法） */
+function text(value: unknown, max: number): string {
+  if (typeof value !== 'string') return '';
+
+  return value.trim().slice(0, max);
+}
+
+function num(value: unknown, fallback: number): number {
+  return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
+}
+
+function parseEntries(value: unknown): EntryPayload[] | null {
+  if (!Array.isArray(value) || value.length !== 5) return null;
+
+  const out: EntryPayload[] = [];
+
+  for (const raw of value) {
+    if (!isRecord(raw)) return null;
+
+    const name = text(raw.name, 32);
+    const position = text(raw.position, 16);
+    const tier = text(raw.tier, 24);
+
+    if (!name || !position || !tier) return null;
+    if (!POSITIONS.has(position) || !TIERS.has(tier)) return null;
+
+    out.push({
+      name,
+      position,
+      tier,
+      weightElo: num(raw.weightElo, 0),
+    });
+  }
+
+  return out;
+}
+
+function parsePayload(raw: unknown): SessionPayload | null {
+  if (!isRecord(raw)) return null;
+
+  const blue = parseEntries(raw.blue);
+  const red = parseEntries(raw.red);
+
+  if (!blue || !red) return null;
+
+  const mode = raw.mode === 'random' ? 'random' : 'balanced';
+
+  return {
+    createdAt: text(raw.createdAt, 40) || new Date().toISOString(),
+    mode,
+    threshold: num(raw.threshold, 0.1),
+    diff: num(raw.diff, 0),
+    blue,
+    red,
+  };
+}
+
+/** POST /api/group-sessions —— 上报一次分组结果 */
+export async function handleGroupSessionPost(
+  request: Request,
+  env: Env,
+  cors: Record<string, string>
+): Promise<Response> {
+  let body: unknown;
+
+  try {
+    body = await request.json();
+  } catch {
+    return Response.json({ ok: false, error: 'invalid_json' }, { status: 400, headers: cors });
+  }
+
+  const payload = parsePayload(body);
+
+  if (!payload) {
+    return Response.json(
+      { ok: false, error: 'invalid_payload：需要蓝红各 5 人，位置与档位需合法' },
+      { status: 400, headers: cors }
+    );
+  }
+
+  // 同一个时间戳重复提交直接忽略（前端重试、双开都不会灌出重复记录）
+  const id = `g${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+
+  const insertSession = env.DB.prepare(
+    `INSERT INTO group_sessions (id, created_at, mode, threshold, diff)
+     VALUES (?, ?, ?, ?, ?)`
+  ).bind(id, payload.createdAt, payload.mode, payload.threshold, payload.diff);
+
+  const insertEntry = env.DB.prepare(
+    `INSERT INTO group_entries (session_id, player_name, position, tier, weight_elo, team_id)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  );
+
+  const statements = [insertSession];
+
+  for (const [teamId, list] of [
+    [100, payload.blue],
+    [200, payload.red],
+  ] as const) {
+    for (const entry of list) {
+      statements.push(
+        insertEntry.bind(id, entry.name, entry.position, entry.tier, entry.weightElo, teamId)
+      );
+    }
+  }
+
+  await env.DB.batch(statements);
+
+  return Response.json({ ok: true, id }, { status: 201, headers: cors });
+}
+
+/** GET /api/group-sessions?limit=12 —— 最近的分组记录（含 10 人位置） */
+export async function handleGroupSessionsGet(
+  url: URL,
+  env: Env,
+  cors: Record<string, string>
+): Promise<Response> {
+  const limit = Math.min(
+    Math.max(Number(url.searchParams.get('limit') ?? 20) || 20, 1),
+    100
+  );
+  const offset = Math.max(Number(url.searchParams.get('offset') ?? 0) || 0, 0);
+
+  const [totalRow, { results: sessions }] = await Promise.all([
+    env.DB.prepare('SELECT COUNT(*) AS n FROM group_sessions').first<{ n: number }>(),
+    env.DB.prepare(
+      `SELECT id, created_at, mode, threshold, diff
+       FROM group_sessions
+       ORDER BY created_at DESC, id DESC
+       LIMIT ? OFFSET ?`
+    )
+      .bind(limit, offset)
+      .all<{ id: string; created_at: string; mode: string; threshold: number; diff: number }>(),
+  ]);
+
+  const total = totalRow?.n ?? 0;
+
+  const list = sessions ?? [];
+
+  if (list.length === 0) {
+    return Response.json({ ok: true, sessions: [], total, limit, offset }, { headers: cors });
+  }
+
+  const ids = list.map((row) => row.id);
+  const placeholders = ids.map(() => '?').join(',');
+
+  const { results: entries } = await env.DB.prepare(
+    `SELECT session_id, player_name, position, tier, weight_elo, team_id
+     FROM group_entries
+     WHERE session_id IN (${placeholders})`
+  )
+    .bind(...ids)
+    .all<{
+      session_id: string;
+      player_name: string;
+      position: string;
+      tier: string;
+      weight_elo: number;
+      team_id: number;
+    }>();
+
+  const bySession = new Map<string, typeof entries>();
+
+  for (const row of entries ?? []) {
+    const list2 = bySession.get(row.session_id) ?? [];
+    list2.push(row);
+    bySession.set(row.session_id, list2);
+  }
+
+  return Response.json(
+    {
+      ok: true,
+      total,
+      limit,
+      offset,
+      sessions: list.map((session) => ({
+        id: session.id,
+        createdAt: session.created_at,
+        mode: session.mode,
+        threshold: session.threshold,
+        diff: session.diff,
+        blue: (bySession.get(session.id) ?? [])
+          .filter((row) => row.team_id === 100)
+          .map((row) => ({
+            name: row.player_name,
+            position: row.position,
+            tier: row.tier,
+            weightElo: row.weight_elo,
+          })),
+        red: (bySession.get(session.id) ?? [])
+          .filter((row) => row.team_id === 200)
+          .map((row) => ({
+            name: row.player_name,
+            position: row.position,
+            tier: row.tier,
+            weightElo: row.weight_elo,
+          })),
+      })),
+    },
+    { headers: cors }
+  );
+}
+
+/** GET /api/group-stats?limit=50 —— 最近 N 次里每人各位置的次数 */
+export async function handleGroupStatsGet(
+  url: URL,
+  env: Env,
+  cors: Record<string, string>
+): Promise<Response> {
+  const limit = Math.min(
+    Math.max(Number(url.searchParams.get('limit') ?? 50) || 50, 1),
+    200
+  );
+
+  const { results } = await env.DB.prepare(
+    `SELECT e.player_name, e.position, COUNT(*) AS n
+     FROM group_entries e
+     JOIN (
+       SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
+     ) s ON s.id = e.session_id
+     GROUP BY e.player_name, e.position`
+  )
+    .bind(limit)
+    .all<{ player_name: string; position: string; n: number }>();
+
+  const map = new Map<
+    string,
+    { name: string; total: number; counts: Record<string, number> }
+  >();
+
+  for (const row of results ?? []) {
+    let stat = map.get(row.player_name);
+
+    if (!stat) {
+      stat = {
+        name: row.player_name,
+        total: 0,
+        counts: { top: 0, jungle: 0, mid: 0, adc: 0, support: 0 },
+      };
+      map.set(row.player_name, stat);
+    }
+
+    stat.counts[row.position] = (stat.counts[row.position] ?? 0) + row.n;
+    stat.total += row.n;
+  }
+
+  const players = [...map.values()].sort((a, b) => b.total - a.total);
+
+  return Response.json({ ok: true, limit, players }, { headers: cors });
+}

@@ -1,0 +1,123 @@
+/**
+ * 分组记录的服务端读写。
+ *
+ * 与 `./history`（localStorage 版本）的区别：
+ * - history 只存在当前浏览器，用于"我自己的历史"
+ * - 这里走 Cloudflare Worker，存一份公共记录，页面底部的「摇骰子记录」读它，
+ *   所有人看到的是同一份数据
+ *
+ * 上报失败不影响分组本身（fire-and-forget），只是这条记录不进公共历史。
+ */
+
+import type { Position, TierKey } from '@/data/players';
+import type { SortMode } from './types';
+
+const API_BASE = (
+  process.env.NEXT_PUBLIC_STATS_API_BASE ?? ''
+).replace(/\/+$/, '');
+
+export const diceApiConfigured = API_BASE.length > 0;
+
+export interface DiceEntry {
+  name: string;
+  position: Position;
+  tier: TierKey;
+  weightElo: number;
+}
+
+export interface DiceSession {
+  id: string;
+  createdAt: string;
+  mode: SortMode;
+  threshold: number;
+  diff: number;
+  blue: DiceEntry[];
+  red: DiceEntry[];
+}
+
+export interface DiceSessionPage {
+  sessions: DiceSession[];
+  total: number;
+  limit: number;
+  offset: number;
+}
+
+export interface DicePositionStat {
+  name: string;
+  total: number;
+  counts: Record<Position, number>;
+}
+
+async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), 12_000);
+
+  try {
+    const response = await fetch(`${API_BASE}${path}`, {
+      ...init,
+      signal: controller.signal,
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP ${response.status}`);
+    }
+
+    return (await response.json()) as T;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** 上报一次分组结果；失败返回 false，调用方不需要处理异常 */
+export async function postGroupSession(payload: {
+  createdAt: string;
+  mode: SortMode;
+  threshold: number;
+  diff: number;
+  blue: DiceEntry[];
+  red: DiceEntry[];
+}): Promise<boolean> {
+  if (!diceApiConfigured) return false;
+
+  try {
+    await requestJson<{ ok: boolean }>('/api/group-sessions', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      body: JSON.stringify(payload),
+    });
+
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+export async function fetchGroupSessions(
+  limit = 20,
+  offset = 0
+): Promise<DiceSessionPage> {
+  const data = await requestJson<{
+    ok: boolean;
+    sessions?: DiceSession[];
+    total?: number;
+  }>(`/api/group-sessions?limit=${limit}&offset=${offset}`);
+
+  return {
+    sessions: data.sessions ?? [],
+    total: data.total ?? (data.sessions ?? []).length,
+    limit,
+    offset,
+  };
+}
+
+export async function fetchGroupStats(
+  limit = 50
+): Promise<{ players: DicePositionStat[]; limit: number }> {
+  const data = await requestJson<{
+    ok: boolean;
+    players?: DicePositionStat[];
+    limit?: number;
+  }>(`/api/group-stats?limit=${limit}`);
+
+  return { players: data.players ?? [], limit: data.limit ?? limit };
+}
