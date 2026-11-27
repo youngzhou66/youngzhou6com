@@ -1,12 +1,68 @@
+'use client';
+
+import { useState } from 'react';
 import type { ChampionEntry } from '@/data/champions';
+
+/** 英雄图标：加载失败时退化成「名字首字」色块，避免出现空白框 */
+function ChampionIcon({
+  name,
+  url,
+  sizeClass,
+}: {
+  name: string;
+  url: string;
+  sizeClass: string;
+}) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <div
+        className={`${sizeClass} flex flex-shrink-0 items-center justify-center rounded-md border border-white/10 bg-cyan-500/10 text-[11px] font-semibold text-cyan-200`}
+      >
+        {name.slice(0, 1)}
+      </div>
+    );
+  }
+
+  return (
+    /* eslint-disable-next-line @next/next/no-img-element */
+    <img
+      src={url}
+      alt={name}
+      loading="lazy"
+      onError={() => setFailed(true)}
+      className={`${sizeClass} flex-shrink-0 rounded-md border border-white/10 object-cover`}
+    />
+  );
+}
 
 interface ChampionPickCardProps {
   champion: ChampionEntry;
+  /** 每人抽到 3 个英雄时用紧凑样式：图标 + 名字竖排，塞进一行 */
+  compact?: boolean;
 }
 
 export default function ChampionPickCard({
   champion,
+  compact = false,
 }: ChampionPickCardProps) {
+  const title = `${champion.name} · OP.GG #${champion.rank} · 胜率 ${champion.winRate.toFixed(1)}% · 登场率 ${champion.pickRate.toFixed(1)}%`;
+
+  if (compact) {
+    return (
+      <div
+        title={title}
+        className="flex min-w-0 flex-col items-center gap-1 rounded-lg border border-white/10 bg-white/[0.04] px-1 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
+      >
+        <ChampionIcon name={champion.name} url={champion.imageUrl} sizeClass="h-8 w-8" />
+        <div className="w-full break-words text-center text-[10px] font-medium leading-[1.15] text-gray-200">
+          {champion.name}
+        </div>
+      </div>
+    );
+  }
+
   const winColor =
     champion.winRate >= 50
       ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
@@ -14,18 +70,11 @@ export default function ChampionPickCard({
 
   return (
     <div
-      title={`${champion.name} · OP.GG #${champion.rank} · 胜率 ${champion.winRate.toFixed(1)}% · 登场率 ${champion.pickRate.toFixed(1)}%`}
+      title={title}
       className="flex min-w-0 items-start gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-1.5 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
     >
-      {/* eslint-disable-next-line @next/next/no-img-element */}
-      <img
-        src={champion.imageUrl}
-        alt={champion.name}
-        loading="lazy"
-        className="h-8 w-8 flex-shrink-0 rounded-md border border-white/10 object-cover"
-      />
+      <ChampionIcon name={champion.name} url={champion.imageUrl} sizeClass="h-8 w-8" />
       <div className="min-w-0 flex-1">
-        {/* 不再 truncate：长名（如「德玛西亚皇子」「皮城执法官」）允许换行完整显示 */}
         <div className="text-[11px] font-semibold leading-tight text-gray-100 break-words">
           {champion.name}
         </div>

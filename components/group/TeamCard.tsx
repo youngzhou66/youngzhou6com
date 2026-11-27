@@ -111,13 +111,14 @@ export default function TeamCard({
                 {champions && champions.length > 0 && (
                   <div
                     className={`mt-2 grid gap-1.5 ${
-                      champions.length === 1 ? 'grid-cols-1' : 'grid-cols-2'
+                      champions.length >= 3 ? 'grid-cols-3' : champions.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
                     }`}
                   >
                     {champions.map((champion) => (
                       <ChampionPickCard
                         key={champion.key}
                         champion={champion}
+                        compact={champions.length >= 3}
                       />
                     ))}
                   </div>
