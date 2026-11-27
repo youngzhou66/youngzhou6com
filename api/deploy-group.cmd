@@ -16,6 +16,7 @@ if errorlevel 1 goto failed
 
 echo.
 echo [2/5] 建表 002（BAN / 徽章）
+echo   如果提示 duplicate column name: bans_json，说明字段早就建好了，属正常
 node node_modules\wrangler\bin\wrangler.js d1 execute lol-stats --remote --file=./db/migrations/002_bans_badges.sql
 
 echo.

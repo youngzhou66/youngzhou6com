@@ -73,6 +73,8 @@ export default function GroupPageContent() {
   const [threshold, setThreshold] = useState(DEFAULT_ELO_THRESHOLD);
   const [showAddForm, setShowAddForm] = useState(false);
   const [showAlgorithm, setShowAlgorithm] = useState(false);
+  // 分组成功后 +1，让页面底部的「分组历史」重新拉数据
+  const [historyRefresh, setHistoryRefresh] = useState(0);
 
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [newPlayerName, setNewPlayerName] = useState('');
@@ -242,6 +244,9 @@ export default function GroupPageContent() {
           weightElo: entry.weightedElo,
           champions: championsOf(entry.player.name),
         })),
+      }).then((ok) => {
+        // 上报成功后稍等再刷新，避免读到还没落库的数据
+        if (ok) setTimeout(() => setHistoryRefresh((value) => value + 1), 400);
       });
     }
   }, [
@@ -587,7 +592,7 @@ export default function GroupPageContent() {
 
           <TierTable />
 
-          <GroupHistorySection />
+          <GroupHistorySection refreshKey={historyRefresh} />
 
           <div className="mt-6 text-center">
             <Link

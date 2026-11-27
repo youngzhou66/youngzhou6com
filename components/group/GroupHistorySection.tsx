@@ -85,7 +85,12 @@ function TeamCell({ list }: { list: DiceEntry[] }) {
   );
 }
 
-export default function GroupHistorySection() {
+export default function GroupHistorySection({
+  refreshKey = 0,
+}: {
+  /** 每次分组成功后由父组件 +1，触发这里重新拉数据 */
+  refreshKey?: number;
+}) {
   const [page, setPage] = useState(0);
   const [sessions, setSessions] = useState<DiceSession[]>([]);
   const [total, setTotal] = useState(0);
@@ -126,7 +131,7 @@ export default function GroupHistorySection() {
     return () => {
       cancelled = true;
     };
-  }, [page]);
+  }, [page, refreshKey]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
