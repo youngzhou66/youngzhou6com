@@ -121,7 +121,7 @@ export async function fetchGroupSessions(
 }
 
 export async function fetchGroupStats(
-  limit = 50
+  limit = 0
 ): Promise<{ players: DicePositionStat[]; limit: number }> {
   const data = await requestJson<{
     ok: boolean;
@@ -140,7 +140,7 @@ export interface ChampionPickStat {
 }
 
 export async function fetchChampionStats(
-  limit = 100
+  limit = 0
 ): Promise<ChampionPickStat[]> {
   const data = await requestJson<{
     ok: boolean;

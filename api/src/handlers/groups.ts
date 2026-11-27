@@ -327,21 +327,28 @@ export async function handleGroupStatsGet(
   env: Env,
   cors: Record<string, string>
 ): Promise<Response> {
-  const limit = Math.min(
-    Math.max(Number(url.searchParams.get('limit') ?? 50) || 50, 1),
-    200
-  );
+  // limit=0（或不传）表示统计全部记录
+  const rawLimit = Number(url.searchParams.get('limit') ?? 0) || 0;
+  const scopeAll = rawLimit <= 0;
+  const limit = Math.min(Math.max(rawLimit, 1), 5000);
 
-  const { results } = await env.DB.prepare(
-    `SELECT e.player_name, e.position, COUNT(*) AS n
-     FROM group_entries e
-     JOIN (
-       SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
-     ) s ON s.id = e.session_id
-     GROUP BY e.player_name, e.position`
-  )
-    .bind(limit)
-    .all<{ player_name: string; position: string; n: number }>();
+  const sql = scopeAll
+    ? `SELECT e.player_name, e.position, COUNT(*) AS n
+       FROM group_entries e
+       GROUP BY e.player_name, e.position`
+    : `SELECT e.player_name, e.position, COUNT(*) AS n
+       FROM group_entries e
+       JOIN (
+         SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
+       ) s ON s.id = e.session_id
+       GROUP BY e.player_name, e.position`;
+
+  const stmt = env.DB.prepare(sql);
+  const { results } = await (scopeAll ? stmt : stmt.bind(limit)).all<{
+    player_name: string;
+    position: string;
+    n: number;
+  }>();
 
   const map = new Map<
     string,
@@ -366,7 +373,10 @@ export async function handleGroupStatsGet(
 
   const players = [...map.values()].sort((a, b) => b.total - a.total);
 
-  return Response.json({ ok: true, limit, players }, { headers: cors });
+  return Response.json(
+    { ok: true, scope: scopeAll ? 'all' : limit, players },
+    { headers: cors }
+  );
 }
 /** GET /api/champion-stats?limit=100 —— 最近 N 次分组里各英雄被抽到几次 */
 export async function handleChampionStatsGet(
@@ -374,25 +384,31 @@ export async function handleChampionStatsGet(
   env: Env,
   cors: Record<string, string>
 ): Promise<Response> {
-  const limit = Math.min(
-    Math.max(Number(url.searchParams.get('limit') ?? 100) || 100, 1),
-    300
-  );
+  const rawLimit = Number(url.searchParams.get('limit') ?? 0) || 0;
+  const scopeAll = rawLimit <= 0;
+  const limit = Math.min(Math.max(rawLimit, 1), 5000);
 
-  const { results } = await env.DB.prepare(
-    `SELECT c.champion_name AS name, c.champion_key AS key,
-            COUNT(*) AS picks,
-            COUNT(DISTINCT c.session_id) AS sessions,
-            COUNT(DISTINCT c.player_name) AS players
-     FROM group_champions c
-     JOIN (
-       SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
-     ) s ON s.id = c.session_id
-     GROUP BY c.champion_key
-     ORDER BY picks DESC, name ASC`
-  )
-    .bind(limit)
-    .all<{
+  const sql = scopeAll
+    ? `SELECT c.champion_name AS name, c.champion_key AS key,
+              COUNT(*) AS picks,
+              COUNT(DISTINCT c.session_id) AS sessions,
+              COUNT(DISTINCT c.player_name) AS players
+       FROM group_champions c
+       GROUP BY c.champion_key
+       ORDER BY picks DESC, name ASC`
+    : `SELECT c.champion_name AS name, c.champion_key AS key,
+              COUNT(*) AS picks,
+              COUNT(DISTINCT c.session_id) AS sessions,
+              COUNT(DISTINCT c.player_name) AS players
+       FROM group_champions c
+       JOIN (
+         SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
+       ) s ON s.id = c.session_id
+       GROUP BY c.champion_key
+       ORDER BY picks DESC, name ASC`;
+
+  const stmt = env.DB.prepare(sql);
+  const { results } = await (scopeAll ? stmt : stmt.bind(limit)).all<{
       name: string;
       key: string;
       picks: number;
@@ -400,5 +416,8 @@ export async function handleChampionStatsGet(
       players: number;
     }>();
 
-  return Response.json({ ok: true, limit, champions: results ?? [] }, { headers: cors });
+  return Response.json(
+    { ok: true, scope: scopeAll ? 'all' : limit, champions: results ?? [] },
+    { headers: cors }
+  );
 }

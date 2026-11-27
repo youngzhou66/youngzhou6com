@@ -14,7 +14,7 @@ import {
 } from '@/lib/grouping/remote';
 
 const PAGE_SIZE = 5;
-const STATS_RANGE = 20;
+// 统计覆盖全部记录（不限最近 N 次）
 
 const POSITION_LABEL: Record<Position, string> = {
   top: '上',
@@ -115,8 +115,8 @@ export default function GroupHistorySection({
 
     Promise.all([
       fetchGroupSessions(PAGE_SIZE, page * PAGE_SIZE),
-      fetchGroupStats(STATS_RANGE),
-      fetchChampionStats(100),
+      fetchGroupStats(0),
+      fetchChampionStats(0),
     ])
       .then(([sessionPage, statsResult, championResult]) => {
         if (cancelled) return;
@@ -259,7 +259,7 @@ export default function GroupHistorySection({
             <div>
               <h3 className="font-display text-base text-gray-200">位置统计</h3>
               <p className="mb-2 text-[11px] text-gray-500">
-                最近 {Math.min(STATS_RANGE, total)} 次里每人各位置的次数，纯随机期望各约 20%
+                全部 {total} 次分组里每人各位置的次数，纯随机期望各约 20%
               </p>
 
               <div className="overflow-x-auto">
@@ -327,7 +327,7 @@ export default function GroupHistorySection({
             <div>
               <h3 className="font-display text-base text-gray-200">英雄出场统计</h3>
               <p className="mb-2 text-[11px] text-gray-500">
-                最近 100 次分组里各英雄被抽到的次数
+                全部分组里各英雄被抽到的次数（按被抽次数排序）
               </p>
 
               {championStats.length === 0 ? (
