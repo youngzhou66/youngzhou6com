@@ -50,14 +50,8 @@ import PlayerSelector from './PlayerSelector';
 import PositionLockEditor from './PositionLockEditor';
 import StatsPanel from './StatsPanel';
 import TeamResult from './TeamResult';
-import GroupHistoryModal from './GroupHistoryModal';
-import GroupDiceBoard from './GroupDiceBoard';
+import GroupHistorySection from './GroupHistorySection';
 import { postGroupSession } from '@/lib/grouping/remote';
-import {
-  appendGroupHistory,
-  readGroupHistory,
-  type GroupHistoryEntry,
-} from '@/lib/grouping/history';
 import TierTable from './TierTable';
 
 export default function GroupPageContent() {
@@ -79,13 +73,6 @@ export default function GroupPageContent() {
   const [threshold, setThreshold] = useState(DEFAULT_ELO_THRESHOLD);
   const [showAddForm, setShowAddForm] = useState(false);
   const [showAlgorithm, setShowAlgorithm] = useState(false);
-  const [showHistory, setShowHistory] = useState(false);
-  const [history, setHistory] = useState<GroupHistoryEntry[]>([]);
-
-  // 历史只存在本浏览器，挂载时读一次
-  useEffect(() => {
-    setHistory(readGroupHistory());
-  }, []);
 
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [newPlayerName, setNewPlayerName] = useState('');
@@ -229,27 +216,13 @@ export default function GroupPageContent() {
 
     // 记一笔分组历史，方便以后核对"某人是不是总在同一位置"
     if (result.team1.length > 0) {
-      setHistory(
-        appendGroupHistory({
-          mode: sortMode,
-          threshold,
-          diff: Math.abs(weightedElo1 - weightedElo2),
-          blue: result.team1.map((entry) => ({
-            name: entry.player.name,
-            position: entry.position,
-            tier: entry.tier,
-            weightedElo: entry.weightedElo,
-          })),
-          red: result.team2.map((entry) => ({
-            name: entry.player.name,
-            position: entry.position,
-            tier: entry.tier,
-            weightedElo: entry.weightedElo,
-          })),
-        })
-      );
+      // 写一份到服务端，页面底部的「分组历史」读它（失败不影响本次分组）
+      const championsOf = (name: string) =>
+        (championAssignments?.[name] ?? []).map((champion) => ({
+          key: champion.key,
+          name: champion.name,
+        }));
 
-      // 同时写一份到服务端，页面底部的「摇骰子记录」读它（失败不影响本次分组）
       void postGroupSession({
         createdAt: new Date().toISOString(),
         mode: sortMode,
@@ -260,12 +233,14 @@ export default function GroupPageContent() {
           position: entry.position,
           tier: entry.tier,
           weightElo: entry.weightedElo,
+          champions: championsOf(entry.player.name),
         })),
         red: result.team2.map((entry) => ({
           name: entry.player.name,
           position: entry.position,
           tier: entry.tier,
           weightElo: entry.weightedElo,
+          champions: championsOf(entry.player.name),
         })),
       });
     }
@@ -612,7 +587,7 @@ export default function GroupPageContent() {
 
           <TierTable />
 
-          <GroupDiceBoard />
+          <GroupHistorySection />
 
           <div className="mt-6 text-center">
             <Link
@@ -622,12 +597,12 @@ export default function GroupPageContent() {
               📊 查看内战战绩 →
             </Link>
 
-            <button
-              onClick={() => setShowHistory(true)}
+            <a
+              href="#group-history"
               className="text-sm text-gray-400 transition-colors hover:text-white"
             >
-              📜 分组历史{history.length > 0 ? `（${history.length}）` : ''}
-            </button>
+              📜 分组历史
+            </a>
           </div>
         </div>
       </div>
@@ -644,12 +619,6 @@ export default function GroupPageContent() {
       <AnnouncementModal
         isOpen={showAnnouncement}
         onClose={() => setShowAnnouncement(false)}
-      />
-      <GroupHistoryModal
-        open={showHistory}
-        history={history}
-        onChange={setHistory}
-        onClose={() => setShowHistory(false)}
       />
     </div>
   );

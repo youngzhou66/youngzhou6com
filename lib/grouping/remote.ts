@@ -18,11 +18,18 @@ const API_BASE = (
 
 export const diceApiConfigured = API_BASE.length > 0;
 
+export interface DiceChampion {
+  key: string;
+  name: string;
+}
+
 export interface DiceEntry {
   name: string;
   position: Position;
   tier: TierKey;
   weightElo: number;
+  /** 这次分组抽到的英雄 */
+  champions: DiceChampion[];
 }
 
 export interface DiceSession {
@@ -120,4 +127,22 @@ export async function fetchGroupStats(
   }>(`/api/group-stats?limit=${limit}`);
 
   return { players: data.players ?? [], limit: data.limit ?? limit };
+}
+export interface ChampionPickStat {
+  key: string;
+  name: string;
+  picks: number;
+  sessions: number;
+  players: number;
+}
+
+export async function fetchChampionStats(
+  limit = 100
+): Promise<ChampionPickStat[]> {
+  const data = await requestJson<{
+    ok: boolean;
+    champions?: ChampionPickStat[];
+  }>(`/api/champion-stats?limit=${limit}`);
+
+  return data.champions ?? [];
 }

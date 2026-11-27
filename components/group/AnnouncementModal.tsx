@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v1.8.3 · 2026-11-27
+                  当前版本 v1.8.4 · 2026-11-27
                 </p>
               </div>
               <button
@@ -47,7 +47,39 @@ export default function AnnouncementModal({
             <div className="space-y-3">
               <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
                 <div className="text-sm font-bold text-cyan-300">
-                  🆕 v1.8.3 · 2026-11-27
+                  🆕 v1.8.4 · 2026-11-27
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    「分组历史」从弹窗<span className="text-white">搬到页面底部</span>
+                    （档次对照表下面），不用再点开，直接往下滚就能看到
+                  </li>
+                  <li>
+                    记录改为<span className="text-white">服务端共享</span>：任何人点一次「开始分组」，
+                    所有人刷新页面都能看到这次结果（以前只存在发起者的浏览器里）
+                  </li>
+                  <li>
+                    新增<span className="text-white">英雄记录</span>：每次分组每人抽到哪些英雄也一起存下来，
+                    表格右侧直接显示「位置 · 英雄」
+                  </li>
+                  <li>
+                    新增<span className="text-white">英雄出场统计</span>：最近 100 次分组里
+                    各英雄被抽到几次、涉及多少人，按次数排序
+                  </li>
+                  <li>
+                    位置统计（每人各位置次数）也在同一块，纯随机期望每档约 20%
+                  </li>
+                  <li className="text-gray-500">
+                    注：本次后端加了新表和新接口，需要跑一次
+                    <span className="text-gray-300"> api\deploy-group.cmd </span>
+                    才会生效
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
+                <div className="text-sm font-bold text-cyan-300">
+                  v1.8.3 · 2026-11-27
                 </div>
                 <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
                   <li>

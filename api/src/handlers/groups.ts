@@ -12,11 +12,17 @@ const TIERS = new Set([
   'renji',
 ]);
 
+interface ChampionRef {
+  key: string;
+  name: string;
+}
+
 interface EntryPayload {
   name: string;
   position: string;
   tier: string;
   weightElo: number;
+  champions: ChampionRef[];
 }
 
 interface SessionPayload {
@@ -58,11 +64,24 @@ function parseEntries(value: unknown): EntryPayload[] | null {
     if (!name || !position || !tier) return null;
     if (!POSITIONS.has(position) || !TIERS.has(tier)) return null;
 
+    const champions: ChampionRef[] = [];
+
+    if (Array.isArray(raw.champions)) {
+      for (const item of raw.champions) {
+        if (!isRecord(item)) continue;
+        const key = text(item.key, 40);
+        const championName = text(item.name, 32);
+        if (!key || !championName) continue;
+        champions.push({ key, name: championName });
+      }
+    }
+
     out.push({
       name,
       position,
       tier,
       weightElo: num(raw.weightElo, 0),
+      champions,
     });
   }
 
@@ -125,6 +144,11 @@ export async function handleGroupSessionPost(
      VALUES (?, ?, ?, ?, ?, ?)`
   );
 
+  const insertChampion = env.DB.prepare(
+    `INSERT INTO group_champions (session_id, player_name, champion_key, champion_name)
+     VALUES (?, ?, ?, ?)`
+  );
+
   const statements = [insertSession];
 
   for (const [teamId, list] of [
@@ -135,6 +159,10 @@ export async function handleGroupSessionPost(
       statements.push(
         insertEntry.bind(id, entry.name, entry.position, entry.tier, entry.weightElo, teamId)
       );
+
+      for (const champion of entry.champions) {
+        statements.push(insertChampion.bind(id, entry.name, champion.key, champion.name));
+      }
     }
   }
 
@@ -193,12 +221,50 @@ export async function handleGroupSessionsGet(
       team_id: number;
     }>();
 
-  const bySession = new Map<string, typeof entries>();
+  const { results: championRows } = await env.DB.prepare(
+    `SELECT session_id, player_name, champion_key, champion_name
+     FROM group_champions
+     WHERE session_id IN (${placeholders})`
+  )
+    .bind(...ids)
+    .all<{
+      session_id: string;
+      player_name: string;
+      champion_key: string;
+      champion_name: string;
+    }>();
+
+  const championsByKey = new Map<string, { key: string; name: string }[]>();
+
+  for (const row of championRows ?? []) {
+    const mapKey = `${row.session_id}|${row.player_name}`;
+    const list = championsByKey.get(mapKey) ?? [];
+    list.push({ key: row.champion_key, name: row.champion_name });
+    championsByKey.set(mapKey, list);
+  }
+
+  interface EntryRow {
+    session_id: string;
+    player_name: string;
+    position: string;
+    tier: string;
+    weight_elo: number;
+    team_id: number;
+    champions: { key: string; name: string }[];
+  }
+
+  const bySession = new Map<string, EntryRow[]>();
 
   for (const row of entries ?? []) {
     const list2 = bySession.get(row.session_id) ?? [];
-    list2.push(row);
+    list2.push({ ...row, champions: [] });
     bySession.set(row.session_id, list2);
+  }
+
+  for (const list of bySession.values()) {
+    for (const row of list) {
+      row.champions = championsByKey.get(row.session_id + '|' + row.player_name) ?? [];
+    }
   }
 
   return Response.json(
@@ -220,6 +286,7 @@ export async function handleGroupSessionsGet(
             position: row.position,
             tier: row.tier,
             weightElo: row.weight_elo,
+            champions: (row as { champions?: { key: string; name: string }[] }).champions ?? [],
           })),
         red: (bySession.get(session.id) ?? [])
           .filter((row) => row.team_id === 200)
@@ -228,6 +295,7 @@ export async function handleGroupSessionsGet(
             position: row.position,
             tier: row.tier,
             weightElo: row.weight_elo,
+            champions: (row as { champions?: { key: string; name: string }[] }).champions ?? [],
           })),
       })),
     },
@@ -281,4 +349,38 @@ export async function handleGroupStatsGet(
   const players = [...map.values()].sort((a, b) => b.total - a.total);
 
   return Response.json({ ok: true, limit, players }, { headers: cors });
+}
+/** GET /api/champion-stats?limit=100 —— 最近 N 次分组里各英雄被抽到几次 */
+export async function handleChampionStatsGet(
+  url: URL,
+  env: Env,
+  cors: Record<string, string>
+): Promise<Response> {
+  const limit = Math.min(
+    Math.max(Number(url.searchParams.get('limit') ?? 100) || 100, 1),
+    300
+  );
+
+  const { results } = await env.DB.prepare(
+    `SELECT c.champion_name AS name, c.champion_key AS key,
+            COUNT(*) AS picks,
+            COUNT(DISTINCT c.session_id) AS sessions,
+            COUNT(DISTINCT c.player_name) AS players
+     FROM group_champions c
+     JOIN (
+       SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
+     ) s ON s.id = c.session_id
+     GROUP BY c.champion_key
+     ORDER BY picks DESC, name ASC`
+  )
+    .bind(limit)
+    .all<{
+      name: string;
+      key: string;
+      picks: number;
+      sessions: number;
+      players: number;
+    }>();
+
+  return Response.json({ ok: true, limit, champions: results ?? [] }, { headers: cors });
 }

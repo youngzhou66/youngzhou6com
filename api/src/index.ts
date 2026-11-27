@@ -8,6 +8,7 @@ import {
   handleGroupSessionPost,
   handleGroupSessionsGet,
   handleGroupStatsGet,
+  handleChampionStatsGet,
 } from './handlers/groups';
 import { corsHeaders, json, preflight } from './lib/http';
 import type { Env } from './types';
@@ -49,6 +50,10 @@ export default {
 
     if (path === '/api/group-stats' && request.method === 'GET') {
       return handleGroupStatsGet(url, env, cors);
+    }
+
+    if (path === '/api/champion-stats' && request.method === 'GET') {
+      return handleChampionStatsGet(url, env, cors);
     }
 
     return json({ ok: false, error: 'not_found' }, 404, cors);
