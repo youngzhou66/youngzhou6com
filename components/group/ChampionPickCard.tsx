@@ -62,10 +62,11 @@ export default function ChampionPickCard({
         <div className="w-full break-words text-center text-[10px] font-medium leading-[1.15] text-gray-200">
           {champion.name}
         </div>
-        {/* 3 个英雄时也要能看到胜率/登场率，压成一行小字 */}
+        {/* 3 个英雄时也要能看到胜率/登场率：两个数字靠颜色区分，不加文字前缀 */}
         <div className="tnum flex items-center gap-1 text-[9px] leading-none">
-          <span className={compactWinColor}>胜{champion.winRate.toFixed(1)}</span>
-          <span className="text-sky-300/80">登{champion.pickRate.toFixed(1)}</span>
+          <span className={compactWinColor}>{champion.winRate.toFixed(1)}</span>
+          <span className="h-2 w-px bg-white/15" />
+          <span className="text-sky-300/75">{champion.pickRate.toFixed(1)}</span>
         </div>
       </div>
     );

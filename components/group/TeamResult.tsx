@@ -133,6 +133,9 @@ export default function TeamResult({
                 <div className="mt-2 text-[11px] text-gray-500">
                   分差按位置加权 ELO 计算 · 胜率由标准 ELO 公式（Δ400 ≈ 10 倍胜算）估算，仅供参考
                 </div>
+                <div className="mt-1 text-[11px] text-gray-600">
+                  英雄卡：名字下方两个数字依次是胜率 · 登场率（OP.GG 同分段数据，绿=胜率过半）
+                </div>
                 <div className="mx-auto mt-2 max-w-lg text-[11px] leading-relaxed text-gray-500">
                   注意：这里衡量的是“队伍总分差”。总分为 0 不等于每条路都公平——
                   某一路可能差好几个档次，被另一路反向抵消掉，算法只保证总分接近。
