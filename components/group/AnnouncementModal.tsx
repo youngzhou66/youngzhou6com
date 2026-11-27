@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v1.8.2 · 2026-11-27
+                  当前版本 v1.8.3 · 2026-11-27
                 </p>
               </div>
               <button
@@ -47,7 +47,28 @@ export default function AnnouncementModal({
             <div className="space-y-3">
               <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
                 <div className="text-sm font-bold text-cyan-300">
-                  🆕 v1.8.2 · 2026-11-27
+                  🆕 v1.8.3 · 2026-11-27
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    修复抽签英雄卡：<span className="text-white">长英雄名不再被截断</span>
+                    ——「弗雷尔卓德之心」「诺克萨斯之手」「德玛西亚之力」这类
+                    6~7 字原名现在能完整显示
+                  </li>
+                  <li>
+                    卡片重新排版：图标 36 → 32px，名字 12 → 11px 且允许换行，
+                    统计标签缩成「胜 52.3%」「登 8.1%」，把宽度让给名字
+                  </li>
+                  <li>
+                    每人抽到 3 个英雄时不再挤成 3 列（改为 2 列换行），
+                    避免卡片太窄又把名字压回两个字
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
+                <div className="text-sm font-bold text-cyan-300">
+                  v1.8.2 · 2026-11-27
                 </div>
                 <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
                   <li>
