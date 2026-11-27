@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v1.8.1-flash（测试版） · 2026-10-22
+                  当前版本 v1.8.2 · 2026-11-27
                 </p>
               </div>
               <button
@@ -45,6 +45,37 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
+                <div className="text-sm font-bold text-cyan-300">
+                  🆕 v1.8.2 · 2026-11-27
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    <span className="text-white">玩家评级微调</span>（按近期表现）：
+                  </li>
+                  <li className="pl-4">
+                    夜行少女 · 上单：人上人 → <span className="text-white">顶级</span>（升）
+                  </li>
+                  <li className="pl-4">
+                    孤独娱乐（白虎）· 上单：人上人 → <span className="text-white">NPC</span>（降）
+                  </li>
+                  <li className="pl-4">
+                    10子 · AD：NPC → <span className="text-white">拉完了</span>（降）
+                  </li>
+                  <li className="pl-4">
+                    万一赢了呢 · 辅助：人上人 → <span className="text-white">NPC</span>（降）
+                  </li>
+                  <li>
+                    新增玩家 <span className="text-white">懒无止境</span>
+                    （标签「俊生」）：上单 / 打野 夯爆了，中单 / AD / 辅助 夯
+                  </li>
+                  <li>
+                    玩家名单 <span className="text-white">48 → 49 人</span>；
+                    英雄评级同步到 OP.GG <span className="text-white">Patch 16.23</span>
+                  </li>
+                </ul>
+              </div>
+
               <div className="rounded-xl border border-amber-500/30 bg-amber-500/[0.07] p-4">
                 <div className="flex items-center gap-2 text-sm font-bold text-amber-300">
                   🧪 v1.8.1-flash · 2026-10-22
