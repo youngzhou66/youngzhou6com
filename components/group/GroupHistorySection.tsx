@@ -52,32 +52,37 @@ function percent(part: number, total: number): string {
   return `${Math.round((part / total) * 100)}%`;
 }
 
-/** 一个人的分组结果：名字 + 位置 + 抽到的英雄 */
+/** 一个人的分组结果：位置 + 名字 + 英雄（3 个英雄时自动换行） */
 function PlayerCell({ entry }: { entry: DiceEntry }) {
+  const color = POSITION_COLOR[entry.position];
+
   return (
-    <span className="inline-flex max-w-full flex-wrap items-center gap-1 whitespace-nowrap text-[11px] text-gray-400">
-      <span>{entry.name}</span>
-      <span
-        className="rounded-sm px-1 text-[10px]"
-        style={{
-          color: POSITION_COLOR[entry.position],
-          background: `${POSITION_COLOR[entry.position]}1f`,
-        }}
-      >
-        {POSITION_LABEL[entry.position]}
-      </span>
-      {entry.champions.length > 0 && (
-        <span className="text-[10px] text-gray-500">
-          {entry.champions.map((champion) => champion.name).join(' / ')}
+    <div className="flex min-w-[104px] max-w-[168px] flex-1 flex-col gap-0.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-1.5 py-1">
+      <div className="flex items-center gap-1">
+        <span
+          className="shrink-0 rounded-sm px-1 text-[10px] leading-4"
+          style={{ color, background: `${color}1f` }}
+        >
+          {POSITION_LABEL[entry.position]}
         </span>
-      )}
-    </span>
+        <span className="truncate text-[11px] font-medium text-gray-200" title={entry.name}>
+          {entry.name}
+        </span>
+      </div>
+      <div className="text-[10px] leading-snug text-gray-500">
+        {entry.champions.length > 0 ? (
+          entry.champions.map((champion) => champion.name).join(' / ')
+        ) : (
+          <span className="text-gray-600">无英雄记录</span>
+        )}
+      </div>
+    </div>
   );
 }
 
 function TeamCell({ list }: { list: DiceEntry[] }) {
   return (
-    <div className="flex flex-wrap gap-x-2 gap-y-1">
+    <div className="flex flex-wrap gap-1">
       {list.map((entry) => (
         <PlayerCell key={`${entry.name}-${entry.position}`} entry={entry} />
       ))}
@@ -196,8 +201,8 @@ export default function GroupHistorySection({
                     <th className="py-1.5 pl-1 font-normal">时间</th>
                     <th className="py-1.5 font-normal">模式</th>
                     <th className="py-1.5 font-normal">分差</th>
-                    <th className="py-1.5 font-normal">蓝队（位置 · 英雄）</th>
-                    <th className="py-1.5 pr-1 font-normal">红队（位置 · 英雄）</th>
+                    <th className="w-[42%] py-1.5 font-normal">蓝队（位置 · 英雄）</th>
+                    <th className="w-[42%] py-1.5 pr-1 font-normal">红队（位置 · 英雄）</th>
                   </tr>
                 </thead>
                 <tbody>
