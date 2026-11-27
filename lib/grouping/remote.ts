@@ -38,6 +38,8 @@ export interface DiceSession {
   mode: SortMode;
   threshold: number;
   diff: number;
+  /** true 表示这条是「重新抽英雄」产生的 */
+  isReroll: boolean;
   blue: DiceEntry[];
   red: DiceEntry[];
 }
@@ -83,6 +85,7 @@ export async function postGroupSession(payload: {
   diff: number;
   blue: DiceEntry[];
   red: DiceEntry[];
+  isReroll?: boolean;
 }): Promise<string | null> {
   if (!diceApiConfigured) return null;
 

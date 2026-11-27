@@ -298,6 +298,7 @@ export default function GroupPageContent() {
         mode: sortMode,
         threshold,
         diff: Math.abs(teams[0].totalWeightedElo - teams[1].totalWeightedElo),
+        isReroll: true,
         blue: toEntries(teams[0].players),
         red: toEntries(teams[1].players),
       }).then((id) => {

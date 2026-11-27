@@ -30,6 +30,8 @@ interface SessionPayload {
   mode: 'balanced' | 'random';
   threshold: number;
   diff: number;
+  /** 1 表示这是「重新抽英雄」产生的记录 */
+  isReroll: number;
   blue: EntryPayload[];
   red: EntryPayload[];
 }
@@ -103,6 +105,7 @@ function parsePayload(raw: unknown): SessionPayload | null {
     mode,
     threshold: num(raw.threshold, 0.1),
     diff: num(raw.diff, 0),
+    isReroll: raw.isReroll === true || raw.isReroll === 1 ? 1 : 0,
     blue,
     red,
   };
@@ -135,9 +138,16 @@ export async function handleGroupSessionPost(
   const id = `g${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   const insertSession = env.DB.prepare(
-    `INSERT INTO group_sessions (id, created_at, mode, threshold, diff)
-     VALUES (?, ?, ?, ?, ?)`
-  ).bind(id, payload.createdAt, payload.mode, payload.threshold, payload.diff);
+    `INSERT INTO group_sessions (id, created_at, mode, threshold, diff, is_reroll)
+     VALUES (?, ?, ?, ?, ?, ?)`
+  ).bind(
+    id,
+    payload.createdAt,
+    payload.mode,
+    payload.threshold,
+    payload.diff,
+    payload.isReroll
+  );
 
   const insertEntry = env.DB.prepare(
     `INSERT INTO group_entries (session_id, player_name, position, tier, weight_elo, team_id)
@@ -192,7 +202,14 @@ export async function handleGroupSessionsGet(
        LIMIT ? OFFSET ?`
     )
       .bind(limit, offset)
-      .all<{ id: string; created_at: string; mode: string; threshold: number; diff: number }>(),
+      .all<{
+      id: string;
+      created_at: string;
+      mode: string;
+      threshold: number;
+      diff: number;
+      is_reroll: number;
+    }>(),
   ]);
 
   const total = totalRow?.n ?? 0;
@@ -279,6 +296,7 @@ export async function handleGroupSessionsGet(
         mode: session.mode,
         threshold: session.threshold,
         diff: session.diff,
+        isReroll: session.is_reroll === 1,
         blue: (bySession.get(session.id) ?? [])
           .filter((row) => row.team_id === 100)
           .map((row) => ({

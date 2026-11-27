@@ -215,15 +215,23 @@ export default function GroupHistorySection({
                         {formatTime(session.createdAt)}
                       </td>
                       <td className="whitespace-nowrap py-2">
-                        <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] ${
-                            session.mode === 'balanced'
-                              ? 'border-cyan-400/40 text-cyan-300'
-                              : 'border-violet-400/40 text-violet-300'
-                          }`}
-                        >
-                          {session.mode === 'balanced' ? '平衡' : '随机'}
-                        </span>
+                        <div className="flex items-center gap-1">
+                          <span
+                            className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                              session.mode === 'balanced'
+                                ? 'border-cyan-400/40 text-cyan-300'
+                                : 'border-violet-400/40 text-violet-300'
+                            }`}
+                          >
+                            {session.mode === 'balanced' ? '平衡' : '随机'}
+                          </span>
+                          {/* 只有重新抽英雄产生的记录才加这个标记，正常分组不显示 */}
+                          {session.isReroll && (
+                            <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[10px] text-amber-300">
+                              重抽
+                            </span>
+                          )}
+                        </div>
                       </td>
                       <td className="tnum whitespace-nowrap py-2 text-gray-400">
                         {session.diff.toFixed(1)}
