@@ -23,6 +23,28 @@ if (Test-Path $zipPath) {
   Remove-Item $zipPath -Force
 }
 
+
+# ---------- 一致性检查：out 必须比源码新 ----------
+# 防止「改了代码但忘了 next build，直接把旧 out 打包」这种错误
+$sourceDirs = @('app', 'components', 'lib', 'data', 'public')
+$newestSource = Get-ChildItem ($sourceDirs | ForEach-Object { Join-Path $root $_ }) -Recurse -File -ErrorAction SilentlyContinue |
+  Where-Object { $_.Extension -in @('.ts', '.tsx', '.css') } |
+  Sort-Object LastWriteTime -Descending |
+  Select-Object -First 1
+
+$outIndex = Join-Path $outDir 'index.html'
+
+if ($newestSource -and (Test-Path $outIndex)) {
+  $outTime = (Get-Item $outIndex).LastWriteTime
+
+  if ($newestSource.LastWriteTime -gt $outTime) {
+    Write-Output "  [X] 构建产物比源码旧，拒绝打包"
+    Write-Output ("      最新源码: " + $newestSource.FullName.Replace($root + '\', '') + "  " + $newestSource.LastWriteTime)
+    Write-Output ("      out/index.html: " + $outTime)
+    Write-Output "      先跑 npm run build 再打包（或者直接用 release.cmd）"
+    exit 1
+  }
+}
 $zip = [System.IO.Compression.ZipFile]::Open($zipPath, 'Create')
 
 try {

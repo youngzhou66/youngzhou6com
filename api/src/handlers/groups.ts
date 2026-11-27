@@ -196,7 +196,7 @@ export async function handleGroupSessionsGet(
   const [totalRow, { results: sessions }] = await Promise.all([
     env.DB.prepare('SELECT COUNT(*) AS n FROM group_sessions').first<{ n: number }>(),
     env.DB.prepare(
-      `SELECT id, created_at, mode, threshold, diff
+      `SELECT id, created_at, mode, threshold, diff, is_reroll
        FROM group_sessions
        ORDER BY created_at DESC, id DESC
        LIMIT ? OFFSET ?`

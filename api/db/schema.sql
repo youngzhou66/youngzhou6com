@@ -53,3 +53,35 @@ CREATE TABLE IF NOT EXISTS participants (
 
 CREATE INDEX IF NOT EXISTS idx_participants_player ON participants (player_name);
 CREATE INDEX IF NOT EXISTS idx_participants_win ON participants (player_name, win);
+
+-- ---------- 分组历史（摇骰子记录）----------
+CREATE TABLE IF NOT EXISTS group_sessions (
+  id          TEXT PRIMARY KEY,
+  created_at  TEXT NOT NULL,
+  mode        TEXT NOT NULL,
+  threshold   REAL NOT NULL DEFAULT 0.1,
+  diff        REAL NOT NULL DEFAULT 0,
+  is_reroll   INTEGER NOT NULL DEFAULT 0
+);
+
+CREATE TABLE IF NOT EXISTS group_entries (
+  session_id   TEXT NOT NULL,
+  player_name  TEXT NOT NULL,
+  position     TEXT NOT NULL,
+  tier         TEXT NOT NULL,
+  weight_elo   REAL NOT NULL,
+  team_id      INTEGER NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS group_champions (
+  session_id      TEXT NOT NULL,
+  player_name     TEXT NOT NULL,
+  champion_key    TEXT NOT NULL,
+  champion_name   TEXT NOT NULL
+);
+
+CREATE INDEX IF NOT EXISTS idx_group_sessions_created ON group_sessions (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_group_entries_player ON group_entries (player_name);
+CREATE INDEX IF NOT EXISTS idx_group_entries_session ON group_entries (session_id);
+CREATE INDEX IF NOT EXISTS idx_group_champions_name ON group_champions (champion_name);
+CREATE INDEX IF NOT EXISTS idx_group_champions_session ON group_champions (session_id);

@@ -299,7 +299,91 @@ check(
   blocked.headers.get('access-control-allow-origin') ?? 'null'
 );
 
-console.log('\n=== 9. 未知路由 ===');
+console.log('\n=== 9. 分组历史（摇骰子记录）===');
+
+const POS = ['top', 'jungle', 'mid', 'adc', 'support'];
+const groupBody = (overrides = {}) => ({
+  createdAt: new Date().toISOString(),
+  mode: 'balanced',
+  threshold: 0.1,
+  diff: 12.5,
+  blue: POS.map((position, index) => ({
+    name: `蓝${index}`,
+    position,
+    tier: 'npc',
+    weightElo: 100,
+    champions: [
+      { key: `blue${index}a`, name: `蓝英雄${index}甲` },
+      { key: `blue${index}b`, name: `蓝英雄${index}乙` },
+    ],
+  })),
+  red: POS.map((position, index) => ({
+    name: `红${index}`,
+    position,
+    tier: 'npc',
+    weightElo: 100,
+    champions: [{ key: `red${index}a`, name: `红英雄${index}甲` }],
+  })),
+  ...overrides,
+});
+
+const grouped = await call('POST', '/api/group-sessions', { body: groupBody() });
+check('正常分组上报 -> 201', grouped.status === 201, `status=${grouped.status}`);
+
+const rerolled = await call('POST', '/api/group-sessions', {
+  body: groupBody({ isReroll: true }),
+});
+check('重抽上报 -> 201', rerolled.status === 201, `status=${rerolled.status}`);
+
+const groupList = await call('GET', '/api/group-sessions?limit=10');
+check('分组列表 -> 200', groupList.status === 200, `status=${groupList.status}`);
+check('列表有 2 条', groupList.data?.sessions?.length === 2, `len=${groupList.data?.sessions?.length}`);
+
+const [latest, previous] = groupList.data?.sessions ?? [];
+check(
+  '最新一条 isReroll=true（重抽标记能读出来）',
+  latest?.isReroll === true,
+  `isReroll=${latest?.isReroll}`
+);
+check(
+  '上一条 isReroll=false（正常分组不带标记）',
+  previous?.isReroll === false,
+  `isReroll=${previous?.isReroll}`
+);
+check('列表返回 total', typeof groupList.data?.total === 'number', `total=${groupList.data?.total}`);
+check(
+  '蓝队 5 人且带英雄',
+  latest?.blue?.length === 5 && latest?.blue?.[0]?.champions?.length === 2,
+  `blue=${latest?.blue?.length} champs=${latest?.blue?.[0]?.champions?.length}`
+);
+
+const championStats = await call('GET', '/api/champion-stats?limit=50');
+check('英雄统计 -> 200', championStats.status === 200, `status=${championStats.status}`);
+check(
+  '英雄统计有数据（20 人次）',
+  (championStats.data?.champions ?? []).length > 0,
+  `n=${(championStats.data?.champions ?? []).length}`
+);
+check(
+  '同一英雄被记 2 次',
+  (championStats.data?.champions ?? []).some((item) => item.picks === 2),
+  '没有 picks=2 的英雄'
+);
+
+const positionStats = await call('GET', '/api/group-stats?limit=10');
+check('位置统计 -> 200', positionStats.status === 200, `status=${positionStats.status}`);
+check(
+  '位置统计覆盖 10 人',
+  (positionStats.data?.players ?? []).length === 10,
+  `players=${(positionStats.data?.players ?? []).length}`
+);
+
+const badGroup = await call('POST', '/api/group-sessions', {
+  body: { ...groupBody(), blue: [] },
+});
+check('蓝队为空 -> 400', badGroup.status === 400, `status=${badGroup.status}`);
+
+console.log('\n=== 10. 未知路由 ===');
 const notFound = await call('GET', '/api/nope');
 check('未知路由 -> 404', notFound.status === 404, `status=${notFound.status}`);
 
