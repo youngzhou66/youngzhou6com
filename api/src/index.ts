@@ -56,6 +56,7 @@ export default {
       return handleChampionStatsGet(url, env, cors);
     }
 
+
     return json({ ok: false, error: 'not_found' }, 404, cors);
   },
 };

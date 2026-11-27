@@ -13,7 +13,7 @@ import {
   type DiceSession,
 } from '@/lib/grouping/remote';
 
-const PAGE_SIZE = 20;
+const PAGE_SIZE = 5;
 const STATS_RANGE = 20;
 
 const POSITION_LABEL: Record<Position, string> = {

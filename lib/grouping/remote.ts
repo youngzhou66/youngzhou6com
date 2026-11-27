@@ -83,19 +83,19 @@ export async function postGroupSession(payload: {
   diff: number;
   blue: DiceEntry[];
   red: DiceEntry[];
-}): Promise<boolean> {
-  if (!diceApiConfigured) return false;
+}): Promise<string | null> {
+  if (!diceApiConfigured) return null;
 
   try {
-    await requestJson<{ ok: boolean }>('/api/group-sessions', {
+    const data = await requestJson<{ ok: boolean; id?: string }>('/api/group-sessions', {
       method: 'POST',
       headers: { 'content-type': 'application/json' },
       body: JSON.stringify(payload),
     });
 
-    return true;
+    return data.id ?? null;
   } catch {
-    return false;
+    return null;
   }
 }
 

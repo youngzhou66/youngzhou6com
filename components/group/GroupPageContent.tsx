@@ -279,6 +279,30 @@ export default function GroupPageContent() {
     if (nextDraw) {
       setChampionDraws(nextDraw);
       setChampionDrawError(null);
+
+      // 重新抽英雄也算一次记录：位置/队伍不变，英雄不同，新增一条
+      const toEntries = (list: typeof teams[0]['players']) =>
+        list.map((entry) => ({
+          name: entry.player.name,
+          position: entry.position,
+          tier: entry.tier,
+          weightElo: entry.weightedElo,
+          champions: (nextDraw[entry.player.name] ?? []).map((champion) => ({
+            key: champion.key,
+            name: champion.name,
+          })),
+        }));
+
+      void postGroupSession({
+        createdAt: new Date().toISOString(),
+        mode: sortMode,
+        threshold,
+        diff: Math.abs(teams[0].totalWeightedElo - teams[1].totalWeightedElo),
+        blue: toEntries(teams[0].players),
+        red: toEntries(teams[1].players),
+      }).then((id) => {
+        if (id) setTimeout(() => setHistoryRefresh((value) => value + 1), 400);
+      });
     } else {
       setChampionDraws({});
       setChampionDrawError(championDrawErrorText(heroCountPerPlayer));
