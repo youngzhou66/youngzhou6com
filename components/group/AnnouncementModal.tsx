@@ -63,19 +63,43 @@ export default function AnnouncementModal({
                     ——和抽签次数分开统计
                   </li>
                   <li>
+                    玩家胜率表支持<span className="text-white">点击表头排序</span>
+                    ：点「场次 / 胜率 / 均加权」切换 降序 → 升序 → 默认，表头有 ▲▼ 提示
+                  </li>
+                  <li>
+                    默认排序用<span className="text-white">贝叶斯平均</span>
+                    <span className="text-white/70">
+                      （综合分 = (胜场 + 1.5) / (场次 + 3)，胜率向 50% 收缩）
+                    </span>
+                    ：3 场的先验，避免「只打了 1 场还赢了」的 100% 压过 7 场 5 胜的 71%
+                  </li>
+                  <li>
                     分组历史默认只看<span className="text-white">已结算</span>的对局，
-                    可切「待结算 / 全部」；赢的一方会用蓝/红底色高亮
+                    可切「待结算 / 全部」；赢的一方用蓝/红底色高亮，输的一方压暗
                   </li>
                   <li>
                     新增<span className="text-white">🎲 抽签数据</span>
-                    区块（位置分布、英雄出场），默认按已结算统计
+                    区块（位置分布、英雄出场），默认按已结算统计，可切全部抽签
                   </li>
                   <li>
                     重新抽英雄也会记一条，带<span className="text-white">「重抽」</span>标记
                   </li>
                   <li>
                     英雄卡改成<span className="text-white">卡片式</span>
-                    ：3 个英雄排一行，名字下方是胜率·登场率
+                    ：3 个英雄排一行、名字固定两行高度（不会一高一低），
+                    名字下方是胜率 · 登场率
+                  </li>
+                  <li>
+                    英雄名统一为<span className="text-white">官方称号</span>
+                    （如「蒙多」→「祖安狂人」），和旧数据保持一致
+                  </li>
+                  <li>
+                    修掉几处统计 bug：队友/对手场次虚高（4 局显示成 30 场）、
+                    同队队友重复计数
+                  </li>
+                  <li>
+                    字体子集按全部文案重新生成，
+                    <span className="text-white">不再出现个别字变黑体</span>
                   </li>
                   <li>
                     版本公告<span className="text-white">只在新版本第一次打开时弹</span>
