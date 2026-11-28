@@ -32,6 +32,7 @@ if errorlevel 1 (
 )
 
 echo [3/4] 构建静态站点（后端地址读 .env.production）...
+powershell -NoProfile -ExecutionPolicy Bypass -File scripts\build-fonts.ps1
 call npm run build
 if errorlevel 1 (
   echo   [X] 构建失败

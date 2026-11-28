@@ -56,12 +56,17 @@ export default function ChampionPickCard({
     return (
       <div
         title={title}
-        className="flex min-w-0 flex-col items-center gap-0.5 rounded-lg border border-white/10 bg-white/[0.04] px-1 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
+        className="flex h-full min-w-0 flex-col items-center gap-0.5 rounded-lg border border-white/10 bg-white/[0.04] px-1 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
       >
         <ChampionIcon name={champion.name} url={champion.imageUrl} sizeClass="h-8 w-8" />
-        <div className="w-full break-words text-center text-[10px] font-medium leading-[1.15] text-gray-200">
-          {champion.name}
+
+        {/* 名字固定两行高度并居中：1 行 / 2 行的卡片内部对齐一致，不会一高一低 */}
+        <div className="flex h-[22px] w-full items-center justify-center">
+          <span className="line-clamp-2 text-center text-[10px] font-medium leading-[11px] text-gray-200">
+            {champion.name}
+          </span>
         </div>
+
         {/* 3 个英雄时也要能看到胜率/登场率：两个数字靠颜色区分，不加文字前缀 */}
         <div className="tnum flex items-center gap-1 text-[9px] leading-none">
           <span className={compactWinColor}>{champion.winRate.toFixed(1)}</span>
