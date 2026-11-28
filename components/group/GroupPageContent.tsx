@@ -57,6 +57,10 @@ import GameStatsSection from './GameStatsSection';
 import DiceStatsSection from './DiceStatsSection';
 import TierTable from './TierTable';
 
+/** 当前版本：改了版本号，版本公告会重新弹一次 */
+const APP_VERSION = '2.0.0';
+const ANNOUNCEMENT_SEEN_KEY = 'lol:announcement-seen';
+
 export default function GroupPageContent() {
   const [customPlayers, setCustomPlayers] = useState<Player[]>([]);
   const [addPlayerError, setAddPlayerError] = useState<string | null>(null);
@@ -85,7 +89,8 @@ export default function GroupPageContent() {
   const [adminBusy, setAdminBusy] = useState(false);
   const [gameStatsRefresh, setGameStatsRefresh] = useState(0);
 
-  const [showAnnouncement, setShowAnnouncement] = useState(true);
+  // 版本公告只在新版本第一次打开时弹（记在 localStorage）
+  const [showAnnouncement, setShowAnnouncement] = useState(false);
   const [newPlayerName, setNewPlayerName] = useState('');
   const [newPlayerTiers, setNewPlayerTiers] = useState<
     Record<Position, TierKey>
@@ -273,6 +278,26 @@ export default function GroupPageContent() {
   useEffect(() => {
     setIsAdmin(Boolean(readAdminToken()));
   }, []);
+
+  // 版本公告：只有换了版本才弹一次
+  useEffect(() => {
+    try {
+      const seen = window.localStorage.getItem(ANNOUNCEMENT_SEEN_KEY);
+      if (seen !== APP_VERSION) setShowAnnouncement(true);
+    } catch {
+      setShowAnnouncement(true);
+    }
+  }, []);
+
+  function closeAnnouncement() {
+    setShowAnnouncement(false);
+
+    try {
+      window.localStorage.setItem(ANNOUNCEMENT_SEEN_KEY, APP_VERSION);
+    } catch {
+      /* 隐私模式下忽略 */
+    }
+  }
 
   async function handleAdminLogin() {
     if (!adminPassword.trim()) return;
@@ -754,10 +779,7 @@ export default function GroupPageContent() {
         championPoolMode={championPoolMode}
         onClose={() => setShowChampionPool(false)}
       />
-      <AnnouncementModal
-        isOpen={showAnnouncement}
-        onClose={() => setShowAnnouncement(false)}
-      />
+      <AnnouncementModal isOpen={showAnnouncement} onClose={closeAnnouncement} />
     </div>
   );
 }

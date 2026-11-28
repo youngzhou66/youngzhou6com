@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v1.8.4 · 2026-11-27
+                  当前版本 v2.0.0 · 2026-11-28
                 </p>
               </div>
               <button
@@ -45,6 +45,45 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
+                <div className="text-sm font-bold text-amber-300">
+                  🎉 v2.0 · 2026-11-28
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    <span className="text-white">管理员结算</span>
+                    ：页面底部「管理员登录」后，可以给每场抽签记录
+                    <span className="text-white">蓝队胜 / 红队胜</span>
+                    （改判点「取消」）
+                  </li>
+                  <li>
+                    新增<span className="text-white">📊 对局统计</span>：玩家实际胜率、
+                    各位置胜率、连胜连败、最佳队友、最难对手、英雄胜率
+                    <span className="text-white">（只算真的打了的局）</span>
+                    ——和抽签次数分开统计
+                  </li>
+                  <li>
+                    分组历史默认只看<span className="text-white">已结算</span>的对局，
+                    可切「待结算 / 全部」；赢的一方会用蓝/红底色高亮
+                  </li>
+                  <li>
+                    新增<span className="text-white">🎲 抽签数据</span>
+                    区块（位置分布、英雄出场），默认按已结算统计
+                  </li>
+                  <li>
+                    重新抽英雄也会记一条，带<span className="text-white">「重抽」</span>标记
+                  </li>
+                  <li>
+                    英雄卡改成<span className="text-white">卡片式</span>
+                    ：3 个英雄排一行，名字下方是胜率·登场率
+                  </li>
+                  <li>
+                    版本公告<span className="text-white">只在新版本第一次打开时弹</span>
+                    ，关掉后不再打扰
+                  </li>
+                </ul>
+              </div>
+
               <div className="rounded-xl border border-cyan-500/20 bg-cyan-500/5 p-4">
                 <div className="text-sm font-bold text-cyan-300">
                   🆕 v1.8.4 · 2026-11-27

@@ -329,8 +329,57 @@ export default function GroupHistorySection({
                     </div>
 
                     <div className="grid gap-2 sm:grid-cols-2">
-                      <TeamCell list={session.blue} />
-                      <TeamCell list={session.red} />
+                      <div
+                        className={`rounded-lg p-1.5 transition-colors ${
+                          session.result === 'blue'
+                            ? 'border-2 border-sky-400/60 bg-sky-400/[0.08] shadow-[0_0_0_1px_rgba(56,189,248,0.15)]'
+                            : session.result === 'red'
+                              ? 'border border-white/5 opacity-55'
+                              : 'border border-white/[0.07] bg-white/[0.02]'
+                        }`}
+                      >
+                        <div className="mb-1 flex items-center gap-1.5 px-0.5">
+                          <span
+                            className={`text-[10px] font-bold ${
+                              session.result === 'blue' ? 'text-sky-300' : 'text-gray-500'
+                            }`}
+                          >
+                            蓝队
+                          </span>
+                          {session.result === 'blue' && (
+                            <span className="rounded bg-sky-400/25 px-1.5 py-0.5 text-[10px] font-bold text-sky-100">
+                              🏆 胜
+                            </span>
+                          )}
+                        </div>
+                        <TeamCell list={session.blue} />
+                      </div>
+
+                      <div
+                        className={`rounded-lg p-1.5 transition-colors ${
+                          session.result === 'red'
+                            ? 'border-2 border-rose-400/60 bg-rose-400/[0.08] shadow-[0_0_0_1px_rgba(251,113,133,0.15)]'
+                            : session.result === 'blue'
+                              ? 'border border-white/5 opacity-55'
+                              : 'border border-white/[0.07] bg-white/[0.02]'
+                        }`}
+                      >
+                        <div className="mb-1 flex items-center gap-1.5 px-0.5">
+                          <span
+                            className={`text-[10px] font-bold ${
+                              session.result === 'red' ? 'text-rose-300' : 'text-gray-500'
+                            }`}
+                          >
+                            红队
+                          </span>
+                          {session.result === 'red' && (
+                            <span className="rounded bg-rose-400/25 px-1.5 py-0.5 text-[10px] font-bold text-rose-100">
+                              🏆 胜
+                            </span>
+                          )}
+                        </div>
+                        <TeamCell list={session.red} />
+                      </div>
                     </div>
                   </div>
                 );
