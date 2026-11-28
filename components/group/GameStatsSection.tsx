@@ -7,6 +7,22 @@ import {
   type GameStats,
 } from '@/lib/grouping/admin';
 
+const POS_LABEL: Record<string, string> = {
+  top: '上单',
+  jungle: '打野',
+  mid: '中单',
+  adc: 'AD',
+  support: '辅助',
+};
+
+const POS_COLOR: Record<string, string> = {
+  top: '#CD6D37',
+  jungle: '#0AC8B9',
+  mid: '#9B7DCC',
+  adc: '#E84057',
+  support: '#00BFFF',
+};
+
 function pct(value: number): string {
   return `${Math.round(value * 100)}%`;
 }
@@ -33,6 +49,7 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
   const [stats, setStats] = useState<GameStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<{ key: 'games' | 'winRate' | 'weightElo'; dir: 'desc' | 'asc' } | null>(null);
+  const [matchupPos, setMatchupPos] = useState<'all' | 'top' | 'jungle' | 'mid' | 'adc' | 'support'>('all');
 
   function cycleSort(key: 'games' | 'winRate' | 'weightElo') {
     setSort((current) => {
@@ -109,6 +126,11 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
   const teammates = stats?.teammates ?? [];
   const opponents = stats?.opponents ?? [];
   const champions = stats?.champions ?? [];
+  const matchups = stats?.matchups ?? [];
+  const filteredMatchups =
+    matchupPos === 'all'
+      ? matchups
+      : matchups.filter((item) => item.position === matchupPos);
 
   if (!overview || overview.settledSessions === 0) {
     return (
@@ -288,6 +310,83 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
             </ul>
           )}
         </div>
+      </div>
+
+      {/* 对位胜率 */}
+      <div className="mb-6">
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-display text-base text-gray-200">⚔️ 对位胜率</h3>
+          <div className="flex flex-wrap gap-1">
+            {(['all', 'top', 'jungle', 'mid', 'adc', 'support'] as const).map((value) => (
+              <button
+                key={value}
+                onClick={() => setMatchupPos(value)}
+                className={`rounded-lg px-2 py-0.5 text-[11px] transition-colors ${
+                  matchupPos === value
+                    ? 'bg-cyan-400/20 text-cyan-200'
+                    : 'text-gray-500 hover:text-gray-300'
+                }`}
+              >
+                {value === 'all' ? '全部' : POS_LABEL[value]}
+              </button>
+            ))}
+          </div>
+        </div>
+        <p className="mb-2 text-[11px] text-gray-500">
+          同位置对决（蓝方 vs 红方），只统计已结算的对局；胜负按队伍结果算
+        </p>
+
+        {filteredMatchups.length === 0 ? (
+          <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
+        ) : (
+          <div className="max-h-[360px] overflow-y-auto">
+            <table className="w-full border-collapse text-xs">
+              <thead>
+                <tr className="border-b border-white/10 text-left text-[11px] text-gray-500">
+                  <th className="py-1.5 pl-1 font-normal">位置</th>
+                  <th className="py-1.5 font-normal">蓝方</th>
+                  <th className="py-1.5 font-normal">红方</th>
+                  <th className="py-1.5 font-normal">场次</th>
+                  <th className="py-1.5 font-normal">战绩</th>
+                  <th className="py-1.5 pr-1 font-normal">蓝方胜率</th>
+                </tr>
+              </thead>
+              <tbody className="tnum">
+                {filteredMatchups.map((item) => (
+                  <tr
+                    key={`${item.position}-${item.a}-${item.b}`}
+                    className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
+                  >
+                    <td className="py-1.5 pl-1">
+                      <span
+                        className="rounded-sm px-1 text-[10px] leading-4"
+                        style={{
+                          color: POS_COLOR[item.position],
+                          background: `${POS_COLOR[item.position]}1f`,
+                        }}
+                      >
+                        {POS_LABEL[item.position] ?? item.position}
+                      </span>
+                    </td>
+                    <td className="py-1.5 font-medium text-gray-200">{item.a}</td>
+                    <td className="py-1.5 text-gray-400">{item.b}</td>
+                    <td className="py-1.5 text-gray-500">{item.games}</td>
+                    <td className="py-1.5 text-gray-400">
+                      {item.aWins}:{item.games - item.aWins}
+                    </td>
+                    <td
+                      className={`py-1.5 pr-1 font-semibold ${
+                        item.aWinRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
+                      }`}
+                    >
+                      {pct(item.aWinRate)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
       </div>
 
       {/* 英雄胜率 */}

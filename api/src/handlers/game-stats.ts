@@ -239,6 +239,54 @@ export async function handleGameStatsGet(
     }
   }
 
+  // ---------- 对位胜率（同位置 蓝 vs 红）----------
+  interface MatchupRecord {
+    position: Position;
+    a: string;
+    b: string;
+    games: number;
+    aWins: number;
+  }
+
+  const matchupMap = new Map<string, MatchupRecord>();
+
+  for (const session of sessionList) {
+    const blueEntries = session.entries.filter((entry) => entry.team_id === 100);
+    const redEntries = session.entries.filter((entry) => entry.team_id === 200);
+
+    if (blueEntries.length !== 5 || redEntries.length !== 5) continue;
+
+    const blueByPos = new Map(blueEntries.map((entry) => [entry.position, entry]));
+    const redByPos = new Map(redEntries.map((entry) => [entry.position, entry]));
+
+    for (const position of POSITIONS) {
+      const a = blueByPos.get(position);
+      const b = redByPos.get(position);
+
+      if (!a || !b) continue;
+
+      const key = `${position}||${a.player_name}||${b.player_name}`;
+      const record = matchupMap.get(key) ?? {
+        position,
+        a: a.player_name,
+        b: b.player_name,
+        games: 0,
+        aWins: 0,
+      };
+
+      record.games++;
+      if (session.result === 'blue') record.aWins++;
+      matchupMap.set(key, record);
+    }
+  }
+
+  const matchups = [...matchupMap.values()]
+    .map((record) => ({
+      ...record,
+      aWinRate: record.games > 0 ? record.aWins / record.games : 0,
+    }))
+    .sort((x, y) => y.games - x.games || y.aWinRate - x.aWinRate);
+
   // ---------- 玩家列表 ----------
   const players = [...playerStats.entries()]
     .map(([name, bucket]) => {
@@ -388,6 +436,7 @@ export async function handleGameStatsGet(
         })),
       },
       players,
+      matchups,
       teammates,
       opponents,
       champions,

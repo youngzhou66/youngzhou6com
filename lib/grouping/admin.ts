@@ -52,6 +52,15 @@ export interface GameStatsPair {
   winRate: number;
 }
 
+export interface GameStatsMatchup {
+  position: string;
+  a: string;
+  b: string;
+  games: number;
+  aWins: number;
+  aWinRate: number;
+}
+
 export interface GameStatsChampion {
   key: string;
   name: string;
@@ -64,6 +73,7 @@ export interface GameStatsChampion {
 export interface GameStats {
   overview: GameStatsOverview;
   players: GameStatsPlayer[];
+  matchups: GameStatsMatchup[];
   teammates: GameStatsPair[];
   opponents: GameStatsPair[];
   champions: GameStatsChampion[];
@@ -181,6 +191,7 @@ export async function fetchGameStats(): Promise<GameStats> {
   return {
     overview: data.overview,
     players: data.players ?? [],
+    matchups: data.matchups ?? [],
     teammates: data.teammates ?? [],
     opponents: data.opponents ?? [],
     champions: data.champions ?? [],
