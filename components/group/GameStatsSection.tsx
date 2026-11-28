@@ -186,10 +186,10 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       <div className="mb-6 grid gap-6 lg:grid-cols-2">
         <div>
           <h3 className="font-display text-base text-gray-200">最佳队友</h3>
-          <p className="mb-2 text-[11px] text-gray-500">同队胜率（≥3 场）</p>
+          <p className="mb-2 text-[11px] text-gray-500">同队胜率</p>
 
           {teammates.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-500">样本还不够</p>
+            <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
           ) : (
             <ul className="space-y-1">
               {teammates.slice(0, 8).map((pair) => (
@@ -213,11 +213,11 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
         <div>
           <h3 className="font-display text-base text-gray-200">最难对手</h3>
           <p className="mb-2 text-[11px] text-gray-500">
-            作为对手时的胜率（越低越难打，≥3 场）
+            作为对手时的胜率（越低越难打）
           </p>
 
           {opponents.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-500">样本还不够</p>
+            <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
           ) : (
             <ul className="space-y-1">
               {opponents.slice(0, 8).map((pair) => (
@@ -243,11 +243,11 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       <div>
         <h3 className="font-display text-base text-gray-200">英雄胜率</h3>
         <p className="mb-2 text-[11px] text-gray-500">
-          抽到该英雄时的队伍胜率（≥3 次才统计）
+          抽到该英雄时的队伍胜率
         </p>
 
         {champions.length === 0 ? (
-          <p className="py-4 text-center text-xs text-gray-500">样本还不够</p>
+          <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
         ) : (
           <div className="max-h-[360px] overflow-y-auto">
             <table className="w-full border-collapse text-xs">

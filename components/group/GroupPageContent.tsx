@@ -54,6 +54,7 @@ import GroupHistorySection from './GroupHistorySection';
 import { postGroupSession } from '@/lib/grouping/remote';
 import { adminLogin, clearAdminToken, readAdminToken } from '@/lib/grouping/admin';
 import GameStatsSection from './GameStatsSection';
+import DiceStatsSection from './DiceStatsSection';
 import TierTable from './TierTable';
 
 export default function GroupPageContent() {
@@ -662,6 +663,8 @@ export default function GroupPageContent() {
           />
 
           <GameStatsSection refreshKey={gameStatsRefresh} />
+
+          <DiceStatsSection refreshKey={gameStatsRefresh} />
 
           <div className="mt-6 text-center">
             <Link

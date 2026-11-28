@@ -126,13 +126,14 @@ export async function fetchGroupSessions(
 }
 
 export async function fetchGroupStats(
-  limit = 0
+  limit = 0,
+  filter: 'settled' | 'pending' | 'all' = 'settled'
 ): Promise<{ players: DicePositionStat[]; limit: number }> {
   const data = await requestJson<{
     ok: boolean;
     players?: DicePositionStat[];
     limit?: number;
-  }>(`/api/group-stats?limit=${limit}`);
+  }>(`/api/group-stats?limit=${limit}&filter=${filter}`);
 
   return { players: data.players ?? [], limit: data.limit ?? limit };
 }
@@ -145,12 +146,13 @@ export interface ChampionPickStat {
 }
 
 export async function fetchChampionStats(
-  limit = 0
+  limit = 0,
+  filter: 'settled' | 'pending' | 'all' = 'settled'
 ): Promise<ChampionPickStat[]> {
   const data = await requestJson<{
     ok: boolean;
     champions?: ChampionPickStat[];
-  }>(`/api/champion-stats?limit=${limit}`);
+  }>(`/api/champion-stats?limit=${limit}&filter=${filter}`);
 
   return data.champions ?? [];
 }

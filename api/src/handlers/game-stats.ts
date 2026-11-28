@@ -21,10 +21,9 @@ const POSITION_LABEL: Record<Position, string> = {
   support: '辅助',
 };
 
-/** 搭档 / 对手至少要打过这么多场才统计，避免 1 胜 0 负刷榜 */
-const MIN_PAIR_GAMES = 3;
-/** 英雄胜率同理 */
-const MIN_CHAMPION_PICKS = 3;
+/** 不设样本门槛：1 场也统计（按用户要求，先看全量） */
+const MIN_PAIR_GAMES = 1;
+const MIN_CHAMPION_PICKS = 1;
 
 interface EntryRow {
   session_id: string;
@@ -205,21 +204,35 @@ export async function handleGameStatsGet(
         bucket2.positions[position].games++;
         if (win) bucket2.positions[position].wins++;
       }
+    }
 
-      for (const other of all) {
-        if (other.player_name === entry.player_name) continue;
+    // 搭档 / 对手：每场只扫一遍，不能放进上面按玩家遍历的循环里（会重复 10 次）
+    // 同队：无序 key，每对只记一次（两人胜负相同）
+    // 对手：有序 key，A 视角和 B 视角各记一次（各自胜负相反，都是有效数据）
+    for (let i = 0; i < all.length; i++) {
+      const a = all[i];
+      const aWin =
+        (a.team_id === 100 && session.result === 'blue') ||
+        (a.team_id === 200 && session.result === 'red');
 
-        const key = [entry.player_name, other.player_name].sort().join('||');
+      for (let j = 0; j < all.length; j++) {
+        if (i === j) continue;
 
-        if (other.team_id === entry.team_id) {
+        const b = all[j];
+
+        if (a.team_id === b.team_id) {
+          if (i > j) continue;
+
+          const key = [a.player_name, b.player_name].sort().join('||');
           const tally = teammateStats.get(key) ?? emptyTally();
           tally.games++;
-          if (win) tally.wins++;
+          if (aWin) tally.wins++;
           teammateStats.set(key, tally);
         } else {
+          const key = `${a.player_name}||${b.player_name}`;
           const tally = opponentStats.get(key) ?? emptyTally();
           tally.games++;
-          if (win) tally.wins++;
+          if (aWin) tally.wins++;
           opponentStats.set(key, tally);
         }
       }

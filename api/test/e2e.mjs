@@ -357,7 +357,7 @@ check(
   `blue=${latest?.blue?.length} champs=${latest?.blue?.[0]?.champions?.length}`
 );
 
-const championStats = await call('GET', '/api/champion-stats?limit=50');
+const championStats = await call('GET', '/api/champion-stats?limit=50&filter=all');
 check('英雄统计 -> 200', championStats.status === 200, `status=${championStats.status}`);
 check(
   '英雄统计有数据（20 人次）',
@@ -370,7 +370,7 @@ check(
   '没有 picks=2 的英雄'
 );
 
-const positionStats = await call('GET', '/api/group-stats?limit=10');
+const positionStats = await call('GET', '/api/group-stats?limit=10&filter=all');
 check('位置统计 -> 200', positionStats.status === 200, `status=${positionStats.status}`);
 check(
   '位置统计覆盖 10 人',

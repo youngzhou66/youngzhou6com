@@ -346,20 +346,32 @@ export async function handleGroupStatsGet(
   env: Env,
   cors: Record<string, string>
 ): Promise<Response> {
-  // limit=0（或不传）表示统计全部记录
+  // limit=0（或不传）表示不限次数；filter 默认只看已结算
   const rawLimit = Number(url.searchParams.get('limit') ?? 0) || 0;
   const scopeAll = rawLimit <= 0;
   const limit = Math.min(Math.max(rawLimit, 1), 5000);
+  const filterParam = url.searchParams.get('filter') ?? 'settled';
+  const filter =
+    filterParam === 'all' || filterParam === 'pending' ? filterParam : 'settled';
+  const where =
+    filter === 'settled'
+      ? 'WHERE s.result IS NOT NULL'
+      : filter === 'pending'
+        ? 'WHERE s.result IS NULL'
+        : '';
 
   const sql = scopeAll
     ? `SELECT e.player_name, e.position, COUNT(*) AS n
        FROM group_entries e
+       JOIN group_sessions s ON s.id = e.session_id
+       ${where}
        GROUP BY e.player_name, e.position`
     : `SELECT e.player_name, e.position, COUNT(*) AS n
        FROM group_entries e
        JOIN (
-         SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
+         SELECT id, result FROM group_sessions ORDER BY created_at DESC LIMIT ?
        ) s ON s.id = e.session_id
+       ${where}
        GROUP BY e.player_name, e.position`;
 
   const stmt = env.DB.prepare(sql);
@@ -406,6 +418,15 @@ export async function handleChampionStatsGet(
   const rawLimit = Number(url.searchParams.get('limit') ?? 0) || 0;
   const scopeAll = rawLimit <= 0;
   const limit = Math.min(Math.max(rawLimit, 1), 5000);
+  const filterParam = url.searchParams.get('filter') ?? 'settled';
+  const filter =
+    filterParam === 'all' || filterParam === 'pending' ? filterParam : 'settled';
+  const where =
+    filter === 'settled'
+      ? 'WHERE s.result IS NOT NULL'
+      : filter === 'pending'
+        ? 'WHERE s.result IS NULL'
+        : '';
 
   const sql = scopeAll
     ? `SELECT c.champion_name AS name, c.champion_key AS key,
@@ -413,6 +434,8 @@ export async function handleChampionStatsGet(
               COUNT(DISTINCT c.session_id) AS sessions,
               COUNT(DISTINCT c.player_name) AS players
        FROM group_champions c
+       JOIN group_sessions s ON s.id = c.session_id
+       ${where}
        GROUP BY c.champion_key
        ORDER BY picks DESC, name ASC`
     : `SELECT c.champion_name AS name, c.champion_key AS key,
@@ -421,8 +444,9 @@ export async function handleChampionStatsGet(
               COUNT(DISTINCT c.player_name) AS players
        FROM group_champions c
        JOIN (
-         SELECT id FROM group_sessions ORDER BY created_at DESC LIMIT ?
+         SELECT id, result FROM group_sessions ORDER BY created_at DESC LIMIT ?
        ) s ON s.id = c.session_id
+       ${where}
        GROUP BY c.champion_key
        ORDER BY picks DESC, name ASC`;
 
