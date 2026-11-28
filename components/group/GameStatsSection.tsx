@@ -32,6 +32,15 @@ function StreakBadge({ streak }: { streak: number }) {
 export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: number }) {
   const [stats, setStats] = useState<GameStats | null>(null);
   const [loading, setLoading] = useState(true);
+  const [sort, setSort] = useState<{ key: 'games' | 'winRate' | 'weightElo'; dir: 'desc' | 'asc' } | null>(null);
+
+  function cycleSort(key: 'games' | 'winRate' | 'weightElo') {
+    setSort((current) => {
+      if (!current || current.key !== key) return { key, dir: 'desc' };
+      if (current.dir === 'desc') return { key, dir: 'asc' };
+      return null; // 第三次点击回到默认排序
+    });
+  }
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
@@ -78,6 +87,22 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       </section>
     );
   }
+
+  // 默认排序：贝叶斯平均（胜率向 50% 收缩，m=3 场先验）
+  // 好处：1 胜 0 负的 100% 不会压过 7 场 5 胜的 71%
+  const bayes = (wins: number, games: number) => (wins + 3 * 0.5) / (games + 3);
+
+  const sortedPlayers = [...(stats?.players ?? [])].sort((a, b) => {
+    if (!sort) {
+      return bayes(b.wins, b.games) - bayes(a.wins, a.games) || b.games - a.games;
+    }
+
+    const dir = sort.dir === 'desc' ? -1 : 1;
+
+    if (sort.key === 'games') return (a.games - b.games) * dir;
+    if (sort.key === 'winRate') return (a.winRate - b.winRate) * dir;
+    return (a.avgWeightElo - b.avgWeightElo) * dir;
+  });
 
   const overview = stats?.overview;
   const players = stats?.players ?? [];
@@ -131,9 +156,14 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
 
       {/* 玩家胜率 */}
       <div className="mb-6">
-        <h3 className="font-display text-base text-gray-200">玩家实际胜率</h3>
+        <div className="flex flex-wrap items-baseline justify-between gap-2">
+          <h3 className="font-display text-base text-gray-200">玩家实际胜率</h3>
+          <span className="text-[10px] text-gray-600">
+            点表头「场次 / 胜率 / 均加权」可切换正序倒序
+          </span>
+        </div>
         <p className="mb-2 text-[11px] text-gray-500">
-          只算打过的局；「均加权」是该玩家这些场次的赛前加权 ELO 均值
+          默认按「综合分」排：胜率向 50% 收缩（3 场先验），场次少不会因为 1 胜 0 负排到第一
         </p>
 
         <div className="overflow-x-auto">
@@ -141,15 +171,36 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
             <thead>
               <tr className="border-b border-white/10 text-left text-[11px] text-gray-500">
                 <th className="py-1.5 pl-1 font-normal">玩家</th>
-                <th className="py-1.5 font-normal">场次</th>
-                <th className="py-1.5 font-normal">胜率</th>
-                <th className="py-1.5 font-normal">均加权</th>
+                {([
+                  ['games', '场次'],
+                  ['winRate', '胜率'],
+                  ['weightElo', '均加权'],
+                ] as const).map(([key, label]) => {
+                  const active = sort?.key === key;
+
+                  return (
+                    <th key={key} className="py-1.5 font-normal">
+                      <button
+                        onClick={() => cycleSort(key)}
+                        className={`inline-flex items-center gap-0.5 transition-colors hover:text-gray-200 ${
+                          active ? 'text-cyan-300' : ''
+                        }`}
+                        title={`按${label}排序`}
+                      >
+                        {label}
+                        <span className="text-[9px]">
+                          {active ? (sort?.dir === 'desc' ? '▼' : '▲') : '⇅'}
+                        </span>
+                      </button>
+                    </th>
+                  );
+                })}
                 <th className="py-1.5 font-normal">位置胜率</th>
                 <th className="py-1.5 pr-1 font-normal">状态</th>
               </tr>
             </thead>
             <tbody className="tnum">
-              {players.map((player) => (
+              {sortedPlayers.map((player) => (
                 <tr
                   key={player.name}
                   className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
