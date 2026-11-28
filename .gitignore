@@ -49,3 +49,7 @@ node_modules/
 
 # 会话临时文件（诊断脚本、备份、日志）
 /_scratch/
+
+# 本地保存的管理员密码（不要提交）
+/api/.admin-password.txt
+

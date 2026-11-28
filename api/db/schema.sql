@@ -61,7 +61,10 @@ CREATE TABLE IF NOT EXISTS group_sessions (
   mode        TEXT NOT NULL,
   threshold   REAL NOT NULL DEFAULT 0.1,
   diff        REAL NOT NULL DEFAULT 0,
-  is_reroll   INTEGER NOT NULL DEFAULT 0
+  is_reroll   INTEGER NOT NULL DEFAULT 0,
+  result      TEXT,
+  settled_at  TEXT,
+  note        TEXT
 );
 
 CREATE TABLE IF NOT EXISTS group_entries (

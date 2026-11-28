@@ -335,7 +335,7 @@ const rerolled = await call('POST', '/api/group-sessions', {
 });
 check('重抽上报 -> 201', rerolled.status === 201, `status=${rerolled.status}`);
 
-const groupList = await call('GET', '/api/group-sessions?limit=10');
+const groupList = await call('GET', '/api/group-sessions?limit=10&filter=all');
 check('分组列表 -> 200', groupList.status === 200, `status=${groupList.status}`);
 check('列表有 2 条', groupList.data?.sessions?.length === 2, `len=${groupList.data?.sessions?.length}`);
 
@@ -383,7 +383,75 @@ const badGroup = await call('POST', '/api/group-sessions', {
 });
 check('蓝队为空 -> 400', badGroup.status === 400, `status=${badGroup.status}`);
 
-console.log('\n=== 10. 未知路由 ===');
+
+console.log('\n=== 11. 对局统计（已结算）===');
+const gameStatsEmpty = await call('GET', '/api/game-stats');
+check('game-stats -> 200', gameStatsEmpty.status === 200, `status=${gameStatsEmpty.status}`);
+check(
+  '无结算时 settledSessions=0',
+  gameStatsEmpty.data?.overview?.settledSessions === 0,
+  `settled=${gameStatsEmpty.data?.overview?.settledSessions}`
+);
+
+// 再补一场，让英雄样本达到 3 次（低于阈值不统计）
+const extra = await call('POST', '/api/group-sessions', { body: groupBody({ isReroll: true }) });
+check('补第 3 场 -> 201', extra.status === 201, `status=${extra.status}`);
+
+// 直接给这三条分组打上结果（模拟管理员结算）
+const settledList = await call('GET', '/api/group-sessions?limit=3&filter=pending');
+const targetIds = (settledList.data?.sessions ?? []).map((s) => s.id);
+check('待结算有 3 条', targetIds.length === 3, `len=${targetIds.length}`);
+
+// 直接改库模拟管理员结算（e2e 里没有 ADMIN_PASSWORD secret）
+for (const [index, sessionId] of targetIds.entries()) {
+  db.exec(
+    `UPDATE group_sessions SET result = '${index % 2 === 0 ? 'blue' : 'red'}',
+     settled_at = '2026-01-01T00:00:00.000Z' WHERE id = '${sessionId}'`
+  );
+}
+
+const settledListAfter = await call('GET', '/api/group-sessions?filter=settled');
+check(
+  '已结算筛选能查到 3 条',
+  settledListAfter.data?.total === 3,
+  `total=${settledListAfter.data?.total}`
+);
+
+const filledStats = await call('GET', '/api/game-stats');
+check('有结算数据时 game-stats -> 200', filledStats.status === 200, `status=${filledStats.status}`);
+check(
+  '统计到 3 场',
+  filledStats.data?.overview?.settledSessions === 3,
+  `settled=${filledStats.data?.overview?.settledSessions}`
+);
+check(
+  '玩家胜率有数据',
+  (filledStats.data?.players ?? []).length === 10,
+  `players=${(filledStats.data?.players ?? []).length}`
+);
+check(
+  '预测命中率已计算',
+  typeof filledStats.data?.overview?.predict?.hitRate === 'number',
+  'hitRate 缺失'
+);
+check(
+  '英雄胜率有数据',
+  (filledStats.data?.champions ?? []).length > 0,
+  `champions=${(filledStats.data?.champions ?? []).length}`
+);
+
+for (const [index, sessionId] of targetIds.entries()) {
+  const res = await call('POST', '/api/admin/settle', {
+    body: { sessionId, result: index === 0 ? 'blue' : 'red' },
+    headers: { authorization: 'Bearer test-token-should-fail' },
+  });
+  check(`未授权结算被拒 (#${index})`, res.status === 401, `status=${res.status}`);
+}
+
+const gameStatsAfter = await call('GET', '/api/game-stats');
+check('game-stats 仍 200', gameStatsAfter.status === 200, `status=${gameStatsAfter.status}`);
+
+console.log('\n=== 12. 未知路由 ===');
 const notFound = await call('GET', '/api/nope');
 check('未知路由 -> 404', notFound.status === 404, `status=${notFound.status}`);
 

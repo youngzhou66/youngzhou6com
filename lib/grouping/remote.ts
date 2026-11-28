@@ -40,6 +40,10 @@ export interface DiceSession {
   diff: number;
   /** true 表示这条是「重新抽英雄」产生的 */
   isReroll: boolean;
+  /** 'blue' / 'red' / null（未结算） */
+  result: 'blue' | 'red' | null;
+  settledAt: string | null;
+  note: string | null;
   blue: DiceEntry[];
   red: DiceEntry[];
 }
@@ -104,13 +108,14 @@ export async function postGroupSession(payload: {
 
 export async function fetchGroupSessions(
   limit = 20,
-  offset = 0
+  offset = 0,
+  filter: 'settled' | 'pending' | 'all' = 'settled'
 ): Promise<DiceSessionPage> {
   const data = await requestJson<{
     ok: boolean;
     sessions?: DiceSession[];
     total?: number;
-  }>(`/api/group-sessions?limit=${limit}&offset=${offset}`);
+  }>(`/api/group-sessions?limit=${limit}&offset=${offset}&filter=${filter}`);
 
   return {
     sessions: data.sessions ?? [],

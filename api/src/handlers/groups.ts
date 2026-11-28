@@ -193,11 +193,23 @@ export async function handleGroupSessionsGet(
   );
   const offset = Math.max(Number(url.searchParams.get('offset') ?? 0) || 0, 0);
 
+  // 默认只看已结算的（管理员结算过的对局）；可切到 all / pending
+  const filterParam = url.searchParams.get('filter') ?? 'settled';
+  const filter =
+    filterParam === 'all' || filterParam === 'pending' ? filterParam : 'settled';
+  const where =
+    filter === 'settled'
+      ? 'WHERE result IS NOT NULL'
+      : filter === 'pending'
+        ? 'WHERE result IS NULL'
+        : '';
+
   const [totalRow, { results: sessions }] = await Promise.all([
-    env.DB.prepare('SELECT COUNT(*) AS n FROM group_sessions').first<{ n: number }>(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM group_sessions ${where}`).first<{ n: number }>(),
     env.DB.prepare(
-      `SELECT id, created_at, mode, threshold, diff, is_reroll
+      `SELECT id, created_at, mode, threshold, diff, is_reroll, result, settled_at, note
        FROM group_sessions
+       ${where}
        ORDER BY created_at DESC, id DESC
        LIMIT ? OFFSET ?`
     )
@@ -209,6 +221,9 @@ export async function handleGroupSessionsGet(
       threshold: number;
       diff: number;
       is_reroll: number;
+      result: string | null;
+      settled_at: string | null;
+      note: string | null;
     }>(),
   ]);
 
@@ -287,6 +302,7 @@ export async function handleGroupSessionsGet(
   return Response.json(
     {
       ok: true,
+      filter,
       total,
       limit,
       offset,
@@ -297,6 +313,9 @@ export async function handleGroupSessionsGet(
         threshold: session.threshold,
         diff: session.diff,
         isReroll: session.is_reroll === 1,
+        result: session.result ?? null,
+        settledAt: session.settled_at ?? null,
+        note: session.note ?? null,
         blue: (bySession.get(session.id) ?? [])
           .filter((row) => row.team_id === 100)
           .map((row) => ({

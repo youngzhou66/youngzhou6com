@@ -52,6 +52,8 @@ import StatsPanel from './StatsPanel';
 import TeamResult from './TeamResult';
 import GroupHistorySection from './GroupHistorySection';
 import { postGroupSession } from '@/lib/grouping/remote';
+import { adminLogin, clearAdminToken, readAdminToken } from '@/lib/grouping/admin';
+import GameStatsSection from './GameStatsSection';
 import TierTable from './TierTable';
 
 export default function GroupPageContent() {
@@ -75,6 +77,12 @@ export default function GroupPageContent() {
   const [showAlgorithm, setShowAlgorithm] = useState(false);
   // 分组成功后 +1，让页面底部的「分组历史」重新拉数据
   const [historyRefresh, setHistoryRefresh] = useState(0);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [showAdminLogin, setShowAdminLogin] = useState(false);
+  const [adminPassword, setAdminPassword] = useState('');
+  const [adminError, setAdminError] = useState<string | null>(null);
+  const [adminBusy, setAdminBusy] = useState(false);
+  const [gameStatsRefresh, setGameStatsRefresh] = useState(0);
 
   const [showAnnouncement, setShowAnnouncement] = useState(true);
   const [newPlayerName, setNewPlayerName] = useState('');
@@ -259,6 +267,36 @@ export default function GroupPageContent() {
     heroCountPerPlayer,
     pairConstraints,
   ]);
+
+  // 管理员登录态：token 存在 localStorage，7 天过期
+  useEffect(() => {
+    setIsAdmin(Boolean(readAdminToken()));
+  }, []);
+
+  async function handleAdminLogin() {
+    if (!adminPassword.trim()) return;
+
+    setAdminBusy(true);
+    setAdminError(null);
+
+    const ok = await adminLogin(adminPassword.trim());
+
+    setAdminBusy(false);
+
+    if (ok) {
+      setIsAdmin(true);
+      setShowAdminLogin(false);
+      setAdminPassword('');
+    } else {
+      setAdminError('密码不对，或后端还没配置 ADMIN_PASSWORD');
+    }
+  }
+
+  function handleAdminLogout() {
+    clearAdminToken();
+    setIsAdmin(false);
+    setShowAdminLogin(false);
+  }
 
   const rerollChampions = () => {
     if (
@@ -617,7 +655,13 @@ export default function GroupPageContent() {
 
           <TierTable />
 
-          <GroupHistorySection refreshKey={historyRefresh} />
+          <GroupHistorySection
+            refreshKey={historyRefresh}
+            isAdmin={isAdmin}
+            onSettled={() => setGameStatsRefresh((value) => value + 1)}
+          />
+
+          <GameStatsSection refreshKey={gameStatsRefresh} />
 
           <div className="mt-6 text-center">
             <Link
@@ -633,9 +677,70 @@ export default function GroupPageContent() {
             >
               📜 分组历史
             </a>
+
+            <button
+              onClick={() => setShowAdminLogin(true)}
+              className="text-sm text-gray-500 transition-colors hover:text-white"
+            >
+              {isAdmin ? '🔓 退出管理员' : '🔒 管理员登录'}
+            </button>
           </div>
         </div>
       </div>
+
+      {showAdminLogin && (
+        <div
+          className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-md"
+          style={{ background: 'rgba(2,8,15,.85)' }}
+          onClick={() => setShowAdminLogin(false)}
+        >
+          <div
+            className="w-full max-w-sm rounded-2xl border border-white/12 bg-[#0d1522] p-5"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <h3 className="font-display text-lg text-white">管理员登录</h3>
+            <p className="mt-1 text-[11px] text-gray-500">
+              登录后可以在「分组历史」里给每场抽签结算输赢
+            </p>
+
+            {isAdmin ? (
+              <div className="mt-4 space-y-3">
+                <p className="text-xs text-emerald-300">已登录，token 有效 7 天</p>
+                <button
+                  onClick={handleAdminLogout}
+                  className="w-full rounded-lg border border-white/15 py-2 text-sm text-gray-300 transition-colors hover:border-rose-400/40 hover:text-rose-300"
+                >
+                  退出登录
+                </button>
+              </div>
+            ) : (
+              <div className="mt-4 space-y-3">
+                <input
+                  type="password"
+                  value={adminPassword}
+                  onChange={(event) => {
+                    setAdminPassword(event.target.value);
+                    setAdminError(null);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') void handleAdminLogin();
+                  }}
+                  placeholder="管理员密码"
+                  className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-gray-100 outline-none focus:border-cyan-400/50"
+                />
+                {adminError && <p className="text-[11px] text-rose-300">{adminError}</p>}
+                <button
+                  onClick={() => void handleAdminLogin()}
+                  disabled={adminBusy || !adminPassword.trim()}
+                  className="w-full rounded-lg bg-cyan-500/20 py-2 text-sm text-cyan-200 transition-colors hover:bg-cyan-500/30 disabled:opacity-40"
+                >
+                  {adminBusy ? '登录中…' : '登录'}
+                </button>
+              </div>
+            )}
+          </div>
+        </div>
+      )}
 
       <AlgorithmModal
         isOpen={showAlgorithm}

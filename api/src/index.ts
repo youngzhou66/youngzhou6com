@@ -10,6 +10,8 @@ import {
   handleGroupStatsGet,
   handleChampionStatsGet,
 } from './handlers/groups';
+import { handleAdminLogin, handleAdminSettle } from './handlers/admin';
+import { handleGameStatsGet } from './handlers/game-stats';
 import { corsHeaders, json, preflight } from './lib/http';
 import type { Env } from './types';
 
@@ -56,6 +58,18 @@ export default {
       return handleChampionStatsGet(url, env, cors);
     }
 
+
+    if (path === '/api/admin/login' && request.method === 'POST') {
+      return handleAdminLogin(request, env, cors);
+    }
+
+    if (path === '/api/admin/settle' && request.method === 'POST') {
+      return handleAdminSettle(request, env, cors);
+    }
+
+    if (path === '/api/game-stats' && request.method === 'GET') {
+      return handleGameStatsGet(env, cors);
+    }
 
     return json({ ok: false, error: 'not_found' }, 404, cors);
   },

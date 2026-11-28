@@ -2,6 +2,8 @@ export interface Env {
   DB: D1Database;
   /** 上传密钥，通过 `wrangler secret put UPLOAD_KEY` 设置 */
   UPLOAD_KEY: string;
+  /** 管理员密码，通过 `wrangler secret put ADMIN_PASSWORD` 设置 */
+  ADMIN_PASSWORD?: string;
   /** 允许的跨域来源，逗号分隔 */
   ALLOWED_ORIGINS: string;
 }

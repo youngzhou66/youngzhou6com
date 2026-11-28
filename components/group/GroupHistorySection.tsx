@@ -12,9 +12,9 @@ import {
   type DicePositionStat,
   type DiceSession,
 } from '@/lib/grouping/remote';
+import { settleSession } from '@/lib/grouping/admin';
 
 const PAGE_SIZE = 5;
-// 统计覆盖全部记录（不限最近 N 次）
 
 const POSITION_LABEL: Record<Position, string> = {
   top: '上',
@@ -34,6 +34,14 @@ const POSITION_COLOR: Record<Position, string> = {
 
 const POSITIONS: Position[] = ['top', 'jungle', 'mid', 'adc', 'support'];
 
+type Filter = 'settled' | 'pending' | 'all';
+
+const FILTER_LABEL: Record<Filter, string> = {
+  settled: '已结算',
+  pending: '待结算',
+  all: '全部',
+};
+
 function formatTime(value: string): string {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return '-';
@@ -52,7 +60,7 @@ function percent(part: number, total: number): string {
   return `${Math.round((part / total) * 100)}%`;
 }
 
-/** 一个人的分组结果：位置 + 名字 + 英雄（3 个英雄时自动换行） */
+/** 一个人的分组结果：位置 + 名字 + 英雄 */
 function PlayerCell({ entry }: { entry: DiceEntry }) {
   const color = POSITION_COLOR[entry.position];
 
@@ -92,10 +100,14 @@ function TeamCell({ list }: { list: DiceEntry[] }) {
 
 export default function GroupHistorySection({
   refreshKey = 0,
+  isAdmin = false,
+  onSettled,
 }: {
-  /** 每次分组成功后由父组件 +1，触发这里重新拉数据 */
   refreshKey?: number;
+  isAdmin?: boolean;
+  onSettled?: () => void;
 }) {
+  const [filter, setFilter] = useState<Filter>('settled');
   const [page, setPage] = useState(0);
   const [sessions, setSessions] = useState<DiceSession[]>([]);
   const [total, setTotal] = useState(0);
@@ -103,6 +115,8 @@ export default function GroupHistorySection({
   const [championStats, setChampionStats] = useState<ChampionPickStat[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
+  const [localRefresh, setLocalRefresh] = useState(0);
+  const [pendingId, setPendingId] = useState<string | null>(null);
 
   useEffect(() => {
     if (!diceApiConfigured) {
@@ -114,7 +128,7 @@ export default function GroupHistorySection({
     setLoading(true);
 
     Promise.all([
-      fetchGroupSessions(PAGE_SIZE, page * PAGE_SIZE),
+      fetchGroupSessions(PAGE_SIZE, page * PAGE_SIZE, filter),
       fetchGroupStats(0),
       fetchChampionStats(0),
     ])
@@ -136,7 +150,7 @@ export default function GroupHistorySection({
     return () => {
       cancelled = true;
     };
-  }, [page, refreshKey]);
+  }, [page, filter, refreshKey, localRefresh]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
@@ -146,15 +160,52 @@ export default function GroupHistorySection({
     [championStats]
   );
 
+  async function handleSettle(sessionId: string, result: 'blue' | 'red' | null) {
+    setPendingId(sessionId);
+    const ok = await settleSession(sessionId, result);
+    setPendingId(null);
+
+    if (ok) {
+      setLocalRefresh((value) => value + 1);
+      onSettled?.();
+    } else {
+      setError('结算失败，请重新登录管理员');
+    }
+  }
+
   if (!diceApiConfigured) return null;
 
   return (
-    <section id="group-history" className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-      <header className="mb-4">
-        <h2 className="font-display text-xl text-white">📜 分组历史</h2>
-        <p className="mt-1 text-xs text-gray-500">
-          任何人点「开始分组」都会记到这里，所有人看到的是同一份（存在服务端）
-        </p>
+    <section
+      id="group-history"
+      className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
+    >
+      <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <h2 className="font-display text-xl text-white">📜 分组历史</h2>
+          <p className="mt-1 text-xs text-gray-500">
+            默认只看已结算的对局；管理员登录后可以直接在每行结算输赢
+          </p>
+        </div>
+
+        <div className="flex gap-1">
+          {(['settled', 'pending', 'all'] as Filter[]).map((item) => (
+            <button
+              key={item}
+              onClick={() => {
+                setFilter(item);
+                setPage(0);
+              }}
+              className={`rounded-lg px-2.5 py-1 text-[11px] transition-colors ${
+                filter === item
+                  ? 'bg-cyan-400/20 text-cyan-200'
+                  : 'text-gray-500 hover:text-gray-300'
+              }`}
+            >
+              {FILTER_LABEL[item]}
+            </button>
+          ))}
+        </div>
       </header>
 
       {loading && sessions.length === 0 ? (
@@ -163,11 +214,12 @@ export default function GroupHistorySection({
         <p className="py-8 text-center text-xs text-rose-300">{error}</p>
       ) : total === 0 ? (
         <p className="py-8 text-center text-xs text-gray-500">
-          还没有记录。完成一次分组后就会出现在这里。
+          {filter === 'settled'
+            ? '还没有已结算的对局。管理员登录后，在「待结算」里给抽签记录结果。'
+            : '还没有记录。'}
         </p>
       ) : (
         <>
-          {/* ① 最近分组明细 */}
           <div>
             <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
               <h3 className="font-display text-base text-gray-200">最近分组</h3>
@@ -194,72 +246,115 @@ export default function GroupHistorySection({
               )}
             </div>
 
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-xs">
-                <thead>
-                  <tr className="border-b border-white/10 text-left text-[11px] text-gray-500">
-                    <th className="py-1.5 pl-1 font-normal">时间</th>
-                    <th className="py-1.5 font-normal">模式</th>
-                    <th className="py-1.5 font-normal">分差</th>
-                    <th className="w-[42%] py-1.5 font-normal">蓝队（位置 · 英雄）</th>
-                    <th className="w-[42%] py-1.5 pr-1 font-normal">红队（位置 · 英雄）</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  {sessions.map((session) => (
-                    <tr
-                      key={session.id}
-                      className="border-b border-white/5 align-top transition-colors hover:bg-white/[0.03]"
-                    >
-                      <td className="tnum whitespace-nowrap py-2 pl-1 text-gray-400">
-                        {formatTime(session.createdAt)}
-                      </td>
-                      <td className="whitespace-nowrap py-2">
-                        <div className="flex items-center gap-1">
+            <div className="space-y-2">
+              {sessions.map((session) => {
+                const settled = session.result === 'blue' || session.result === 'red';
+                const busy = pendingId === session.id;
+
+                return (
+                  <div
+                    key={session.id}
+                    className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-2.5"
+                  >
+                    <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-1.5">
+                        <span className="tnum text-[11px] text-gray-400">
+                          {formatTime(session.createdAt)}
+                        </span>
+                        <span
+                          className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                            session.mode === 'balanced'
+                              ? 'border-cyan-400/40 text-cyan-300'
+                              : 'border-violet-400/40 text-violet-300'
+                          }`}
+                        >
+                          {session.mode === 'balanced' ? '平衡' : '随机'}
+                        </span>
+                        {session.isReroll && (
+                          <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[10px] text-amber-300">
+                            重抽
+                          </span>
+                        )}
+                        {settled && (
                           <span
                             className={`rounded border px-1.5 py-0.5 text-[10px] ${
-                              session.mode === 'balanced'
-                                ? 'border-cyan-400/40 text-cyan-300'
-                                : 'border-violet-400/40 text-violet-300'
+                              session.result === 'blue'
+                                ? 'border-sky-400/40 bg-sky-400/10 text-sky-300'
+                                : 'border-rose-400/40 bg-rose-400/10 text-rose-300'
                             }`}
                           >
-                            {session.mode === 'balanced' ? '平衡' : '随机'}
+                            {session.result === 'blue' ? '蓝队胜' : '红队胜'}
                           </span>
-                          {/* 只有重新抽英雄产生的记录才加这个标记，正常分组不显示 */}
-                          {session.isReroll && (
-                            <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[10px] text-amber-300">
-                              重抽
-                            </span>
+                        )}
+                        <span className="tnum text-[10px] text-gray-600">
+                          分差 {session.diff.toFixed(1)}
+                        </span>
+                      </div>
+
+                      {isAdmin && (
+                        <div className="flex items-center gap-1">
+                          <button
+                            onClick={() => handleSettle(session.id, 'blue')}
+                            disabled={busy}
+                            className={`rounded border px-2 py-0.5 text-[10px] transition-colors disabled:opacity-40 ${
+                              session.result === 'blue'
+                                ? 'border-sky-400/60 bg-sky-400/20 text-sky-200'
+                                : 'border-white/15 text-gray-300 hover:border-sky-400/40 hover:text-sky-300'
+                            }`}
+                          >
+                            蓝胜
+                          </button>
+                          <button
+                            onClick={() => handleSettle(session.id, 'red')}
+                            disabled={busy}
+                            className={`rounded border px-2 py-0.5 text-[10px] transition-colors disabled:opacity-40 ${
+                              session.result === 'red'
+                                ? 'border-rose-400/60 bg-rose-400/20 text-rose-200'
+                                : 'border-white/15 text-gray-300 hover:border-rose-400/40 hover:text-rose-300'
+                            }`}
+                          >
+                            红胜
+                          </button>
+                          {settled && (
+                            <button
+                              onClick={() => handleSettle(session.id, null)}
+                              disabled={busy}
+                              className="rounded border border-white/15 px-2 py-0.5 text-[10px] text-gray-500 transition-colors hover:border-white/30 hover:text-gray-300 disabled:opacity-40"
+                            >
+                              取消
+                            </button>
                           )}
                         </div>
-                      </td>
-                      <td className="tnum whitespace-nowrap py-2 text-gray-400">
-                        {session.diff.toFixed(1)}
-                      </td>
-                      <td className="py-2">
-                        <TeamCell list={session.blue} />
-                      </td>
-                      <td className="py-2 pr-1">
-                        <TeamCell list={session.red} />
-                      </td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+                      )}
+                    </div>
+
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      <TeamCell list={session.blue} />
+                      <TeamCell list={session.red} />
+                    </div>
+                  </div>
+                );
+              })}
             </div>
 
-            <p className="tnum mt-2 text-[11px] text-gray-500">
-              第 {safePage * PAGE_SIZE + 1}–{Math.min((safePage + 1) * PAGE_SIZE, total)} 条 /
-              共 {total} 次分组
-            </p>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500">
+              <span className="tnum">
+                {FILTER_LABEL[filter]} · 共 {total} 场
+              </span>
+              {total > 0 && (
+                <span className="tnum">
+                  第 {safePage * PAGE_SIZE + 1}–{Math.min((safePage + 1) * PAGE_SIZE, total)} 条
+                </span>
+              )}
+            </div>
           </div>
 
-          {/* ②③ 位置统计 + 英雄统计 */}
+          {/* 位置统计 + 英雄统计（覆盖全部抽签记录，与上方筛选无关） */}
           <div className="mt-6 grid gap-6 lg:grid-cols-2">
             <div>
               <h3 className="font-display text-base text-gray-200">位置统计</h3>
               <p className="mb-2 text-[11px] text-gray-500">
-                全部 {total} 次分组里每人各位置的次数，纯随机期望各约 20%
+                全部抽签里每人各位置的次数，纯随机期望各约 20%
               </p>
 
               <div className="overflow-x-auto">
@@ -287,9 +382,7 @@ export default function GroupHistorySection({
                           key={stat.name}
                           className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
                         >
-                          <td className="py-1.5 pl-1 font-medium text-gray-200">
-                            {stat.name}
-                          </td>
+                          <td className="py-1.5 pl-1 font-medium text-gray-200">{stat.name}</td>
                           <td className="py-1.5 text-gray-400">{stat.total}</td>
                           {POSITIONS.map((position) => {
                             const count = stat.counts[position];
@@ -297,7 +390,7 @@ export default function GroupHistorySection({
                             return (
                               <td key={position} className="py-1.5">
                                 <span
-                                  className={count > 0 ? 'text-gray-300' : 'text-gray-600'}
+                                  className={count > 0 ? '' : 'text-gray-600'}
                                   style={
                                     count > 0 ? { color: POSITION_COLOR[position] } : undefined
                                   }
@@ -327,7 +420,7 @@ export default function GroupHistorySection({
             <div>
               <h3 className="font-display text-base text-gray-200">英雄出场统计</h3>
               <p className="mb-2 text-[11px] text-gray-500">
-                全部分组里各英雄被抽到的次数（按被抽次数排序）
+                全部抽签里各英雄被抽到的次数（按次数排序）
               </p>
 
               {championStats.length === 0 ? (
@@ -348,9 +441,7 @@ export default function GroupHistorySection({
                           key={champion.key}
                           className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
                         >
-                          <td className="py-1.5 pl-1 font-medium text-gray-200">
-                            {champion.name}
-                          </td>
+                          <td className="py-1.5 pl-1 font-medium text-gray-200">{champion.name}</td>
                           <td className="py-1.5">
                             <div className="flex items-center gap-1.5">
                               <span

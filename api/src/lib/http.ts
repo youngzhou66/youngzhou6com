@@ -10,7 +10,7 @@ export function corsHeaders(request: Request, env: { ALLOWED_ORIGINS?: string })
 
   const headers: Record<string, string> = {
     'access-control-allow-methods': 'GET, POST, OPTIONS',
-    'access-control-allow-headers': 'content-type, x-upload-key',
+    'access-control-allow-headers': 'content-type, x-upload-key, authorization',
     'access-control-max-age': '86400',
     vary: 'origin',
   };
