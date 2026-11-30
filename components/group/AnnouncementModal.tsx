@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v2.0.0 · 2026-11-28
+                  当前版本 v2.1.0 · 2026-11-30
                 </p>
               </div>
               <button
@@ -45,6 +45,24 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
+                <div className="text-sm font-bold text-emerald-300">
+                  🎉 v2.1 · 2026-11-30
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    新增<span className="text-white">📈 升降级历史</span>
+                    （页面最下方）：按日期分组，绿色 <span className="text-emerald-300">↑ 升级</span>、
+                    红色 <span className="text-rose-300">↓ 降级</span>，
+                    直接能看出谁什么时候被抬了、被砍了
+                  </li>
+                  <li>
+                    <span className="text-white">临江边</span> 加标签
+                    <span className="text-amber-300">「送包客服」</span>
+                    ，打野 / AD 从「拉完了」降级为<span className="text-white">「人机」</span>
+                  </li>
+                </ul>
+              </div>
               <div className="rounded-xl border border-amber-500/30 bg-amber-500/5 p-4">
                 <div className="text-sm font-bold text-amber-300">
                   🎉 v2.0 · 2026-11-28

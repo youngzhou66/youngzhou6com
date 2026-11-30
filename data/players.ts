@@ -83,7 +83,7 @@ export const PLAYERS: Player[] = [
   { name: '佳佳pp',          positions: { top: 'lawanle',   jungle: 'lawanle',    mid: 'npc',         adc: 'npc',         support: 'renshangren' } },
   { name: '你的笑点好低', tags: ['撸撸的超'],     positions: { top: 'renshangren', jungle: 'hang',     mid: 'renshangren', adc: 'renshangren', support: 'npc' } },
   { name: '状态好能一换一',   positions: { top: 'npc',       jungle: 'npc',         mid: 'npc',         adc: 'hang',        support: 'npc' } },
-  { name: '临江边',   positions: { top: 'renji',       jungle: 'lawanle',         mid: 'renji',         adc: 'lawanle',        support: 'renji' } },
+  { name: '临江边',   tags: ['送包客服'], positions: { top: 'renji',       jungle: 'renji',       mid: 'renji',         adc: 'renji',      support: 'renji' } },
   { name: '童话书',   positions: { top: 'npc',       jungle: 'lawanle',         mid: 'renshangren',         adc: 'lawanle',        support: 'dingji' } },
   { name: '青山不解风情',     positions: { top: 'lawanle',   jungle: 'lawanle',    mid: 'renshangren', adc: 'lawanle',    support: 'dingji' } },
   { name: '橙子多多l',       positions: { top: 'renshangren', jungle: 'dingji', mid: 'renshangren', adc: 'npc',    support: 'npc' } },
