@@ -65,6 +65,73 @@ export const TIER_HISTORY: TierChange[] = [
     from: 'renshangren',
     to: 'npc',
   },
+
+  // v1.7.2 · 2026-10-21
+  {
+    date: '2026-10-21',
+    player: '夜行少女',
+    position: 'jungle',
+    from: 'lawanle',
+    to: 'renshangren',
+  },
+  {
+    date: '2026-10-21',
+    player: '夜行少女',
+    position: 'mid',
+    from: 'renshangren',
+    to: 'dingji',
+  },
+  {
+    date: '2026-10-21',
+    player: '青衫持刹那',
+    position: 'mid',
+    from: 'renshangren',
+    to: 'npc',
+  },
+  {
+    date: '2026-10-21',
+    player: '青衫持刹那',
+    position: 'adc',
+    from: 'renshangren',
+    to: 'dingji',
+  },
+  {
+    date: '2026-10-21',
+    player: '孤独娱乐',
+    position: 'top',
+    from: 'npc',
+    to: 'renshangren',
+  },
+  {
+    date: '2026-10-21',
+    player: '孤独娱乐',
+    position: 'support',
+    from: 'npc',
+    to: 'renshangren',
+  },
+  {
+    date: '2026-10-21',
+    player: '许天麒',
+    position: 'jungle',
+    from: 'lawanle',
+    to: 'renshangren',
+  },
+  {
+    date: '2026-10-21',
+    player: '你会等待还是离开',
+    position: 'mid',
+    from: 'dingji',
+    to: 'npc',
+    note: '与打野档位互换',
+  },
+  {
+    date: '2026-10-21',
+    player: '你会等待还是离开',
+    position: 'jungle',
+    from: 'npc',
+    to: 'dingji',
+    note: '与中单档位互换',
+  },
 ];
 
 /** 档位序号（越大越强），用于判断是升级还是降级 */
