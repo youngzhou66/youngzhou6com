@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v2.1.0 · 2026-11-30
+                  当前版本 v2.2.0 · 2026-12-05
                 </p>
               </div>
               <button
@@ -45,6 +45,26 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-violet-500/30 bg-violet-500/5 p-4">
+                <div className="text-sm font-bold text-violet-300">
+                  🎉 v2.2 · 2026-12-05
+                </div>
+                <ul className="list-disc list-inside space-y-1.5 text-gray-400 text-sm mt-2">
+                  <li>
+                    新增玩家 <span className="text-white">兔哥</span>，标签
+                    <span className="text-amber-300">「黄色怪叫兔」</span>、
+                    <span className="text-amber-300">「再次抽象」</span>
+                  </li>
+                  <li>
+                    兔哥评级：上单 👾 人机(40) · 打野 / 中单 🤖 NPC(100) ·
+                    AD / 辅助 ⭐ 人上人(130)
+                  </li>
+                  <li>
+                    英雄数据更新到 OP.GG <span className="text-white">Patch 16.23</span>
+                    （上单 59 / 打野 63 / 中单 53 / AD 38 / 辅助 46）
+                  </li>
+                </ul>
+              </div>
               <div className="rounded-xl border border-emerald-500/30 bg-emerald-500/5 p-4">
                 <div className="text-sm font-bold text-emerald-300">
                   🎉 v2.1 · 2026-11-30

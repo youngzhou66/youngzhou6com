@@ -59,7 +59,7 @@ import TierHistorySection from './TierHistorySection';
 import TierTable from './TierTable';
 
 /** 当前版本：改了版本号，版本公告会重新弹一次 */
-const APP_VERSION = '2.1.0';
+const APP_VERSION = '2.2.0';
 const ANNOUNCEMENT_SEEN_KEY = 'lol:announcement-seen';
 
 export default function GroupPageContent() {
