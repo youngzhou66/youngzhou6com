@@ -21,6 +21,38 @@ export const TIER_HISTORY: TierChange[] = [
   // v2.3 · 2026-12-08
   {
     date: '2026-12-08',
+    player: '万一赢了呢',
+    position: 'jungle',
+    from: 'npc',
+    to: 'dingji',
+    note: '牛至',
+  },
+  {
+    date: '2026-12-08',
+    player: '吕庚辰',
+    position: 'support',
+    from: 'renshangren',
+    to: 'dingji',
+    note: '辰',
+  },
+  {
+    date: '2026-12-08',
+    player: '你的笑点好低',
+    position: 'top',
+    from: 'renshangren',
+    to: 'dingji',
+    note: '卢超',
+  },
+  {
+    date: '2026-12-08',
+    player: '你的笑点好低',
+    position: 'mid',
+    from: 'renshangren',
+    to: 'dingji',
+    note: '卢超',
+  },
+  {
+    date: '2026-12-08',
     player: '夜行少女',
     position: 'top',
     from: 'dingji',
