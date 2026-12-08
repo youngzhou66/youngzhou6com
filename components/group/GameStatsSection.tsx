@@ -1,11 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Fragment, useEffect, useMemo, useState } from 'react';
 import {
   adminApiConfigured,
   fetchGameStats,
   type GameStats,
 } from '@/lib/grouping/admin';
+import {
+  POSITION_LABELS,
+  TIER_INFO,
+  type Position,
+} from '@/data/players';
+import { TIER_HISTORY, isUpgrade } from '@/data/tier-history';
 
 const POS_LABEL: Record<string, string> = {
   top: '上单',
@@ -50,6 +56,20 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<{ key: 'games' | 'winRate' | 'weightElo'; dir: 'desc' | 'asc' } | null>(null);
   const [matchupPos, setMatchupPos] = useState<'all' | 'top' | 'jungle' | 'mid' | 'adc' | 'support'>('all');
+  const [expandedPlayer, setExpandedPlayer] = useState<string | null>(null);
+
+  // 每个玩家的档位调整记录（按日期倒序，组件只取最近 5 条展示）
+  const historyByPlayer = useMemo(() => {
+    const map = new Map<string, typeof TIER_HISTORY>();
+
+    for (const change of [...TIER_HISTORY].sort((a, b) => b.date.localeCompare(a.date))) {
+      const list = map.get(change.player) ?? [];
+      list.push(change);
+      map.set(change.player, list);
+    }
+
+    return map;
+  }, []);
 
   function cycleSort(key: 'games' | 'winRate' | 'weightElo') {
     setSort((current) => {
@@ -222,34 +242,127 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
               </tr>
             </thead>
             <tbody className="tnum">
-              {sortedPlayers.map((player) => (
-                <tr
-                  key={player.name}
-                  className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
-                >
-                  <td className="py-1.5 pl-1 font-medium text-gray-200">{player.name}</td>
-                  <td className="py-1.5 text-gray-400">{player.games}</td>
-                  <td
-                    className={`py-1.5 font-semibold ${
-                      player.winRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
-                    }`}
-                  >
-                    {pct(player.winRate)}
-                    <span className="ml-1 text-[10px] text-gray-600">
-                      {player.wins}/{player.games}
-                    </span>
-                  </td>
-                  <td className="py-1.5 text-gray-400">{player.avgWeightElo.toFixed(1)}</td>
-                  <td className="py-1.5 text-[10px] text-gray-500">
-                    {player.positions
-                      .map((item) => `${item.label} ${pct(item.winRate)}（${item.games}）`)
-                      .join(' · ') || '-'}
-                  </td>
-                  <td className="py-1.5 pr-1">
-                    <StreakBadge streak={player.streak} />
-                  </td>
-                </tr>
-              ))}
+              {sortedPlayers.map((player) => {
+                const history = (historyByPlayer.get(player.name) ?? []).slice(0, 5);
+                const hasHistory = history.length > 0;
+                const expanded = expandedPlayer === player.name;
+
+                return (
+                  <Fragment key={player.name}>
+                    <tr className="border-b border-white/5 transition-colors hover:bg-white/[0.03]">
+                      <td className="py-1.5 pl-1 font-medium text-gray-200">
+                        {hasHistory ? (
+                          <button
+                            onClick={() => setExpandedPlayer(expanded ? null : player.name)}
+                            className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
+                            title={`查看${player.name}最近的档位调整`}
+                          >
+                            <span className="text-[9px] text-gray-500">
+                              {expanded ? '▼' : '▶'}
+                            </span>
+                            {player.name}
+                            <span className="rounded bg-amber-500/15 px-1 text-[9px] text-amber-300">
+                              {history.length} 次调整
+                            </span>
+                          </button>
+                        ) : (
+                          player.name
+                        )}
+                      </td>
+                      <td className="py-1.5 text-gray-400">{player.games}</td>
+                      <td
+                        className={`py-1.5 font-semibold ${
+                          player.winRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
+                        }`}
+                      >
+                        {pct(player.winRate)}
+                        <span className="ml-1 text-[10px] text-gray-600">
+                          {player.wins}/{player.games}
+                        </span>
+                      </td>
+                      <td className="py-1.5 text-gray-400">
+                        {player.avgWeightElo.toFixed(1)}
+                      </td>
+                      <td className="py-1.5 text-[10px] text-gray-500">
+                        {player.positions
+                          .map((item) => `${item.label} ${pct(item.winRate)}（${item.games}）`)
+                          .join(' · ') || '-'}
+                      </td>
+                      <td className="py-1.5 pr-1">
+                        <StreakBadge streak={player.streak} />
+                      </td>
+                    </tr>
+
+                    {expanded && (
+                      <tr className="border-b border-white/5 bg-black/20">
+                        <td colSpan={6} className="px-1 py-2">
+                          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-2">
+                            <div className="mb-1.5 text-[10px] text-gray-500">
+                              {player.name} 最近 {history.length} 次档位调整
+                            </div>
+                            <ul className="space-y-1">
+                              {history.map((item, index) => {
+                                const up = isUpgrade(item.from, item.to);
+                                const fromTier = TIER_INFO[item.from];
+                                const toTier = TIER_INFO[item.to];
+                                const position = POSITION_LABELS[item.position as Position];
+
+                                return (
+                                  <li
+                                    key={`${item.date}-${item.position}-${index}`}
+                                    className={`flex flex-wrap items-center gap-2 rounded border px-2 py-1 text-[11px] ${
+                                      up
+                                        ? 'border-emerald-500/20 bg-emerald-500/[0.05]'
+                                        : 'border-rose-500/20 bg-rose-500/[0.05]'
+                                    }`}
+                                  >
+                                    <span
+                                      className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold ${
+                                        up
+                                          ? 'bg-emerald-500/20 text-emerald-300'
+                                          : 'bg-rose-500/20 text-rose-300'
+                                      }`}
+                                    >
+                                      {up ? '↑' : '↓'}
+                                    </span>
+                                    <span className="text-gray-400">{item.date}</span>
+                                    <span className="rounded border border-white/10 px-1 text-[10px] text-gray-400">
+                                      {position?.zh ?? item.position}
+                                    </span>
+                                    <span className="text-gray-500">{fromTier.label}</span>
+                                    <span className="text-gray-600">→</span>
+                                    <span
+                                      className={
+                                        up ? 'font-semibold text-emerald-300' : 'font-semibold text-rose-300'
+                                      }
+                                    >
+                                      {toTier.icon} {toTier.label}
+                                    </span>
+                                    <span
+                                      className={`rounded px-1 text-[10px] ${
+                                        up
+                                          ? 'bg-emerald-500/15 text-emerald-300'
+                                          : 'bg-rose-500/15 text-rose-300'
+                                      }`}
+                                    >
+                                      {up ? '升级' : '降级'}
+                                    </span>
+                                    {item.note && (
+                                      <span className="rounded bg-amber-500/15 px-1 text-[10px] text-amber-300">
+                                        {item.note}
+                                      </span>
+                                    )}
+                                  </li>
+                                );
+                              })}
+                            </ul>
+                          </div>
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
+                );
+              })}
             </tbody>
           </table>
         </div>

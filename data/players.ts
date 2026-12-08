@@ -97,4 +97,5 @@ export const PLAYERS: Player[] = [
   { name: '向日葵班阿呆', tags: ['ikun战神'], positions: { top: 'hang', jungle: 'hangbaole', mid: 'hangbaole', adc: 'hang', support: 'hangbaole' } },
   { name: '懒无止境',       tags: ['俊生'], positions: { top: 'hangbaole', jungle: 'hangbaole', mid: 'hang', adc: 'hang', support: 'hang' } },
   { name: '红温兔',           tags: ['黄色怪叫兔', '再次抽象'], positions: { top: 'renji', jungle: 'npc', mid: 'npc', adc: 'renshangren', support: 'renshangren' } },
+  { name: '恋爱M',           positions: { top: 'npc', jungle: 'npc', mid: 'npc', adc: 'npc', support: 'npc' } },
 ];
