@@ -34,7 +34,7 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
   "region": "global",
   "tier": "emerald_plus",
   "patch": "16.23",
-  "updatedAt": "2026-12-05T12:54:25.308Z",
+  "updatedAt": "2026-12-08T02:03:39.290Z",
   "positions": {
     "top": [
       {
@@ -43,9 +43,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Malphite.png",
         "tier": 1,
         "rank": 1,
-        "winRate": 51.3637,
-        "pickRate": 6.87531,
-        "banRate": 17.773500000000002
+        "winRate": 51.387899999999995,
+        "pickRate": 6.8918800000000005,
+        "banRate": 17.826700000000002
       },
       {
         "key": "darius",
@@ -53,9 +53,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Darius.png",
         "tier": 1,
         "rank": 2,
-        "winRate": 50.9674,
-        "pickRate": 7.177790000000001,
-        "banRate": 15.1466
+        "winRate": 50.9324,
+        "pickRate": 7.22173,
+        "banRate": 15.169099999999998
       },
       {
         "key": "garen",
@@ -63,39 +63,39 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Garen.png",
         "tier": 1,
         "rank": 3,
-        "winRate": 50.749,
-        "pickRate": 7.02784,
-        "banRate": 4.58553
+        "winRate": 50.7551,
+        "pickRate": 7.06824,
+        "banRate": 4.64709
       },
       {
         "key": "ornn",
         "name": "山隐之焰",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ornn.png",
-        "tier": 1,
+        "tier": 2,
         "rank": 4,
-        "winRate": 51.4552,
-        "pickRate": 3.82737,
-        "banRate": 0.5562819999999999
+        "winRate": 51.4077,
+        "pickRate": 3.8085099999999996,
+        "banRate": 0.5549550000000001
       },
       {
         "key": "camille",
         "name": "青钢影",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Camille.png",
-        "tier": 1,
+        "tier": 2,
         "rank": 5,
-        "winRate": 50.9579,
-        "pickRate": 4.7758,
-        "banRate": 1.8238
+        "winRate": 50.9209,
+        "pickRate": 4.78689,
+        "banRate": 1.83525
       },
       {
         "key": "gangplank",
         "name": "海洋之灾",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gangplank.png",
-        "tier": 1,
+        "tier": 2,
         "rank": 6,
-        "winRate": 50.7989,
-        "pickRate": 4.95889,
-        "banRate": 9.20651
+        "winRate": 50.7287,
+        "pickRate": 4.9996100000000006,
+        "banRate": 9.26103
       },
       {
         "key": "kayle",
@@ -103,9 +103,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kayle.png",
         "tier": 2,
         "rank": 7,
-        "winRate": 51.856500000000004,
-        "pickRate": 2.74906,
-        "banRate": 1.8434099999999998
+        "winRate": 51.842299999999994,
+        "pickRate": 2.74966,
+        "banRate": 1.85378
       },
       {
         "key": "sett",
@@ -113,9 +113,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sett.png",
         "tier": 2,
         "rank": 8,
-        "winRate": 50.515699999999995,
-        "pickRate": 5.40945,
-        "banRate": 2.66215
+        "winRate": 50.450799999999994,
+        "pickRate": 5.412100000000001,
+        "banRate": 2.66277
       },
       {
         "key": "aatrox",
@@ -123,9 +123,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Aatrox.png",
         "tier": 2,
         "rank": 9,
-        "winRate": 49.998799999999996,
-        "pickRate": 6.34335,
-        "banRate": 6.878620000000001
+        "winRate": 49.9837,
+        "pickRate": 6.353630000000001,
+        "banRate": 6.87007
       },
       {
         "key": "fiora",
@@ -133,9 +133,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Fiora.png",
         "tier": 2,
         "rank": 10,
-        "winRate": 50.7329,
-        "pickRate": 4.23619,
-        "banRate": 6.28322
+        "winRate": 50.7362,
+        "pickRate": 4.305210000000001,
+        "banRate": 6.321250000000001
       },
       {
         "key": "mordekaiser",
@@ -143,9 +143,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Mordekaiser.png",
         "tier": 2,
         "rank": 11,
-        "winRate": 50.3425,
-        "pickRate": 4.98346,
-        "banRate": 7.89068
+        "winRate": 50.378699999999995,
+        "pickRate": 4.97809,
+        "banRate": 7.89145
       },
       {
         "key": "irelia",
@@ -153,19 +153,19 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Irelia.png",
         "tier": 2,
         "rank": 12,
-        "winRate": 50.33410000000001,
-        "pickRate": 4.51769,
-        "banRate": 13.974400000000001
+        "winRate": 50.4001,
+        "pickRate": 4.51125,
+        "banRate": 14.0111
       },
       {
-        "key": "zaahen",
-        "name": "不落魔锋",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zaahen.png",
+        "key": "teemo",
+        "name": "迅捷斥候",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Teemo.png",
         "tier": 2,
         "rank": 13,
-        "winRate": 50.8332,
-        "pickRate": 3.69624,
-        "banRate": 1.3965999999999998
+        "winRate": 50.7921,
+        "pickRate": 3.6865799999999997,
+        "banRate": 6.58151
       },
       {
         "key": "shen",
@@ -173,59 +173,59 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shen.png",
         "tier": 2,
         "rank": 14,
-        "winRate": 50.9689,
-        "pickRate": 3.30976,
-        "banRate": 0.682526
+        "winRate": 51.0039,
+        "pickRate": 3.3098099999999997,
+        "banRate": 0.680192
       },
       {
-        "key": "teemo",
-        "name": "迅捷斥候",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Teemo.png",
+        "key": "zaahen",
+        "name": "不落魔锋",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zaahen.png",
         "tier": 2,
         "rank": 15,
-        "winRate": 50.675000000000004,
-        "pickRate": 3.6466600000000002,
-        "banRate": 6.542330000000001
-      },
-      {
-        "key": "yone",
-        "name": "封魔剑魂",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yone.png",
-        "tier": 2,
-        "rank": 16,
-        "winRate": 49.088100000000004,
-        "pickRate": 7.145379999999999,
-        "banRate": 13.2259
-      },
-      {
-        "key": "renekton",
-        "name": "荒漠屠夫",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Renekton.png",
-        "tier": 2,
-        "rank": 17,
-        "winRate": 49.6395,
-        "pickRate": 6.15766,
-        "banRate": 4.61969
-      },
-      {
-        "key": "sion",
-        "name": "亡灵战神",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sion.png",
-        "tier": 2,
-        "rank": 18,
-        "winRate": 50.6173,
-        "pickRate": 3.68287,
-        "banRate": 0.849446
+        "winRate": 50.7584,
+        "pickRate": 3.74074,
+        "banRate": 1.4154
       },
       {
         "key": "singed",
         "name": "炼金术士",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Singed.png",
-        "tier": 2,
+        "tier": 3,
+        "rank": 16,
+        "winRate": 51.6602,
+        "pickRate": 2.2050199999999998,
+        "banRate": 0.722305
+      },
+      {
+        "key": "yone",
+        "name": "封魔剑魂",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yone.png",
+        "tier": 3,
+        "rank": 17,
+        "winRate": 49.1569,
+        "pickRate": 7.11792,
+        "banRate": 13.2497
+      },
+      {
+        "key": "sion",
+        "name": "亡灵战神",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sion.png",
+        "tier": 3,
+        "rank": 18,
+        "winRate": 50.613,
+        "pickRate": 3.6755999999999998,
+        "banRate": 0.928468
+      },
+      {
+        "key": "renekton",
+        "name": "荒漠屠夫",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Renekton.png",
+        "tier": 3,
         "rank": 19,
-        "winRate": 51.5818,
-        "pickRate": 2.19894,
-        "banRate": 0.719998
+        "winRate": 49.6026,
+        "pickRate": 6.10236,
+        "banRate": 4.60647
       },
       {
         "key": "olaf",
@@ -233,9 +233,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Olaf.png",
         "tier": 3,
         "rank": 20,
-        "winRate": 50.5691,
-        "pickRate": 3.3578900000000003,
-        "banRate": 4.001790000000001
+        "winRate": 50.5212,
+        "pickRate": 3.34479,
+        "banRate": 4.00291
       },
       {
         "key": "jax",
@@ -243,9 +243,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jax.png",
         "tier": 3,
         "rank": 21,
-        "winRate": 49.0751,
-        "pickRate": 6.63614,
-        "banRate": 10.152700000000001
+        "winRate": 49.1463,
+        "pickRate": 6.595420000000001,
+        "banRate": 10.1645
       },
       {
         "key": "pantheon",
@@ -253,9 +253,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Pantheon.png",
         "tier": 3,
         "rank": 22,
-        "winRate": 50.4404,
-        "pickRate": 3.36633,
-        "banRate": 3.30446
+        "winRate": 50.410999999999994,
+        "pickRate": 3.3339399999999997,
+        "banRate": 3.2793900000000002
       },
       {
         "key": "kled",
@@ -263,29 +263,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kled.png",
         "tier": 3,
         "rank": 23,
-        "winRate": 51.6284,
-        "pickRate": 1.73998,
-        "banRate": 0.9599460000000001
-      },
-      {
-        "key": "drmundo",
-        "name": "祖安狂人",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/DrMundo.png",
-        "tier": 3,
-        "rank": 24,
-        "winRate": 50.1989,
-        "pickRate": 3.51054,
-        "banRate": 2.44769
+        "winRate": 51.572399999999995,
+        "pickRate": 1.7427499999999998,
+        "banRate": 0.960251
       },
       {
         "key": "chogath",
         "name": "虚空恐惧",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Chogath.png",
         "tier": 3,
+        "rank": 24,
+        "winRate": 50.4576,
+        "pickRate": 2.80645,
+        "banRate": 7.282360000000001
+      },
+      {
+        "key": "drmundo",
+        "name": "祖安狂人",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/DrMundo.png",
+        "tier": 3,
         "rank": 25,
-        "winRate": 50.4467,
-        "pickRate": 2.82732,
-        "banRate": 7.315009999999999
+        "winRate": 50.176,
+        "pickRate": 3.5004500000000003,
+        "banRate": 2.45445
       },
       {
         "key": "nasus",
@@ -293,79 +293,79 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nasus.png",
         "tier": 3,
         "rank": 26,
-        "winRate": 50.226400000000005,
-        "pickRate": 3.06312,
-        "banRate": 7.30807
-      },
-      {
-        "key": "warwick",
-        "name": "祖安怒兽",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Warwick.png",
-        "tier": 3,
-        "rank": 27,
-        "winRate": 51.7521,
-        "pickRate": 1.38973,
-        "banRate": 1.53073
+        "winRate": 50.2436,
+        "pickRate": 3.05702,
+        "banRate": 7.20481
       },
       {
         "key": "tryndamere",
         "name": "蛮族之王",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Tryndamere.png",
         "tier": 3,
+        "rank": 27,
+        "winRate": 50.3972,
+        "pickRate": 2.78745,
+        "banRate": 2.64478
+      },
+      {
+        "key": "warwick",
+        "name": "祖安怒兽",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Warwick.png",
+        "tier": 3,
         "rank": 28,
-        "winRate": 50.424800000000005,
-        "pickRate": 2.77708,
-        "banRate": 2.64748
+        "winRate": 51.566,
+        "pickRate": 1.41049,
+        "banRate": 1.53911
       },
       {
         "key": "gwen",
         "name": "灵罗娃娃",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gwen.png",
-        "tier": 3,
-        "rank": 29,
-        "winRate": 50.11879999999999,
-        "pickRate": 3.03627,
-        "banRate": 3.5812299999999997
-      },
-      {
-        "key": "urgot",
-        "name": "无畏战车",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Urgot.png",
         "tier": 4,
-        "rank": 30,
-        "winRate": 50.6931,
-        "pickRate": 2.1504,
-        "banRate": 0.763738
+        "rank": 29,
+        "winRate": 49.9938,
+        "pickRate": 3.00949,
+        "banRate": 3.6029199999999997
       },
       {
         "key": "akali",
         "name": "离群之刺",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Akali.png",
         "tier": 4,
-        "rank": 31,
-        "winRate": 49.272,
-        "pickRate": 3.5406,
-        "banRate": 19.055
+        "rank": 30,
+        "winRate": 49.3267,
+        "pickRate": 3.49777,
+        "banRate": 19.1369
       },
       {
-        "key": "gnar",
-        "name": "迷失之牙",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gnar.png",
+        "key": "urgot",
+        "name": "无畏战车",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Urgot.png",
         "tier": 4,
-        "rank": 32,
-        "winRate": 49.182900000000004,
-        "pickRate": 4.4661,
-        "banRate": 1.59673
+        "rank": 31,
+        "winRate": 50.6029,
+        "pickRate": 2.15913,
+        "banRate": 0.764085
       },
       {
         "key": "illaoi",
         "name": "海兽祭司",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Illaoi.png",
         "tier": 4,
+        "rank": 32,
+        "winRate": 50.2239,
+        "pickRate": 2.50529,
+        "banRate": 5.56595
+      },
+      {
+        "key": "gnar",
+        "name": "迷失之牙",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gnar.png",
+        "tier": 4,
         "rank": 33,
-        "winRate": 50.222500000000004,
-        "pickRate": 2.5168,
-        "banRate": 5.5728
+        "winRate": 49.1948,
+        "pickRate": 4.41168,
+        "banRate": 1.5970000000000002
       },
       {
         "key": "volibear",
@@ -373,9 +373,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Volibear.png",
         "tier": 4,
         "rank": 34,
-        "winRate": 49.0199,
-        "pickRate": 3.71711,
-        "banRate": 1.8779899999999998
+        "winRate": 49.0522,
+        "pickRate": 3.77592,
+        "banRate": 1.89262
       },
       {
         "key": "poppy",
@@ -383,9 +383,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Poppy.png",
         "tier": 4,
         "rank": 35,
-        "winRate": 51.395199999999996,
-        "pickRate": 1.05255,
-        "banRate": 3.31032
+        "winRate": 51.3474,
+        "pickRate": 1.05866,
+        "banRate": 3.30747
       },
       {
         "key": "gragas",
@@ -393,9 +393,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gragas.png",
         "tier": 4,
         "rank": 36,
-        "winRate": 49.7463,
-        "pickRate": 2.46111,
-        "banRate": 0.7965049999999999
+        "winRate": 49.8375,
+        "pickRate": 2.4525,
+        "banRate": 0.7940769999999999
       },
       {
         "key": "riven",
@@ -403,9 +403,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Riven.png",
         "tier": 4,
         "rank": 37,
-        "winRate": 49.5614,
-        "pickRate": 2.61818,
-        "banRate": 1.53953
+        "winRate": 49.4846,
+        "pickRate": 2.63509,
+        "banRate": 1.54335
       },
       {
         "key": "kennen",
@@ -413,29 +413,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kennen.png",
         "tier": 4,
         "rank": 38,
-        "winRate": 50.1556,
-        "pickRate": 1.90606,
-        "banRate": 1.36026
+        "winRate": 50.088,
+        "pickRate": 1.9055300000000002,
+        "banRate": 1.3681
       },
       {
-        "key": "ambessa",
-        "name": "铁血狼母",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ambessa.png",
+        "key": "anivia",
+        "name": "冰晶凤凰",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Anivia.png",
         "tier": 4,
         "rank": 39,
-        "winRate": 48.4415,
-        "pickRate": 4.25929,
-        "banRate": 4.85054
+        "winRate": 51.890899999999995,
+        "pickRate": 0.689811,
+        "banRate": 2.25684
       },
       {
-        "key": "jayce",
-        "name": "未来守护者",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jayce.png",
+        "key": "zed",
+        "name": "影流之主",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zed.png",
         "tier": 4,
         "rank": 40,
-        "winRate": 47.7624,
-        "pickRate": 5.5749699999999995,
-        "banRate": 8.461409999999999
+        "winRate": 51.0026,
+        "pickRate": 0.809807,
+        "banRate": 25.0195
       },
       {
         "key": "tahmkench",
@@ -443,119 +443,119 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/TahmKench.png",
         "tier": 4,
         "rank": 41,
-        "winRate": 50.1562,
-        "pickRate": 1.73712,
-        "banRate": 2.12374
+        "winRate": 50.1628,
+        "pickRate": 1.7397699999999998,
+        "banRate": 2.13656
+      },
+      {
+        "key": "jayce",
+        "name": "未来守护者",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jayce.png",
+        "tier": 4,
+        "rank": 42,
+        "winRate": 47.8108,
+        "pickRate": 5.54141,
+        "banRate": 8.48833
       },
       {
         "key": "yasuo",
         "name": "疾风剑豪",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yasuo.png",
         "tier": 4,
-        "rank": 42,
-        "winRate": 48.4136,
-        "pickRate": 3.04016,
-        "banRate": 25.750099999999996
+        "rank": 43,
+        "winRate": 48.4778,
+        "pickRate": 3.03257,
+        "banRate": 25.8399
       },
       {
-        "key": "anivia",
-        "name": "冰晶凤凰",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Anivia.png",
+        "key": "ambessa",
+        "name": "铁血狼母",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ambessa.png",
         "tier": 4,
-        "rank": 43,
-        "winRate": 51.843399999999995,
-        "pickRate": 0.688529,
-        "banRate": 2.2583599999999997
+        "rank": 44,
+        "winRate": 48.4018,
+        "pickRate": 4.227729999999999,
+        "banRate": 4.810289999999999
       },
       {
         "key": "quinn",
         "name": "德玛西亚之翼",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Quinn.png",
         "tier": 4,
-        "rank": 44,
-        "winRate": 51.163199999999996,
-        "pickRate": 0.968452,
-        "banRate": 0.847433
+        "rank": 45,
+        "winRate": 51.075,
+        "pickRate": 0.969981,
+        "banRate": 0.8493149999999999
       },
       {
         "key": "yorick",
         "name": "牧魂人",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yorick.png",
         "tier": 4,
-        "rank": 45,
-        "winRate": 48.748599999999996,
-        "pickRate": 2.78085,
-        "banRate": 5.55524
+        "rank": 46,
+        "winRate": 48.8692,
+        "pickRate": 2.78163,
+        "banRate": 5.56377
       },
       {
         "key": "lissandra",
         "name": "冰霜女巫",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lissandra.png",
         "tier": 4,
-        "rank": 46,
-        "winRate": 51.8536,
-        "pickRate": 0.528155,
-        "banRate": 4.20096
+        "rank": 47,
+        "winRate": 51.7926,
+        "pickRate": 0.531516,
+        "banRate": 4.2293400000000005
       },
       {
         "key": "monkeyking",
         "name": "齐天大圣",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/MonkeyKing.png",
         "tier": 5,
-        "rank": 47,
-        "winRate": 50.3281,
-        "pickRate": 0.884516,
-        "banRate": 6.155200000000001
+        "rank": 48,
+        "winRate": 50.436,
+        "pickRate": 0.883292,
+        "banRate": 6.1825600000000005
       },
       {
         "key": "sylas",
         "name": "解脱者",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sylas.png",
         "tier": 5,
-        "rank": 48,
-        "winRate": 49.3572,
-        "pickRate": 1.17159,
-        "banRate": 16.5748
-      },
-      {
-        "key": "vladimir",
-        "name": "猩红收割者",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vladimir.png",
-        "tier": 5,
         "rank": 49,
-        "winRate": 49.403999999999996,
-        "pickRate": 1.18713,
-        "banRate": 6.50607
-      },
-      {
-        "key": "aurora",
-        "name": "双界灵兔",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Aurora.png",
-        "tier": 5,
-        "rank": 50,
-        "winRate": 50.547399999999996,
-        "pickRate": 0.684951,
-        "banRate": 1.35991
+        "winRate": 49.3674,
+        "pickRate": 1.16886,
+        "banRate": 16.6664
       },
       {
         "key": "heimerdinger",
         "name": "大发明家",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Heimerdinger.png",
         "tier": 5,
-        "rank": 51,
-        "winRate": 49.5643,
-        "pickRate": 1.1522,
-        "banRate": 2.07985
+        "rank": 50,
+        "winRate": 49.6289,
+        "pickRate": 1.15367,
+        "banRate": 2.0846400000000003
       },
       {
-        "key": "ksante",
-        "name": "纳祖芒荣耀",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/KSante.png",
+        "key": "vladimir",
+        "name": "猩红收割者",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vladimir.png",
+        "tier": 5,
+        "rank": 51,
+        "winRate": 49.405300000000004,
+        "pickRate": 1.19604,
+        "banRate": 6.54864
+      },
+      {
+        "key": "aurora",
+        "name": "双界灵兔",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Aurora.png",
         "tier": 5,
         "rank": 52,
-        "winRate": 46.8655,
-        "pickRate": 4.38612,
-        "banRate": 2.90636
+        "winRate": 50.4841,
+        "pickRate": 0.6819740000000001,
+        "banRate": 1.3667500000000001
       },
       {
         "key": "trundle",
@@ -563,29 +563,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Trundle.png",
         "tier": 5,
         "rank": 53,
-        "winRate": 48.6559,
-        "pickRate": 1.65049,
-        "banRate": 0.45011799999999996
+        "winRate": 48.7594,
+        "pickRate": 1.64849,
+        "banRate": 0.448654
+      },
+      {
+        "key": "ksante",
+        "name": "纳祖芒荣耀",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/KSante.png",
+        "tier": 5,
+        "rank": 54,
+        "winRate": 46.8771,
+        "pickRate": 4.33278,
+        "banRate": 2.8895299999999997
       },
       {
         "key": "swain",
         "name": "诺克萨斯统领",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Swain.png",
         "tier": 5,
-        "rank": 54,
-        "winRate": 50.379200000000004,
-        "pickRate": 0.579302,
-        "banRate": 2.19566
-      },
-      {
-        "key": "maokai",
-        "name": "扭曲树精",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Maokai.png",
-        "tier": 5,
         "rank": 55,
-        "winRate": 50.289899999999996,
-        "pickRate": 0.562859,
-        "banRate": 0.187105
+        "winRate": 50.218399999999995,
+        "pickRate": 0.577625,
+        "banRate": 2.20269
       },
       {
         "key": "vayne",
@@ -593,39 +593,59 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vayne.png",
         "tier": 5,
         "rank": 56,
-        "winRate": 48.0553,
-        "pickRate": 1.6498300000000001,
-        "banRate": 3.6821399999999995
+        "winRate": 48.182,
+        "pickRate": 1.63421,
+        "banRate": 3.6789500000000004
+      },
+      {
+        "key": "maokai",
+        "name": "扭曲树精",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Maokai.png",
+        "tier": 5,
+        "rank": 57,
+        "winRate": 50.1205,
+        "pickRate": 0.568151,
+        "banRate": 0.188112
       },
       {
         "key": "ryze",
         "name": "符文法师",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ryze.png",
         "tier": 5,
-        "rank": 57,
-        "winRate": 49.878,
-        "pickRate": 0.527183,
-        "banRate": 0.282216
+        "rank": 58,
+        "winRate": 49.713499999999996,
+        "pickRate": 0.529342,
+        "banRate": 0.28686900000000004
       },
       {
         "key": "malzahar",
         "name": "虚空先知",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Malzahar.png",
         "tier": 5,
-        "rank": 58,
-        "winRate": 49.4415,
-        "pickRate": 0.5056889999999999,
-        "banRate": 8.30344
+        "rank": 59,
+        "winRate": 49.2757,
+        "pickRate": 0.507683,
+        "banRate": 8.35241
       },
       {
         "key": "rumble",
         "name": "机械公敌",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Rumble.png",
         "tier": 5,
-        "rank": 59,
-        "winRate": 47.4655,
-        "pickRate": 1.5246300000000002,
-        "banRate": 0.542147
+        "rank": 60,
+        "winRate": 47.4282,
+        "pickRate": 1.51526,
+        "banRate": 0.539317
+      },
+      {
+        "key": "udyr",
+        "name": "兽灵行者",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Udyr.png",
+        "tier": 5,
+        "rank": 61,
+        "winRate": 47.840199999999996,
+        "pickRate": 0.50575,
+        "banRate": 0.9186770000000001
       }
     ],
     "jungle": [
@@ -635,9 +655,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/MonkeyKing.png",
         "tier": 1,
         "rank": 1,
-        "winRate": 51.759,
-        "pickRate": 6.8824700000000005,
-        "banRate": 6.2875
+        "winRate": 51.748099999999994,
+        "pickRate": 6.84034,
+        "banRate": 6.29666
       },
       {
         "key": "lillia",
@@ -645,9 +665,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lillia.png",
         "tier": 1,
         "rank": 2,
-        "winRate": 51.7926,
-        "pickRate": 4.86961,
-        "banRate": 5.6096699999999995
+        "winRate": 51.8289,
+        "pickRate": 4.89987,
+        "banRate": 5.67687
       },
       {
         "key": "chogath",
@@ -655,59 +675,59 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Chogath.png",
         "tier": 1,
         "rank": 3,
-        "winRate": 51.6561,
-        "pickRate": 4.93546,
-        "banRate": 7.328270000000001
-      },
-      {
-        "key": "jarvaniv",
-        "name": "德玛西亚皇子",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/JarvanIV.png",
-        "tier": 1,
-        "rank": 4,
-        "winRate": 50.39789999999999,
-        "pickRate": 7.883469999999999,
-        "banRate": 2.0021
-      },
-      {
-        "key": "viego",
-        "name": "破败之王",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Viego.png",
-        "tier": 1,
-        "rank": 5,
-        "winRate": 50.024,
-        "pickRate": 8.453339999999999,
-        "banRate": 6.5113900000000005
-      },
-      {
-        "key": "briar",
-        "name": "狂厄蔷薇",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Briar.png",
-        "tier": 1,
-        "rank": 6,
-        "winRate": 51.5068,
-        "pickRate": 4.0636,
-        "banRate": 8.30155
+        "winRate": 51.658,
+        "pickRate": 4.90425,
+        "banRate": 7.29411
       },
       {
         "key": "sion",
         "name": "亡灵战神",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sion.png",
         "tier": 1,
+        "rank": 4,
+        "winRate": 54.0721,
+        "pickRate": 1.53476,
+        "banRate": 0.905243
+      },
+      {
+        "key": "jarvaniv",
+        "name": "德玛西亚皇子",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/JarvanIV.png",
+        "tier": 1,
+        "rank": 5,
+        "winRate": 50.349,
+        "pickRate": 7.911849999999999,
+        "banRate": 2.01377
+      },
+      {
+        "key": "viego",
+        "name": "破败之王",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Viego.png",
+        "tier": 1,
+        "rank": 6,
+        "winRate": 50.0255,
+        "pickRate": 8.49294,
+        "banRate": 6.556380000000001
+      },
+      {
+        "key": "briar",
+        "name": "狂厄蔷薇",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Briar.png",
+        "tier": 1,
         "rank": 7,
-        "winRate": 53.82169999999999,
-        "pickRate": 1.31477,
-        "banRate": 0.8223340000000001
+        "winRate": 51.5366,
+        "pickRate": 4.06996,
+        "banRate": 8.34763
       },
       {
         "key": "leesin",
         "name": "盲僧",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/LeeSin.png",
-        "tier": 2,
+        "tier": 1,
         "rank": 8,
-        "winRate": 48.4758,
-        "pickRate": 12.9652,
-        "banRate": 15.665299999999998
+        "winRate": 48.4483,
+        "pickRate": 12.9166,
+        "banRate": 15.709500000000002
       },
       {
         "key": "ekko",
@@ -715,9 +735,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ekko.png",
         "tier": 2,
         "rank": 9,
-        "winRate": 50.695299999999996,
-        "pickRate": 4.41695,
-        "banRate": 4.728190000000001
+        "winRate": 50.687400000000004,
+        "pickRate": 4.42824,
+        "banRate": 4.844790000000001
       },
       {
         "key": "shyvana",
@@ -725,29 +745,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shyvana.png",
         "tier": 2,
         "rank": 10,
-        "winRate": 51.145700000000005,
-        "pickRate": 3.6951199999999997,
-        "banRate": 4.20803
-      },
-      {
-        "key": "shaco",
-        "name": "恶魔小丑",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shaco.png",
-        "tier": 2,
-        "rank": 11,
-        "winRate": 50.6131,
-        "pickRate": 4.24265,
-        "banRate": 17.9575
+        "winRate": 51.1571,
+        "pickRate": 3.6619400000000004,
+        "banRate": 4.184410000000001
       },
       {
         "key": "kayn",
         "name": "影流之镰",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kayn.png",
         "tier": 2,
+        "rank": 11,
+        "winRate": 50.0039,
+        "pickRate": 6.19745,
+        "banRate": 5.14882
+      },
+      {
+        "key": "shaco",
+        "name": "恶魔小丑",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shaco.png",
+        "tier": 2,
         "rank": 12,
-        "winRate": 49.9558,
-        "pickRate": 6.21772,
-        "banRate": 5.1778900000000005
+        "winRate": 50.521300000000004,
+        "pickRate": 4.25002,
+        "banRate": 18.0171
       },
       {
         "key": "graves",
@@ -755,9 +775,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Graves.png",
         "tier": 2,
         "rank": 13,
-        "winRate": 49.4077,
-        "pickRate": 7.47897,
-        "banRate": 8.28116
+        "winRate": 49.3899,
+        "pickRate": 7.533339999999999,
+        "banRate": 8.204880000000001
       },
       {
         "key": "naafiri",
@@ -765,9 +785,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Naafiri.png",
         "tier": 2,
         "rank": 14,
-        "winRate": 50.2448,
-        "pickRate": 4.84458,
-        "banRate": 11.7589
+        "winRate": 50.2749,
+        "pickRate": 4.7623,
+        "banRate": 11.763
       },
       {
         "key": "talon",
@@ -775,89 +795,89 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Talon.png",
         "tier": 2,
         "rank": 15,
-        "winRate": 50.11259999999999,
-        "pickRate": 5.1122,
-        "banRate": 8.97966
-      },
-      {
-        "key": "sylas",
-        "name": "解脱者",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sylas.png",
-        "tier": 2,
-        "rank": 16,
-        "winRate": 49.403000000000006,
-        "pickRate": 5.94155,
-        "banRate": 16.786
+        "winRate": 50.09630000000001,
+        "pickRate": 5.11494,
+        "banRate": 8.985750000000001
       },
       {
         "key": "belveth",
         "name": "虚空女皇",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Belveth.png",
         "tier": 2,
+        "rank": 16,
+        "winRate": 51.411300000000004,
+        "pickRate": 2.77251,
+        "banRate": 4.25744
+      },
+      {
+        "key": "sylas",
+        "name": "解脱者",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sylas.png",
+        "tier": 2,
         "rank": 17,
-        "winRate": 51.408,
-        "pickRate": 2.75738,
-        "banRate": 4.22434
+        "winRate": 49.3652,
+        "pickRate": 5.9412199999999995,
+        "banRate": 16.8513
       },
       {
         "key": "warwick",
         "name": "祖安怒兽",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Warwick.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 18,
-        "winRate": 51.231300000000005,
-        "pickRate": 2.74758,
-        "banRate": 1.54689
+        "winRate": 51.2691,
+        "pickRate": 2.75297,
+        "banRate": 1.5534700000000001
       },
       {
         "key": "elise",
         "name": "蜘蛛女皇",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Elise.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 19,
-        "winRate": 51.1226,
-        "pickRate": 2.8357799999999997,
-        "banRate": 2.02337
-      },
-      {
-        "key": "masteryi",
-        "name": "无极剑圣",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/MasterYi.png",
-        "tier": 3,
-        "rank": 20,
-        "winRate": 49.6478,
-        "pickRate": 5.05936,
-        "banRate": 14.7023
+        "winRate": 51.197700000000005,
+        "pickRate": 2.83256,
+        "banRate": 2.02233
       },
       {
         "key": "zyra",
         "name": "荆棘之兴",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zyra.png",
-        "tier": 3,
+        "tier": 2,
+        "rank": 20,
+        "winRate": 51.7018,
+        "pickRate": 1.9847799999999998,
+        "banRate": 5.17457
+      },
+      {
+        "key": "masteryi",
+        "name": "无极剑圣",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/MasterYi.png",
+        "tier": 2,
         "rank": 21,
-        "winRate": 51.657799999999995,
-        "pickRate": 2.00112,
-        "banRate": 5.1583
+        "winRate": 49.628,
+        "pickRate": 5.0290799999999996,
+        "banRate": 14.607999999999999
       },
       {
         "key": "hecarim",
         "name": "战争之影",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Hecarim.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 22,
-        "winRate": 49.6872,
-        "pickRate": 5.10415,
-        "banRate": 8.78669
+        "winRate": 49.6958,
+        "pickRate": 5.10197,
+        "banRate": 8.82243
       },
       {
         "key": "khazix",
         "name": "虚空掠夺者",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Khazix.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 23,
-        "winRate": 49.447,
-        "pickRate": 5.69194,
-        "banRate": 3.70187
+        "winRate": 49.4598,
+        "pickRate": 5.67719,
+        "banRate": 3.68249
       },
       {
         "key": "zac",
@@ -865,9 +885,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zac.png",
         "tier": 3,
         "rank": 24,
-        "winRate": 51.0442,
-        "pickRate": 2.48074,
-        "banRate": 1.10645
+        "winRate": 51.160000000000004,
+        "pickRate": 2.4792,
+        "banRate": 1.09473
       },
       {
         "key": "vi",
@@ -875,9 +895,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vi.png",
         "tier": 3,
         "rank": 25,
-        "winRate": 49.2405,
-        "pickRate": 5.39973,
-        "banRate": 1.93512
+        "winRate": 49.3153,
+        "pickRate": 5.381530000000001,
+        "banRate": 1.9315700000000002
       },
       {
         "key": "rammus",
@@ -885,39 +905,39 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Rammus.png",
         "tier": 3,
         "rank": 26,
-        "winRate": 52.1313,
-        "pickRate": 1.35154,
-        "banRate": 3.25666
-      },
-      {
-        "key": "kindred",
-        "name": "永猎双子",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kindred.png",
-        "tier": 3,
-        "rank": 27,
-        "winRate": 50.679300000000005,
-        "pickRate": 2.67861,
-        "banRate": 1.83853
-      },
-      {
-        "key": "evelynn",
-        "name": "痛苦之拥",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Evelynn.png",
-        "tier": 3,
-        "rank": 28,
-        "winRate": 50.3104,
-        "pickRate": 3.0417300000000003,
-        "banRate": 2.6233
+        "winRate": 52.0749,
+        "pickRate": 1.36098,
+        "banRate": 3.2502299999999997
       },
       {
         "key": "zaahen",
         "name": "不落魔锋",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zaahen.png",
         "tier": 3,
+        "rank": 27,
+        "winRate": 51.845600000000005,
+        "pickRate": 1.49684,
+        "banRate": 1.39196
+      },
+      {
+        "key": "kindred",
+        "name": "永猎双子",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kindred.png",
+        "tier": 3,
+        "rank": 28,
+        "winRate": 50.5836,
+        "pickRate": 2.7280100000000003,
+        "banRate": 1.8388200000000001
+      },
+      {
+        "key": "evelynn",
+        "name": "痛苦之拥",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Evelynn.png",
+        "tier": 3,
         "rank": 29,
-        "winRate": 51.7541,
-        "pickRate": 1.49454,
-        "banRate": 1.36915
+        "winRate": 50.2247,
+        "pickRate": 3.0111499999999998,
+        "banRate": 2.63325
       },
       {
         "key": "sejuani",
@@ -925,59 +945,59 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sejuani.png",
         "tier": 3,
         "rank": 30,
-        "winRate": 50.9419,
-        "pickRate": 2.18853,
-        "banRate": 0.274173
-      },
-      {
-        "key": "reksai",
-        "name": "虚空遁地兽",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/RekSai.png",
-        "tier": 3,
-        "rank": 31,
-        "winRate": 51.8272,
-        "pickRate": 1.43306,
-        "banRate": 0.580121
+        "winRate": 50.925399999999996,
+        "pickRate": 2.18202,
+        "banRate": 0.274661
       },
       {
         "key": "taliyah",
         "name": "岩雀",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Taliyah.png",
         "tier": 3,
+        "rank": 31,
+        "winRate": 50.2552,
+        "pickRate": 2.85477,
+        "banRate": 1.97593
+      },
+      {
+        "key": "reksai",
+        "name": "虚空遁地兽",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/RekSai.png",
+        "tier": 3,
         "rank": 32,
-        "winRate": 50.226400000000005,
-        "pickRate": 2.88799,
-        "banRate": 1.9790599999999998
-      },
-      {
-        "key": "xinzhao",
-        "name": "德邦总管",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/XinZhao.png",
-        "tier": 3,
-        "rank": 33,
-        "winRate": 50.3344,
-        "pickRate": 2.75816,
-        "banRate": 0.591374
-      },
-      {
-        "key": "darius",
-        "name": "诺克萨斯之手",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Darius.png",
-        "tier": 3,
-        "rank": 34,
-        "winRate": 51.7903,
-        "pickRate": 1.1374799999999998,
-        "banRate": 15.0002
+        "winRate": 51.7109,
+        "pickRate": 1.44385,
+        "banRate": 0.5781149999999999
       },
       {
         "key": "nidalee",
         "name": "狂野女猎手",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nidalee.png",
         "tier": 3,
+        "rank": 33,
+        "winRate": 50.4961,
+        "pickRate": 2.52855,
+        "banRate": 2.25128
+      },
+      {
+        "key": "xinzhao",
+        "name": "德邦总管",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/XinZhao.png",
+        "tier": 3,
+        "rank": 34,
+        "winRate": 50.279700000000005,
+        "pickRate": 2.7526800000000002,
+        "banRate": 0.59307
+      },
+      {
+        "key": "darius",
+        "name": "诺克萨斯之手",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Darius.png",
+        "tier": 3,
         "rank": 35,
-        "winRate": 50.44650000000001,
-        "pickRate": 2.51286,
-        "banRate": 2.25121
+        "winRate": 51.6086,
+        "pickRate": 1.13248,
+        "banRate": 15.0432
       },
       {
         "key": "nunu",
@@ -985,69 +1005,69 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nunu.png",
         "tier": 3,
         "rank": 36,
-        "winRate": 50.72839999999999,
-        "pickRate": 2.06086,
-        "banRate": 0.5569000000000001
-      },
-      {
-        "key": "fiddlesticks",
-        "name": "远古恐惧",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Fiddlesticks.png",
-        "tier": 3,
-        "rank": 37,
-        "winRate": 50.7431,
-        "pickRate": 1.7996100000000002,
-        "banRate": 1.10674
+        "winRate": 50.7118,
+        "pickRate": 2.0623099999999996,
+        "banRate": 0.56406
       },
       {
         "key": "diana",
         "name": "皎月女神",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Diana.png",
-        "tier": 3,
+        "tier": 4,
+        "rank": 37,
+        "winRate": 49.4975,
+        "pickRate": 3.17656,
+        "banRate": 3.38573
+      },
+      {
+        "key": "fiddlesticks",
+        "name": "远古恐惧",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Fiddlesticks.png",
+        "tier": 4,
         "rank": 38,
-        "winRate": 49.449,
-        "pickRate": 3.1717799999999996,
-        "banRate": 3.3833299999999995
+        "winRate": 50.6834,
+        "pickRate": 1.81022,
+        "banRate": 1.1065800000000001
       },
       {
         "key": "nocturne",
         "name": "永恒梦魇",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nocturne.png",
-        "tier": 3,
+        "tier": 4,
         "rank": 39,
-        "winRate": 48.8947,
-        "pickRate": 4.08136,
-        "banRate": 8.23795
-      },
-      {
-        "key": "ivern",
-        "name": "翠神",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ivern.png",
-        "tier": 3,
-        "rank": 40,
-        "winRate": 51.9174,
-        "pickRate": 1.01813,
-        "banRate": 0.316256
+        "winRate": 48.8831,
+        "pickRate": 4.03999,
+        "banRate": 8.16282
       },
       {
         "key": "drmundo",
         "name": "祖安狂人",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/DrMundo.png",
-        "tier": 3,
-        "rank": 41,
-        "winRate": 51.498900000000006,
-        "pickRate": 1.12125,
-        "banRate": 2.41245
+        "tier": 4,
+        "rank": 40,
+        "winRate": 51.489700000000006,
+        "pickRate": 1.10368,
+        "banRate": 2.42326
       },
       {
         "key": "udyr",
         "name": "兽灵行者",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Udyr.png",
         "tier": 4,
+        "rank": 41,
+        "winRate": 50.5635,
+        "pickRate": 1.72657,
+        "banRate": 0.9423159999999999
+      },
+      {
+        "key": "ivern",
+        "name": "翠神",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ivern.png",
+        "tier": 4,
         "rank": 42,
-        "winRate": 50.5618,
-        "pickRate": 1.72199,
-        "banRate": 0.948032
+        "winRate": 51.6382,
+        "pickRate": 1.02974,
+        "banRate": 0.318175
       },
       {
         "key": "amumu",
@@ -1055,9 +1075,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Amumu.png",
         "tier": 4,
         "rank": 43,
-        "winRate": 50.2744,
-        "pickRate": 1.8428300000000002,
-        "banRate": 0.946179
+        "winRate": 50.37819999999999,
+        "pickRate": 1.84921,
+        "banRate": 0.9450160000000001
       },
       {
         "key": "gwen",
@@ -1065,9 +1085,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gwen.png",
         "tier": 4,
         "rank": 44,
-        "winRate": 51.1683,
-        "pickRate": 1.07921,
-        "banRate": 3.5535799999999997
+        "winRate": 51.0467,
+        "pickRate": 1.07989,
+        "banRate": 3.5783
       },
       {
         "key": "skarner",
@@ -1075,9 +1095,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Skarner.png",
         "tier": 4,
         "rank": 45,
-        "winRate": 50.8458,
-        "pickRate": 1.1660300000000001,
-        "banRate": 0.276435
+        "winRate": 50.834,
+        "pickRate": 1.16018,
+        "banRate": 0.272304
       },
       {
         "key": "rengar",
@@ -1085,9 +1105,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Rengar.png",
         "tier": 4,
         "rank": 46,
-        "winRate": 48.0281,
-        "pickRate": 4.00977,
-        "banRate": 7.96413
+        "winRate": 48.0431,
+        "pickRate": 4.05157,
+        "banRate": 8.00437
       },
       {
         "key": "aatrox",
@@ -1095,9 +1115,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Aatrox.png",
         "tier": 4,
         "rank": 47,
-        "winRate": 50.8159,
-        "pickRate": 0.935241,
-        "banRate": 6.74123
+        "winRate": 50.6638,
+        "pickRate": 0.9308510000000001,
+        "banRate": 6.752149999999999
       },
       {
         "key": "qiyana",
@@ -1105,69 +1125,69 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Qiyana.png",
         "tier": 4,
         "rank": 48,
-        "winRate": 46.6507,
-        "pickRate": 5.37985,
-        "banRate": 13.906699999999999
+        "winRate": 46.7457,
+        "pickRate": 5.28852,
+        "banRate": 13.5995
       },
       {
         "key": "maokai",
         "name": "扭曲树精",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Maokai.png",
-        "tier": 4,
+        "tier": 5,
         "rank": 49,
-        "winRate": 51.01989999999999,
-        "pickRate": 0.5461889999999999,
-        "banRate": 0.188131
+        "winRate": 51.064,
+        "pickRate": 0.546847,
+        "banRate": 0.189052
       },
       {
         "key": "trundle",
         "name": "巨魔之王",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Trundle.png",
-        "tier": 4,
+        "tier": 5,
         "rank": 50,
-        "winRate": 50.49439999999999,
-        "pickRate": 0.700643,
-        "banRate": 0.44003200000000003
+        "winRate": 50.4996,
+        "pickRate": 0.694502,
+        "banRate": 0.43964700000000007
       },
       {
         "key": "fizz",
         "name": "潮汐海灵",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Fizz.png",
-        "tier": 4,
+        "tier": 5,
         "rank": 51,
-        "winRate": 50.376200000000004,
-        "pickRate": 0.6801699999999999,
-        "banRate": 6.80983
-      },
-      {
-        "key": "gragas",
-        "name": "酒桶",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gragas.png",
-        "tier": 4,
-        "rank": 52,
-        "winRate": 50.1958,
-        "pickRate": 0.7811,
-        "banRate": 0.77516
+        "winRate": 50.3473,
+        "pickRate": 0.680062,
+        "banRate": 6.85455
       },
       {
         "key": "zed",
         "name": "影流之主",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zed.png",
-        "tier": 4,
+        "tier": 5,
+        "rank": 52,
+        "winRate": 46.9343,
+        "pickRate": 2.6636900000000003,
+        "banRate": 25.397399999999998
+      },
+      {
+        "key": "gragas",
+        "name": "酒桶",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Gragas.png",
+        "tier": 5,
         "rank": 53,
-        "winRate": 46.8812,
-        "pickRate": 2.66728,
-        "banRate": 25.3784
+        "winRate": 50.151500000000006,
+        "pickRate": 0.775322,
+        "banRate": 0.7751680000000001
       },
       {
         "key": "volibear",
         "name": "不灭狂雷",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Volibear.png",
-        "tier": 4,
+        "tier": 5,
         "rank": 54,
-        "winRate": 49.7383,
-        "pickRate": 0.9182950000000001,
-        "banRate": 1.84398
+        "winRate": 49.7206,
+        "pickRate": 0.921776,
+        "banRate": 1.86294
       },
       {
         "key": "karthus",
@@ -1175,9 +1195,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Karthus.png",
         "tier": 5,
         "rank": 55,
-        "winRate": 48.3836,
-        "pickRate": 1.40656,
-        "banRate": 0.9661609999999999
+        "winRate": 48.538,
+        "pickRate": 1.41489,
+        "banRate": 0.969391
       },
       {
         "key": "jax",
@@ -1185,9 +1205,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jax.png",
         "tier": 5,
         "rank": 56,
-        "winRate": 49.2384,
-        "pickRate": 0.7990759999999999,
-        "banRate": 9.99783
+        "winRate": 49.4637,
+        "pickRate": 0.8012659999999999,
+        "banRate": 10.027999999999999
       },
       {
         "key": "quinn",
@@ -1195,9 +1215,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Quinn.png",
         "tier": 5,
         "rank": 57,
-        "winRate": 49.2456,
-        "pickRate": 0.860496,
-        "banRate": 0.843933
+        "winRate": 49.2781,
+        "pickRate": 0.86327,
+        "banRate": 0.845974
       },
       {
         "key": "jayce",
@@ -1205,29 +1225,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jayce.png",
         "tier": 5,
         "rank": 58,
-        "winRate": 45.4109,
-        "pickRate": 4.49054,
-        "banRate": 8.45469
-      },
-      {
-        "key": "pantheon",
-        "name": "不屈之枪",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Pantheon.png",
-        "tier": 5,
-        "rank": 59,
-        "winRate": 47.7917,
-        "pickRate": 0.932058,
-        "banRate": 3.2519199999999997
+        "winRate": 45.376,
+        "pickRate": 4.47983,
+        "banRate": 8.48253
       },
       {
         "key": "malphite",
         "name": "熔岩巨兽",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Malphite.png",
         "tier": 5,
+        "rank": 59,
+        "winRate": 47.934599999999996,
+        "pickRate": 0.704938,
+        "banRate": 17.4268
+      },
+      {
+        "key": "pantheon",
+        "name": "不屈之枪",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Pantheon.png",
+        "tier": 5,
         "rank": 60,
-        "winRate": 47.932900000000004,
-        "pickRate": 0.701298,
-        "banRate": 17.313200000000002
+        "winRate": 47.6548,
+        "pickRate": 0.920735,
+        "banRate": 3.2324100000000002
       },
       {
         "key": "teemo",
@@ -1235,9 +1255,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Teemo.png",
         "tier": 5,
         "rank": 61,
-        "winRate": 48.2966,
-        "pickRate": 0.519412,
-        "banRate": 6.3119
+        "winRate": 48.1364,
+        "pickRate": 0.531366,
+        "banRate": 6.381680000000001
       },
       {
         "key": "ambessa",
@@ -1245,9 +1265,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ambessa.png",
         "tier": 5,
         "rank": 62,
-        "winRate": 46.7228,
-        "pickRate": 0.778978,
-        "banRate": 4.7479000000000005
+        "winRate": 46.8348,
+        "pickRate": 0.775803,
+        "banRate": 4.72093
       },
       {
         "key": "locke",
@@ -1255,9 +1275,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Locke.png",
         "tier": 5,
         "rank": 63,
-        "winRate": 45.4047,
-        "pickRate": 0.7684599999999999,
-        "banRate": 24.127499999999998
+        "winRate": 45.3977,
+        "pickRate": 0.764085,
+        "banRate": 23.8745
       }
     ],
     "mid": [
@@ -1267,9 +1287,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ahri.png",
         "tier": 1,
         "rank": 1,
-        "winRate": 51.3825,
-        "pickRate": 11.0888,
-        "banRate": 4.20252
+        "winRate": 51.3877,
+        "pickRate": 11.0389,
+        "banRate": 4.21696
       },
       {
         "key": "ekko",
@@ -1277,9 +1297,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ekko.png",
         "tier": 1,
         "rank": 2,
-        "winRate": 52.242999999999995,
-        "pickRate": 5.48393,
-        "banRate": 4.72824
+        "winRate": 52.172200000000004,
+        "pickRate": 5.539750000000001,
+        "banRate": 4.84483
       },
       {
         "key": "katarina",
@@ -1287,9 +1307,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Katarina.png",
         "tier": 1,
         "rank": 3,
-        "winRate": 51.0668,
-        "pickRate": 6.02628,
-        "banRate": 12.998399999999998
+        "winRate": 51.0636,
+        "pickRate": 6.0262,
+        "banRate": 12.995999999999999
       },
       {
         "key": "twistedfate",
@@ -1297,9 +1317,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/TwistedFate.png",
         "tier": 1,
         "rank": 4,
-        "winRate": 50.6901,
-        "pickRate": 6.97926,
-        "banRate": 2.5450299999999997
+        "winRate": 50.7555,
+        "pickRate": 6.9066,
+        "banRate": 2.58535
       },
       {
         "key": "fizz",
@@ -1307,49 +1327,49 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Fizz.png",
         "tier": 2,
         "rank": 5,
-        "winRate": 51.24419999999999,
-        "pickRate": 4.722980000000001,
-        "banRate": 7.11222
-      },
-      {
-        "key": "lissandra",
-        "name": "冰霜女巫",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lissandra.png",
-        "tier": 2,
-        "rank": 6,
-        "winRate": 50.9418,
-        "pickRate": 5.33992,
-        "banRate": 4.3696
+        "winRate": 51.2089,
+        "pickRate": 4.74356,
+        "banRate": 7.12247
       },
       {
         "key": "annie",
         "name": "黑暗之女",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Annie.png",
         "tier": 2,
-        "rank": 7,
-        "winRate": 52.328300000000006,
-        "pickRate": 3.0405499999999996,
-        "banRate": 0.9197479999999999
+        "rank": 6,
+        "winRate": 52.3214,
+        "pickRate": 3.0303199999999997,
+        "banRate": 0.924012
       },
       {
-        "key": "yone",
-        "name": "封魔剑魂",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yone.png",
+        "key": "lissandra",
+        "name": "冰霜女巫",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lissandra.png",
         "tier": 2,
-        "rank": 8,
-        "winRate": 49.947900000000004,
-        "pickRate": 6.94393,
-        "banRate": 13.2239
+        "rank": 7,
+        "winRate": 50.8594,
+        "pickRate": 5.3518099999999995,
+        "banRate": 4.37457
       },
       {
         "key": "yasuo",
         "name": "疾风剑豪",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yasuo.png",
         "tier": 2,
+        "rank": 8,
+        "winRate": 49.4154,
+        "pickRate": 7.6431700000000005,
+        "banRate": 25.8859
+      },
+      {
+        "key": "yone",
+        "name": "封魔剑魂",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yone.png",
+        "tier": 2,
         "rank": 9,
-        "winRate": 49.403999999999996,
-        "pickRate": 7.61989,
-        "banRate": 25.8038
+        "winRate": 49.8495,
+        "pickRate": 6.96165,
+        "banRate": 13.248
       },
       {
         "key": "vladimir",
@@ -1357,9 +1377,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vladimir.png",
         "tier": 2,
         "rank": 10,
-        "winRate": 51.4126,
-        "pickRate": 4.04913,
-        "banRate": 6.558369999999999
+        "winRate": 51.34140000000001,
+        "pickRate": 4.06445,
+        "banRate": 6.593780000000001
       },
       {
         "key": "zed",
@@ -1367,9 +1387,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zed.png",
         "tier": 2,
         "rank": 11,
-        "winRate": 49.3018,
-        "pickRate": 7.700410000000001,
-        "banRate": 25.512600000000003
+        "winRate": 49.3238,
+        "pickRate": 7.689989999999999,
+        "banRate": 25.512800000000002
       },
       {
         "key": "xerath",
@@ -1377,9 +1397,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Xerath.png",
         "tier": 2,
         "rank": 12,
-        "winRate": 51.2777,
-        "pickRate": 3.9638199999999997,
-        "banRate": 7.54388
+        "winRate": 51.275400000000005,
+        "pickRate": 3.96641,
+        "banRate": 7.4826500000000005
       },
       {
         "key": "viktor",
@@ -1387,9 +1407,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Viktor.png",
         "tier": 2,
         "rank": 13,
-        "winRate": 49.3902,
-        "pickRate": 7.799440000000001,
-        "banRate": 8.29904
+        "winRate": 49.4172,
+        "pickRate": 7.76681,
+        "banRate": 8.246459999999999
       },
       {
         "key": "galio",
@@ -1397,39 +1417,39 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Galio.png",
         "tier": 2,
         "rank": 14,
-        "winRate": 50.5495,
-        "pickRate": 4.75424,
-        "banRate": 2.65956
+        "winRate": 50.6521,
+        "pickRate": 4.74616,
+        "banRate": 2.67388
       },
       {
         "key": "vex",
         "name": "愁云使者",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vex.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 15,
-        "winRate": 51.810500000000005,
-        "pickRate": 2.65416,
-        "banRate": 3.8472399999999998
+        "winRate": 51.822100000000006,
+        "pickRate": 2.65981,
+        "banRate": 3.84621
       },
       {
         "key": "lux",
         "name": "光辉女郎",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lux.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 16,
-        "winRate": 50.787499999999994,
-        "pickRate": 3.8177999999999996,
-        "banRate": 3.89812
+        "winRate": 50.825900000000004,
+        "pickRate": 3.8165299999999998,
+        "banRate": 3.8896100000000002
       },
       {
         "key": "akali",
         "name": "离群之刺",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Akali.png",
-        "tier": 3,
+        "tier": 2,
         "rank": 17,
-        "winRate": 48.9003,
-        "pickRate": 7.42953,
-        "banRate": 19.0774
+        "winRate": 48.9416,
+        "pickRate": 7.35156,
+        "banRate": 19.1575
       },
       {
         "key": "hwei",
@@ -1437,9 +1457,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Hwei.png",
         "tier": 3,
         "rank": 18,
-        "winRate": 50.9462,
-        "pickRate": 3.6351099999999996,
-        "banRate": 2.2660199999999997
+        "winRate": 50.942699999999995,
+        "pickRate": 3.64248,
+        "banRate": 2.28049
       },
       {
         "key": "malzahar",
@@ -1447,9 +1467,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Malzahar.png",
         "tier": 3,
         "rank": 19,
-        "winRate": 49.9778,
-        "pickRate": 4.610539999999999,
-        "banRate": 8.66256
+        "winRate": 50.03379999999999,
+        "pickRate": 4.63518,
+        "banRate": 8.66427
       },
       {
         "key": "leblanc",
@@ -1457,9 +1477,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Leblanc.png",
         "tier": 3,
         "rank": 20,
-        "winRate": 49.733,
-        "pickRate": 4.70832,
-        "banRate": 18.0927
+        "winRate": 49.8461,
+        "pickRate": 4.67746,
+        "banRate": 18.0442
       },
       {
         "key": "diana",
@@ -1467,9 +1487,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Diana.png",
         "tier": 3,
         "rank": 21,
-        "winRate": 50.756299999999996,
-        "pickRate": 3.3328200000000003,
-        "banRate": 3.3823499999999997
+        "winRate": 50.7383,
+        "pickRate": 3.35756,
+        "banRate": 3.38492
       },
       {
         "key": "syndra",
@@ -1477,9 +1497,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Syndra.png",
         "tier": 3,
         "rank": 22,
-        "winRate": 48.619,
-        "pickRate": 7.33709,
-        "banRate": 7.420590000000001
+        "winRate": 48.6115,
+        "pickRate": 7.2494000000000005,
+        "banRate": 7.3154200000000005
       },
       {
         "key": "sylas",
@@ -1487,9 +1507,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sylas.png",
         "tier": 3,
         "rank": 23,
-        "winRate": 48.5502,
-        "pickRate": 6.4609700000000005,
-        "banRate": 16.782700000000002
+        "winRate": 48.5288,
+        "pickRate": 6.46288,
+        "banRate": 16.8485
       },
       {
         "key": "locke",
@@ -1497,9 +1517,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Locke.png",
         "tier": 3,
         "rank": 24,
-        "winRate": 49.0962,
-        "pickRate": 5.167540000000001,
-        "banRate": 24.8991
+        "winRate": 49.1391,
+        "pickRate": 5.09911,
+        "banRate": 24.5449
       },
       {
         "key": "aurora",
@@ -1507,9 +1527,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Aurora.png",
         "tier": 3,
         "rank": 25,
-        "winRate": 51.1389,
-        "pickRate": 2.60167,
-        "banRate": 1.3973499999999999
+        "winRate": 51.1409,
+        "pickRate": 2.60577,
+        "banRate": 1.39933
       },
       {
         "key": "zoe",
@@ -1517,9 +1537,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zoe.png",
         "tier": 3,
         "rank": 26,
-        "winRate": 50.5456,
-        "pickRate": 3.04123,
-        "banRate": 3.99321
+        "winRate": 50.507400000000004,
+        "pickRate": 3.0433600000000003,
+        "banRate": 4.01808
       },
       {
         "key": "kassadin",
@@ -1527,9 +1547,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kassadin.png",
         "tier": 3,
         "rank": 27,
-        "winRate": 50.1225,
-        "pickRate": 3.42129,
-        "banRate": 2.92155
+        "winRate": 50.0533,
+        "pickRate": 3.41121,
+        "banRate": 2.93042
       },
       {
         "key": "veigar",
@@ -1537,29 +1557,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Veigar.png",
         "tier": 3,
         "rank": 28,
-        "winRate": 50.287400000000005,
-        "pickRate": 3.0945,
-        "banRate": 0.89093
-      },
-      {
-        "key": "aurelionsol",
-        "name": "铸星龙王",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/AurelionSol.png",
-        "tier": 4,
-        "rank": 29,
-        "winRate": 51.005900000000004,
-        "pickRate": 1.7204199999999998,
-        "banRate": 0.624142
+        "winRate": 50.266200000000005,
+        "pickRate": 3.10202,
+        "banRate": 0.890099
       },
       {
         "key": "velkoz",
         "name": "虚空之眼",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Velkoz.png",
         "tier": 4,
+        "rank": 29,
+        "winRate": 51.7449,
+        "pickRate": 1.2494399999999999,
+        "banRate": 2.58552
+      },
+      {
+        "key": "aurelionsol",
+        "name": "铸星龙王",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/AurelionSol.png",
+        "tier": 4,
         "rank": 30,
-        "winRate": 51.667300000000004,
-        "pickRate": 1.2502499999999999,
-        "banRate": 2.55023
+        "winRate": 51.0308,
+        "pickRate": 1.72216,
+        "banRate": 0.623591
       },
       {
         "key": "akshan",
@@ -1567,9 +1587,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Akshan.png",
         "tier": 4,
         "rank": 31,
-        "winRate": 50.2982,
-        "pickRate": 2.2852799999999998,
-        "banRate": 2.1734
+        "winRate": 50.288,
+        "pickRate": 2.30044,
+        "banRate": 2.18376
       },
       {
         "key": "talon",
@@ -1577,9 +1597,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Talon.png",
         "tier": 4,
         "rank": 32,
-        "winRate": 50.80329999999999,
-        "pickRate": 1.67724,
-        "banRate": 8.93628
+        "winRate": 50.7996,
+        "pickRate": 1.6804400000000002,
+        "banRate": 8.94861
       },
       {
         "key": "anivia",
@@ -1587,9 +1607,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Anivia.png",
         "tier": 4,
         "rank": 33,
-        "winRate": 50.412800000000004,
-        "pickRate": 2.08297,
-        "banRate": 2.31869
+        "winRate": 50.383599999999994,
+        "pickRate": 2.0835,
+        "banRate": 2.30955
       },
       {
         "key": "taliyah",
@@ -1597,9 +1617,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Taliyah.png",
         "tier": 4,
         "rank": 34,
-        "winRate": 49.5304,
-        "pickRate": 2.49857,
-        "banRate": 1.97781
+        "winRate": 49.5496,
+        "pickRate": 2.4791600000000003,
+        "banRate": 1.97472
       },
       {
         "key": "orianna",
@@ -1607,9 +1627,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Orianna.png",
         "tier": 4,
         "rank": 35,
-        "winRate": 47.8037,
-        "pickRate": 4.56469,
-        "banRate": 0.693742
+        "winRate": 47.8648,
+        "pickRate": 4.51783,
+        "banRate": 0.698542
       },
       {
         "key": "irelia",
@@ -1617,79 +1637,79 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Irelia.png",
         "tier": 4,
         "rank": 36,
-        "winRate": 48.7097,
-        "pickRate": 2.52263,
-        "banRate": 13.956
-      },
-      {
-        "key": "riven",
-        "name": "放逐之刃",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Riven.png",
-        "tier": 4,
-        "rank": 37,
-        "winRate": 52.234700000000004,
-        "pickRate": 0.599405,
-        "banRate": 1.50766
+        "winRate": 48.5477,
+        "pickRate": 2.5435499999999998,
+        "banRate": 13.9949
       },
       {
         "key": "mel",
         "name": "流光镜影",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Mel.png",
         "tier": 4,
-        "rank": 38,
-        "winRate": 49.365500000000004,
-        "pickRate": 1.93248,
-        "banRate": 4.99086
+        "rank": 37,
+        "winRate": 49.2582,
+        "pickRate": 1.94215,
+        "banRate": 4.96114
       },
       {
-        "key": "swain",
-        "name": "诺克萨斯统领",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Swain.png",
+        "key": "riven",
+        "name": "放逐之刃",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Riven.png",
         "tier": 4,
-        "rank": 39,
-        "winRate": 51.7146,
-        "pickRate": 0.6870700000000001,
-        "banRate": 2.20023
+        "rank": 38,
+        "winRate": 52.012499999999996,
+        "pickRate": 0.605018,
+        "banRate": 1.51567
       },
       {
         "key": "qiyana",
         "name": "元素女皇",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Qiyana.png",
         "tier": 4,
-        "rank": 40,
-        "winRate": 48.855,
-        "pickRate": 2.02396,
-        "banRate": 13.864799999999999
+        "rank": 39,
+        "winRate": 48.8382,
+        "pickRate": 2.00463,
+        "banRate": 13.5633
       },
       {
-        "key": "azir",
-        "name": "沙漠皇帝",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Azir.png",
+        "key": "swain",
+        "name": "诺克萨斯统领",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Swain.png",
         "tier": 4,
-        "rank": 41,
-        "winRate": 48.1792,
-        "pickRate": 2.64087,
-        "banRate": 0.49487200000000003
+        "rank": 40,
+        "winRate": 51.533300000000004,
+        "pickRate": 0.6875789999999999,
+        "banRate": 2.20688
       },
       {
         "key": "pantheon",
         "name": "不屈之枪",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Pantheon.png",
         "tier": 4,
-        "rank": 42,
-        "winRate": 50.565599999999996,
-        "pickRate": 0.8699119999999999,
-        "banRate": 3.24592
+        "rank": 41,
+        "winRate": 50.5755,
+        "pickRate": 0.874398,
+        "banRate": 3.2287299999999997
       },
       {
         "key": "naafiri",
         "name": "百裂冥犬",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Naafiri.png",
         "tier": 4,
+        "rank": 42,
+        "winRate": 50.35380000000001,
+        "pickRate": 0.866909,
+        "banRate": 11.6516
+      },
+      {
+        "key": "azir",
+        "name": "沙漠皇帝",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Azir.png",
+        "tier": 4,
         "rank": 43,
-        "winRate": 50.199400000000004,
-        "pickRate": 0.864014,
-        "banRate": 11.6332
+        "winRate": 48.0341,
+        "pickRate": 2.61106,
+        "banRate": 0.48433800000000005
       },
       {
         "key": "kayle",
@@ -1697,9 +1717,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kayle.png",
         "tier": 4,
         "rank": 44,
-        "winRate": 51.193599999999996,
-        "pickRate": 0.5383439999999999,
-        "banRate": 1.77697
+        "winRate": 51.2686,
+        "pickRate": 0.5411250000000001,
+        "banRate": 1.79531
       },
       {
         "key": "malphite",
@@ -1707,9 +1727,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Malphite.png",
         "tier": 4,
         "rank": 45,
-        "winRate": 50.0337,
-        "pickRate": 0.691851,
-        "banRate": 17.4101
+        "winRate": 50.0441,
+        "pickRate": 0.691855,
+        "banRate": 17.5093
       },
       {
         "key": "sion",
@@ -1717,9 +1737,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sion.png",
         "tier": 4,
         "rank": 46,
-        "winRate": 50.4179,
-        "pickRate": 0.664782,
-        "banRate": 0.8284400000000001
+        "winRate": 50.3198,
+        "pickRate": 0.697564,
+        "banRate": 0.910188
       },
       {
         "key": "ziggs",
@@ -1727,9 +1747,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ziggs.png",
         "tier": 5,
         "rank": 47,
-        "winRate": 50.10679999999999,
-        "pickRate": 0.6539170000000001,
-        "banRate": 0.775106
+        "winRate": 50.110200000000006,
+        "pickRate": 0.65056,
+        "banRate": 0.7828510000000001
       },
       {
         "key": "cassiopeia",
@@ -1737,9 +1757,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Cassiopeia.png",
         "tier": 5,
         "rank": 48,
-        "winRate": 47.6749,
-        "pickRate": 1.32245,
-        "banRate": 1.26319
+        "winRate": 47.7442,
+        "pickRate": 1.30614,
+        "banRate": 1.25709
       },
       {
         "key": "ryze",
@@ -1747,9 +1767,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ryze.png",
         "tier": 5,
         "rank": 49,
-        "winRate": 46.7873,
-        "pickRate": 1.72474,
-        "banRate": 0.29327200000000003
+        "winRate": 46.8165,
+        "pickRate": 1.7238099999999998,
+        "banRate": 0.29657500000000003
       },
       {
         "key": "brand",
@@ -1757,9 +1777,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Brand.png",
         "tier": 5,
         "rank": 50,
-        "winRate": 49.399100000000004,
-        "pickRate": 0.519191,
-        "banRate": 2.41539
+        "winRate": 49.4569,
+        "pickRate": 0.523146,
+        "banRate": 2.3917100000000002
       },
       {
         "key": "ezreal",
@@ -1767,9 +1787,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ezreal.png",
         "tier": 5,
         "rank": 51,
-        "winRate": 43.3148,
-        "pickRate": 4.08256,
-        "banRate": 9.81693
+        "winRate": 43.453900000000004,
+        "pickRate": 4.27132,
+        "banRate": 10.3857
       },
       {
         "key": "tristana",
@@ -1777,9 +1797,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Tristana.png",
         "tier": 5,
         "rank": 52,
-        "winRate": 47.2213,
-        "pickRate": 0.5697599999999999,
-        "banRate": 3.5967800000000003
+        "winRate": 47.2392,
+        "pickRate": 0.565582,
+        "banRate": 3.5528700000000004
       },
       {
         "key": "smolder",
@@ -1787,9 +1807,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Smolder.png",
         "tier": 5,
         "rank": 53,
-        "winRate": 45.217600000000004,
-        "pickRate": 0.522854,
-        "banRate": 1.87283
+        "winRate": 45.2845,
+        "pickRate": 0.52543,
+        "banRate": 1.91101
       }
     ],
     "adc": [
@@ -1799,9 +1819,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Xayah.png",
         "tier": 1,
         "rank": 1,
-        "winRate": 51.4327,
-        "pickRate": 9.303469999999999,
-        "banRate": 5.26448
+        "winRate": 51.446099999999994,
+        "pickRate": 9.32019,
+        "banRate": 5.36311
       },
       {
         "key": "jhin",
@@ -1809,9 +1829,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jhin.png",
         "tier": 1,
         "rank": 2,
-        "winRate": 50.0422,
-        "pickRate": 19.6367,
-        "banRate": 3.37946
+        "winRate": 50.060300000000005,
+        "pickRate": 19.6106,
+        "banRate": 3.40953
       },
       {
         "key": "kaisa",
@@ -1819,9 +1839,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kaisa.png",
         "tier": 1,
         "rank": 3,
-        "winRate": 49.7307,
-        "pickRate": 21.7894,
-        "banRate": 5.2923100000000005
+        "winRate": 49.6875,
+        "pickRate": 21.734,
+        "banRate": 5.28234
       },
       {
         "key": "jinx",
@@ -1829,59 +1849,59 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Jinx.png",
         "tier": 1,
         "rank": 4,
-        "winRate": 50.815,
-        "pickRate": 9.727,
-        "banRate": 3.58485
-      },
-      {
-        "key": "smolder",
-        "name": "炽炎雏龙",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Smolder.png",
-        "tier": 2,
-        "rank": 5,
-        "winRate": 51.08089999999999,
-        "pickRate": 5.74821,
-        "banRate": 1.9477399999999998
-      },
-      {
-        "key": "twitch",
-        "name": "瘟疫之源",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Twitch.png",
-        "tier": 2,
-        "rank": 6,
-        "winRate": 51.1598,
-        "pickRate": 5.15238,
-        "banRate": 8.04686
-      },
-      {
-        "key": "velkoz",
-        "name": "虚空之眼",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Velkoz.png",
-        "tier": 2,
-        "rank": 7,
-        "winRate": 53.6246,
-        "pickRate": 1.00774,
-        "banRate": 2.52941
-      },
-      {
-        "key": "missfortune",
-        "name": "赏金猎人",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/MissFortune.png",
-        "tier": 2,
-        "rank": 8,
-        "winRate": 50.6784,
-        "pickRate": 7.257370000000001,
-        "banRate": 1.3637700000000001
+        "winRate": 50.8575,
+        "pickRate": 9.74077,
+        "banRate": 3.51988
       },
       {
         "key": "kogmaw",
         "name": "深渊巨口",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/KogMaw.png",
         "tier": 2,
+        "rank": 5,
+        "winRate": 52.471999999999994,
+        "pickRate": 2.37079,
+        "banRate": 0.8269409999999999
+      },
+      {
+        "key": "missfortune",
+        "name": "赏金猎人",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/MissFortune.png",
+        "tier": 2,
+        "rank": 6,
+        "winRate": 50.6898,
+        "pickRate": 7.2351399999999995,
+        "banRate": 1.3492799999999998
+      },
+      {
+        "key": "smolder",
+        "name": "炽炎雏龙",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Smolder.png",
+        "tier": 2,
+        "rank": 7,
+        "winRate": 51.005500000000005,
+        "pickRate": 5.79565,
+        "banRate": 1.97531
+      },
+      {
+        "key": "twitch",
+        "name": "瘟疫之源",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Twitch.png",
+        "tier": 2,
+        "rank": 8,
+        "winRate": 51.111,
+        "pickRate": 5.21453,
+        "banRate": 8.0773
+      },
+      {
+        "key": "velkoz",
+        "name": "虚空之眼",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Velkoz.png",
+        "tier": 2,
         "rank": 9,
-        "winRate": 52.3681,
-        "pickRate": 2.35948,
-        "banRate": 0.8253140000000001
+        "winRate": 53.526700000000005,
+        "pickRate": 1.02874,
+        "banRate": 2.5678
       },
       {
         "key": "zeri",
@@ -1889,9 +1909,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zeri.png",
         "tier": 2,
         "rank": 10,
-        "winRate": 51.1764,
-        "pickRate": 4.8111500000000005,
-        "banRate": 1.11707
+        "winRate": 51.2085,
+        "pickRate": 4.86356,
+        "banRate": 1.14048
       },
       {
         "key": "swain",
@@ -1899,9 +1919,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Swain.png",
         "tier": 3,
         "rank": 11,
-        "winRate": 53.0338,
-        "pickRate": 1.05469,
-        "banRate": 2.21462
+        "winRate": 53.06530000000001,
+        "pickRate": 1.05805,
+        "banRate": 2.2195300000000002
       },
       {
         "key": "yunara",
@@ -1909,9 +1929,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yunara.png",
         "tier": 3,
         "rank": 12,
-        "winRate": 49.4888,
-        "pickRate": 10.4062,
-        "banRate": 5.67299
+        "winRate": 49.4689,
+        "pickRate": 10.3257,
+        "banRate": 5.61418
       },
       {
         "key": "corki",
@@ -1919,9 +1939,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Corki.png",
         "tier": 3,
         "rank": 13,
-        "winRate": 50.4678,
-        "pickRate": 5.67476,
-        "banRate": 1.26759
+        "winRate": 50.411899999999996,
+        "pickRate": 5.6666300000000005,
+        "banRate": 1.28392
       },
       {
         "key": "sivir",
@@ -1929,9 +1949,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sivir.png",
         "tier": 3,
         "rank": 14,
-        "winRate": 50.7992,
-        "pickRate": 4.47574,
-        "banRate": 1.8587099999999999
+        "winRate": 50.7786,
+        "pickRate": 4.47682,
+        "banRate": 1.85944
       },
       {
         "key": "karthus",
@@ -1939,39 +1959,39 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Karthus.png",
         "tier": 3,
         "rank": 15,
-        "winRate": 53.5964,
-        "pickRate": 0.6206889999999999,
-        "banRate": 0.9191269999999999
+        "winRate": 53.77459999999999,
+        "pickRate": 0.623212,
+        "banRate": 0.927948
+      },
+      {
+        "key": "aurelionsol",
+        "name": "铸星龙王",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/AurelionSol.png",
+        "tier": 3,
+        "rank": 16,
+        "winRate": 53.4674,
+        "pickRate": 0.6787989999999999,
+        "banRate": 0.60945
       },
       {
         "key": "hwei",
         "name": "异画师",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Hwei.png",
         "tier": 3,
-        "rank": 16,
-        "winRate": 52.950399999999995,
-        "pickRate": 0.921591,
-        "banRate": 2.21699
-      },
-      {
-        "key": "aurelionsol",
-        "name": "铸星龙王",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/AurelionSol.png",
-        "tier": 4,
         "rank": 17,
-        "winRate": 53.3309,
-        "pickRate": 0.668323,
-        "banRate": 0.6077250000000001
+        "winRate": 52.944,
+        "pickRate": 0.929744,
+        "banRate": 2.2382
       },
       {
         "key": "yasuo",
         "name": "疾风剑豪",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yasuo.png",
-        "tier": 4,
+        "tier": 3,
         "rank": 18,
-        "winRate": 51.1211,
-        "pickRate": 1.93481,
-        "banRate": 25.685999999999996
+        "winRate": 51.315200000000004,
+        "pickRate": 1.95097,
+        "banRate": 25.7836
       },
       {
         "key": "aphelios",
@@ -1979,9 +1999,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Aphelios.png",
         "tier": 4,
         "rank": 19,
-        "winRate": 49.7847,
-        "pickRate": 5.853549999999999,
-        "banRate": 2.6632200000000004
+        "winRate": 49.7939,
+        "pickRate": 5.85086,
+        "banRate": 2.65428
       },
       {
         "key": "ashe",
@@ -1989,9 +2009,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ashe.png",
         "tier": 4,
         "rank": 20,
-        "winRate": 49.7715,
-        "pickRate": 5.7384699999999995,
-        "banRate": 1.6036000000000001
+        "winRate": 49.791000000000004,
+        "pickRate": 5.71209,
+        "banRate": 1.58843
       },
       {
         "key": "tristana",
@@ -1999,79 +2019,79 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Tristana.png",
         "tier": 4,
         "rank": 21,
-        "winRate": 49.925000000000004,
-        "pickRate": 5.13713,
-        "banRate": 3.7345099999999998
-      },
-      {
-        "key": "veigar",
-        "name": "邪恶小法师",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Veigar.png",
-        "tier": 4,
-        "rank": 22,
-        "winRate": 52.4589,
-        "pickRate": 0.941032,
-        "banRate": 0.873297
+        "winRate": 49.9223,
+        "pickRate": 5.13849,
+        "banRate": 3.67328
       },
       {
         "key": "caitlyn",
         "name": "皮城女警",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Caitlyn.png",
         "tier": 4,
-        "rank": 23,
-        "winRate": 48.4109,
-        "pickRate": 11.051,
-        "banRate": 19.0387
+        "rank": 22,
+        "winRate": 48.416399999999996,
+        "pickRate": 11.109,
+        "banRate": 18.9528
       },
       {
         "key": "lucian",
         "name": "圣枪游侠",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lucian.png",
         "tier": 4,
-        "rank": 24,
-        "winRate": 49.118,
-        "pickRate": 7.8759,
-        "banRate": 2.1417800000000002
-      },
-      {
-        "key": "viktor",
-        "name": "奥术先驱",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Viktor.png",
-        "tier": 4,
-        "rank": 25,
-        "winRate": 51.765499999999996,
-        "pickRate": 1.25481,
-        "banRate": 8.25373
+        "rank": 23,
+        "winRate": 49.026399999999995,
+        "pickRate": 7.887,
+        "banRate": 2.14104
       },
       {
         "key": "ziggs",
         "name": "爆破鬼才",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ziggs.png",
         "tier": 4,
-        "rank": 26,
-        "winRate": 51.0223,
-        "pickRate": 2.26804,
-        "banRate": 0.805197
-      },
-      {
-        "key": "lux",
-        "name": "光辉女郎",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lux.png",
-        "tier": 5,
-        "rank": 27,
-        "winRate": 52.44760000000001,
-        "pickRate": 0.737679,
-        "banRate": 3.78946
+        "rank": 24,
+        "winRate": 50.9808,
+        "pickRate": 2.25856,
+        "banRate": 0.810049
       },
       {
         "key": "katarina",
         "name": "不祥之刃",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Katarina.png",
-        "tier": 5,
+        "tier": 4,
+        "rank": 25,
+        "winRate": 52.2407,
+        "pickRate": 0.84635,
+        "banRate": 12.7226
+      },
+      {
+        "key": "lux",
+        "name": "光辉女郎",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lux.png",
+        "tier": 4,
+        "rank": 26,
+        "winRate": 52.5112,
+        "pickRate": 0.7420559999999999,
+        "banRate": 3.7944400000000003
+      },
+      {
+        "key": "veigar",
+        "name": "邪恶小法师",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Veigar.png",
+        "tier": 4,
+        "rank": 27,
+        "winRate": 52.2435,
+        "pickRate": 0.941605,
+        "banRate": 0.8746769999999999
+      },
+      {
+        "key": "viktor",
+        "name": "奥术先驱",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Viktor.png",
+        "tier": 4,
         "rank": 28,
-        "winRate": 52.1419,
-        "pickRate": 0.8371989999999999,
-        "banRate": 12.6865
+        "winRate": 51.648,
+        "pickRate": 1.2443199999999999,
+        "banRate": 8.206760000000001
       },
       {
         "key": "draven",
@@ -2079,29 +2099,29 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Draven.png",
         "tier": 5,
         "rank": 29,
-        "winRate": 49.810900000000004,
-        "pickRate": 3.78924,
-        "banRate": 15.155
-      },
-      {
-        "key": "nilah",
-        "name": "不羁之悦",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nilah.png",
-        "tier": 5,
-        "rank": 30,
-        "winRate": 51.926899999999996,
-        "pickRate": 0.972983,
-        "banRate": 1.72133
+        "winRate": 49.8884,
+        "pickRate": 3.81294,
+        "banRate": 15.148800000000001
       },
       {
         "key": "samira",
         "name": "沙漠玫瑰",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Samira.png",
         "tier": 5,
+        "rank": 30,
+        "winRate": 49.8613,
+        "pickRate": 3.5446199999999997,
+        "banRate": 5.17667
+      },
+      {
+        "key": "nilah",
+        "name": "不羁之悦",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nilah.png",
+        "tier": 5,
         "rank": 31,
-        "winRate": 49.8955,
-        "pickRate": 3.53785,
-        "banRate": 5.16268
+        "winRate": 51.831,
+        "pickRate": 0.977424,
+        "banRate": 1.71488
       },
       {
         "key": "ezreal",
@@ -2109,9 +2129,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ezreal.png",
         "tier": 5,
         "rank": 32,
-        "winRate": 46.8296,
-        "pickRate": 18.157,
-        "banRate": 9.91363
+        "winRate": 46.8014,
+        "pickRate": 17.9073,
+        "banRate": 10.468399999999999
       },
       {
         "key": "mel",
@@ -2119,9 +2139,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Mel.png",
         "tier": 5,
         "rank": 33,
-        "winRate": 51.390499999999996,
-        "pickRate": 1.0326,
-        "banRate": 4.9095699999999995
+        "winRate": 51.3451,
+        "pickRate": 1.05228,
+        "banRate": 4.890499999999999
       },
       {
         "key": "vayne",
@@ -2129,9 +2149,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Vayne.png",
         "tier": 5,
         "rank": 34,
-        "winRate": 49.2784,
-        "pickRate": 3.66144,
-        "banRate": 3.70093
+        "winRate": 49.3185,
+        "pickRate": 3.69939,
+        "banRate": 3.6951699999999996
       },
       {
         "key": "kalista",
@@ -2139,9 +2159,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Kalista.png",
         "tier": 5,
         "rank": 35,
-        "winRate": 49.2672,
-        "pickRate": 3.67696,
-        "banRate": 2.4029700000000003
+        "winRate": 49.253,
+        "pickRate": 3.64834,
+        "banRate": 2.4013799999999996
       },
       {
         "key": "varus",
@@ -2149,9 +2169,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Varus.png",
         "tier": 5,
         "rank": 36,
-        "winRate": 49.509,
-        "pickRate": 3.10607,
-        "banRate": 0.701629
+        "winRate": 49.472699999999996,
+        "pickRate": 3.11131,
+        "banRate": 0.696959
       },
       {
         "key": "xerath",
@@ -2159,9 +2179,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Xerath.png",
         "tier": 5,
         "rank": 37,
-        "winRate": 51.4006,
-        "pickRate": 0.61046,
-        "banRate": 7.36449
+        "winRate": 51.3827,
+        "pickRate": 0.611905,
+        "banRate": 7.32367
       },
       {
         "key": "syndra",
@@ -2169,9 +2189,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Syndra.png",
         "tier": 5,
         "rank": 38,
-        "winRate": 49.7164,
-        "pickRate": 0.706252,
-        "banRate": 7.284409999999999
+        "winRate": 49.7569,
+        "pickRate": 0.7046290000000001,
+        "banRate": 7.198060000000001
       }
     ],
     "support": [
@@ -2181,9 +2201,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Thresh.png",
         "tier": 1,
         "rank": 1,
-        "winRate": 50.963,
-        "pickRate": 13.2146,
-        "banRate": 11.6086
+        "winRate": 50.9712,
+        "pickRate": 13.2333,
+        "banRate": 11.552
       },
       {
         "key": "leona",
@@ -2191,9 +2211,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Leona.png",
         "tier": 1,
         "rank": 2,
-        "winRate": 51.6283,
-        "pickRate": 8.302610000000001,
-        "banRate": 10.4816
+        "winRate": 51.6354,
+        "pickRate": 8.31736,
+        "banRate": 10.4978
       },
       {
         "key": "nami",
@@ -2201,9 +2221,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nami.png",
         "tier": 1,
         "rank": 3,
-        "winRate": 51.0402,
-        "pickRate": 10.1989,
-        "banRate": 1.27343
+        "winRate": 50.9903,
+        "pickRate": 10.2348,
+        "banRate": 1.2782399999999998
       },
       {
         "key": "blitzcrank",
@@ -2211,9 +2231,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Blitzcrank.png",
         "tier": 1,
         "rank": 4,
-        "winRate": 51.1622,
-        "pickRate": 7.73842,
-        "banRate": 16.5107
+        "winRate": 51.1188,
+        "pickRate": 7.745589999999999,
+        "banRate": 16.5459
       },
       {
         "key": "alistar",
@@ -2221,9 +2241,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Alistar.png",
         "tier": 1,
         "rank": 5,
-        "winRate": 51.242399999999996,
-        "pickRate": 6.992329999999999,
-        "banRate": 2.97265
+        "winRate": 51.247600000000006,
+        "pickRate": 7.00143,
+        "banRate": 2.99263
       },
       {
         "key": "braum",
@@ -2231,9 +2251,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Braum.png",
         "tier": 2,
         "rank": 6,
-        "winRate": 51.637,
-        "pickRate": 4.96543,
-        "banRate": 6.18021
+        "winRate": 51.6572,
+        "pickRate": 4.990760000000001,
+        "banRate": 6.20323
       },
       {
         "key": "senna",
@@ -2241,9 +2261,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Senna.png",
         "tier": 2,
         "rank": 7,
-        "winRate": 51.32600000000001,
-        "pickRate": 5.8028900000000005,
-        "banRate": 1.35809
+        "winRate": 51.3513,
+        "pickRate": 5.80261,
+        "banRate": 1.35749
       },
       {
         "key": "lulu",
@@ -2251,9 +2271,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lulu.png",
         "tier": 2,
         "rank": 8,
-        "winRate": 49.7008,
-        "pickRate": 11.8987,
-        "banRate": 16.3372
+        "winRate": 49.694700000000005,
+        "pickRate": 11.8751,
+        "banRate": 16.2963
       },
       {
         "key": "rell",
@@ -2261,9 +2281,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Rell.png",
         "tier": 2,
         "rank": 9,
-        "winRate": 51.8472,
-        "pickRate": 3.86475,
-        "banRate": 1.36837
+        "winRate": 51.775800000000004,
+        "pickRate": 3.8584899999999998,
+        "banRate": 1.3740999999999999
       },
       {
         "key": "sona",
@@ -2271,69 +2291,69 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sona.png",
         "tier": 2,
         "rank": 10,
-        "winRate": 51.641400000000004,
-        "pickRate": 4.1446,
-        "banRate": 0.278968
-      },
-      {
-        "key": "rakan",
-        "name": "幻翎",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Rakan.png",
-        "tier": 2,
-        "rank": 11,
-        "winRate": 51.1701,
-        "pickRate": 4.88763,
-        "banRate": 0.438902
-      },
-      {
-        "key": "seraphine",
-        "name": "星籁歌姬",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Seraphine.png",
-        "tier": 2,
-        "rank": 12,
-        "winRate": 50.486,
-        "pickRate": 6.828529999999999,
-        "banRate": 4.6597100000000005
-      },
-      {
-        "key": "nautilus",
-        "name": "深海泰坦",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nautilus.png",
-        "tier": 2,
-        "rank": 13,
-        "winRate": 49.4054,
-        "pickRate": 10.969199999999999,
-        "banRate": 16.7628
+        "winRate": 51.678000000000004,
+        "pickRate": 4.07757,
+        "banRate": 0.28198300000000004
       },
       {
         "key": "janna",
         "name": "风暴之怒",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Janna.png",
         "tier": 2,
-        "rank": 14,
-        "winRate": 51.3454,
-        "pickRate": 4.23764,
-        "banRate": 1.0790199999999999
+        "rank": 11,
+        "winRate": 51.455,
+        "pickRate": 4.27127,
+        "banRate": 1.0827
       },
       {
-        "key": "soraka",
-        "name": "众星之子",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Soraka.png",
+        "key": "rakan",
+        "name": "幻翎",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Rakan.png",
         "tier": 2,
-        "rank": 15,
-        "winRate": 51.012800000000006,
-        "pickRate": 4.42495,
-        "banRate": 2.1365700000000003
+        "rank": 12,
+        "winRate": 51.2065,
+        "pickRate": 4.85227,
+        "banRate": 0.438849
+      },
+      {
+        "key": "seraphine",
+        "name": "星籁歌姬",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Seraphine.png",
+        "tier": 2,
+        "rank": 13,
+        "winRate": 50.495000000000005,
+        "pickRate": 6.79061,
+        "banRate": 4.61839
+      },
+      {
+        "key": "nautilus",
+        "name": "深海泰坦",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Nautilus.png",
+        "tier": 2,
+        "rank": 14,
+        "winRate": 49.3634,
+        "pickRate": 10.9334,
+        "banRate": 16.7758
       },
       {
         "key": "zilean",
         "name": "时光守护者",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zilean.png",
         "tier": 2,
+        "rank": 15,
+        "winRate": 51.837999999999994,
+        "pickRate": 2.97502,
+        "banRate": 1.88194
+      },
+      {
+        "key": "soraka",
+        "name": "众星之子",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Soraka.png",
+        "tier": 2,
         "rank": 16,
-        "winRate": 51.7186,
-        "pickRate": 2.94374,
-        "banRate": 1.8758000000000001
+        "winRate": 50.9409,
+        "pickRate": 4.44443,
+        "banRate": 2.13976
       },
       {
         "key": "milio",
@@ -2341,9 +2361,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Milio.png",
         "tier": 2,
         "rank": 17,
-        "winRate": 50.373000000000005,
-        "pickRate": 5.83442,
-        "banRate": 4.09056
+        "winRate": 50.40599999999999,
+        "pickRate": 5.82188,
+        "banRate": 4.07538
       },
       {
         "key": "velkoz",
@@ -2351,9 +2371,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Velkoz.png",
         "tier": 2,
         "rank": 18,
-        "winRate": 50.821600000000004,
-        "pickRate": 3.2921699999999996,
-        "banRate": 2.57897
+        "winRate": 50.9247,
+        "pickRate": 3.3193599999999996,
+        "banRate": 2.6103500000000004
       },
       {
         "key": "pyke",
@@ -2361,9 +2381,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Pyke.png",
         "tier": 2,
         "rank": 19,
-        "winRate": 49.507400000000004,
-        "pickRate": 5.67028,
-        "banRate": 24.5775
+        "winRate": 49.5316,
+        "pickRate": 5.68919,
+        "banRate": 24.6052
       },
       {
         "key": "taric",
@@ -2371,9 +2391,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Taric.png",
         "tier": 3,
         "rank": 20,
-        "winRate": 52.5792,
-        "pickRate": 1.13436,
-        "banRate": 0.22551
+        "winRate": 52.46039999999999,
+        "pickRate": 1.15649,
+        "banRate": 0.22899
       },
       {
         "key": "karma",
@@ -2381,69 +2401,69 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Karma.png",
         "tier": 3,
         "rank": 21,
-        "winRate": 48.6036,
-        "pickRate": 7.94306,
-        "banRate": 3.4528999999999996
-      },
-      {
-        "key": "lux",
-        "name": "光辉女郎",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lux.png",
-        "tier": 3,
-        "rank": 22,
-        "winRate": 48.9454,
-        "pickRate": 6.09288,
-        "banRate": 3.90085
+        "winRate": 48.6428,
+        "pickRate": 7.90709,
+        "banRate": 3.45875
       },
       {
         "key": "maokai",
         "name": "扭曲树精",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Maokai.png",
         "tier": 3,
-        "rank": 23,
-        "winRate": 51.276500000000006,
-        "pickRate": 1.80859,
-        "banRate": 0.19576900000000003
-      },
-      {
-        "key": "bard",
-        "name": "星界游神",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Bard.png",
-        "tier": 3,
-        "rank": 24,
-        "winRate": 49.5685,
-        "pickRate": 4.52784,
-        "banRate": 1.7878100000000001
-      },
-      {
-        "key": "morgana",
-        "name": "堕落天使",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Morgana.png",
-        "tier": 3,
-        "rank": 25,
-        "winRate": 49.545,
-        "pickRate": 3.9672600000000005,
-        "banRate": 17.183
+        "rank": 22,
+        "winRate": 51.3344,
+        "pickRate": 1.81067,
+        "banRate": 0.19582699999999997
       },
       {
         "key": "zyra",
         "name": "荆棘之兴",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zyra.png",
         "tier": 3,
-        "rank": 26,
-        "winRate": 50.3522,
-        "pickRate": 2.64366,
-        "banRate": 5.17204
+        "rank": 23,
+        "winRate": 50.4147,
+        "pickRate": 2.65257,
+        "banRate": 5.18688
+      },
+      {
+        "key": "lux",
+        "name": "光辉女郎",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Lux.png",
+        "tier": 3,
+        "rank": 24,
+        "winRate": 48.832300000000004,
+        "pickRate": 6.07706,
+        "banRate": 3.89213
       },
       {
         "key": "galio",
         "name": "正义巨像",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Galio.png",
         "tier": 3,
+        "rank": 25,
+        "winRate": 51.697700000000005,
+        "pickRate": 1.31428,
+        "banRate": 2.63061
+      },
+      {
+        "key": "bard",
+        "name": "星界游神",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Bard.png",
+        "tier": 3,
+        "rank": 26,
+        "winRate": 49.4777,
+        "pickRate": 4.49397,
+        "banRate": 1.77012
+      },
+      {
+        "key": "morgana",
+        "name": "堕落天使",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Morgana.png",
+        "tier": 3,
         "rank": 27,
-        "winRate": 51.6163,
-        "pickRate": 1.3024499999999999,
-        "banRate": 2.6102
+        "winRate": 49.4765,
+        "pickRate": 3.97331,
+        "banRate": 17.1827
       },
       {
         "key": "poppy",
@@ -2451,49 +2471,49 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Poppy.png",
         "tier": 3,
         "rank": 28,
-        "winRate": 50.669399999999996,
-        "pickRate": 1.78454,
-        "banRate": 3.32818
+        "winRate": 50.66589999999999,
+        "pickRate": 1.7798999999999998,
+        "banRate": 3.3232999999999997
       },
       {
         "key": "renata",
         "name": "炼金男爵",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Renata.png",
-        "tier": 3,
+        "tier": 4,
         "rank": 29,
-        "winRate": 50.2177,
-        "pickRate": 1.94231,
-        "banRate": 0.467414
+        "winRate": 50.2503,
+        "pickRate": 1.9145800000000002,
+        "banRate": 0.45620299999999997
       },
       {
         "key": "yuumi",
         "name": "魔法猫咪",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Yuumi.png",
-        "tier": 3,
+        "tier": 4,
         "rank": 30,
-        "winRate": 47.9297,
-        "pickRate": 5.64272,
-        "banRate": 8.743030000000001
+        "winRate": 47.8805,
+        "pickRate": 5.65996,
+        "banRate": 8.78209
       },
       {
         "key": "amumu",
         "name": "殇之木乃伊",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Amumu.png",
-        "tier": 3,
+        "tier": 4,
         "rank": 31,
-        "winRate": 51.7146,
-        "pickRate": 0.6810820000000001,
-        "banRate": 0.9174329999999999
+        "winRate": 51.8166,
+        "pickRate": 0.682884,
+        "banRate": 0.919734
       },
       {
         "key": "tahmkench",
         "name": "河流之王",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/TahmKench.png",
-        "tier": 3,
+        "tier": 4,
         "rank": 32,
-        "winRate": 49.4396,
-        "pickRate": 2.12048,
-        "banRate": 2.12924
+        "winRate": 49.5029,
+        "pickRate": 2.12079,
+        "banRate": 2.1414
       },
       {
         "key": "brand",
@@ -2501,9 +2521,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Brand.png",
         "tier": 4,
         "rank": 33,
-        "winRate": 49.1135,
-        "pickRate": 2.0612399999999997,
-        "banRate": 2.4739400000000002
+        "winRate": 49.0776,
+        "pickRate": 2.0649,
+        "banRate": 2.44407
       },
       {
         "key": "xerath",
@@ -2511,9 +2531,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Xerath.png",
         "tier": 4,
         "rank": 34,
-        "winRate": 48.417100000000005,
-        "pickRate": 2.7584500000000003,
-        "banRate": 7.540030000000001
+        "winRate": 48.315599999999996,
+        "pickRate": 2.76155,
+        "banRate": 7.4794
       },
       {
         "key": "pantheon",
@@ -2521,59 +2541,59 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Pantheon.png",
         "tier": 4,
         "rank": 35,
-        "winRate": 47.996100000000006,
-        "pickRate": 3.3334200000000003,
-        "banRate": 3.30425
-      },
-      {
-        "key": "elise",
-        "name": "蜘蛛女皇",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Elise.png",
-        "tier": 4,
-        "rank": 36,
-        "winRate": 50.566100000000006,
-        "pickRate": 0.775007,
-        "banRate": 1.9708400000000001
+        "winRate": 47.9722,
+        "pickRate": 3.3237099999999997,
+        "banRate": 3.27922
       },
       {
         "key": "neeko",
         "name": "万花通灵",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Neeko.png",
         "tier": 4,
-        "rank": 37,
-        "winRate": 48.7172,
-        "pickRate": 2.1429799999999997,
-        "banRate": 0.8661800000000001
+        "rank": 36,
+        "winRate": 48.8155,
+        "pickRate": 2.11498,
+        "banRate": 0.8688649999999999
       },
       {
         "key": "swain",
         "name": "诺克萨斯统领",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Swain.png",
         "tier": 4,
+        "rank": 37,
+        "winRate": 48.099,
+        "pickRate": 2.88075,
+        "banRate": 2.25813
+      },
+      {
+        "key": "elise",
+        "name": "蜘蛛女皇",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Elise.png",
+        "tier": 4,
         "rank": 38,
-        "winRate": 47.943400000000004,
-        "pickRate": 2.86897,
-        "banRate": 2.2594
+        "winRate": 50.4594,
+        "pickRate": 0.772837,
+        "banRate": 1.97628
       },
       {
         "key": "hwei",
         "name": "异画师",
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Hwei.png",
-        "tier": 4,
+        "tier": 5,
         "rank": 39,
-        "winRate": 49.7501,
-        "pickRate": 0.606157,
-        "banRate": 2.20349
+        "winRate": 49.8831,
+        "pickRate": 0.611828,
+        "banRate": 2.22556
       },
       {
-        "key": "shaco",
-        "name": "恶魔小丑",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shaco.png",
+        "key": "leblanc",
+        "name": "诡术妖姬",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Leblanc.png",
         "tier": 5,
         "rank": 40,
-        "winRate": 47.7098,
-        "pickRate": 1.1327800000000001,
-        "banRate": 17.738899999999997
+        "winRate": 48.5769,
+        "pickRate": 0.728481,
+        "banRate": 17.5851
       },
       {
         "key": "sylas",
@@ -2581,19 +2601,19 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Sylas.png",
         "tier": 5,
         "rank": 41,
-        "winRate": 47.389900000000004,
-        "pickRate": 1.22854,
-        "banRate": 16.482
+        "winRate": 47.4061,
+        "pickRate": 1.2323,
+        "banRate": 16.5894
       },
       {
-        "key": "leblanc",
-        "name": "诡术妖姬",
-        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Leblanc.png",
+        "key": "shaco",
+        "name": "恶魔小丑",
+        "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shaco.png",
         "tier": 5,
         "rank": 42,
-        "winRate": 48.367399999999996,
-        "pickRate": 0.7326520000000001,
-        "banRate": 17.5682
+        "winRate": 47.6009,
+        "pickRate": 1.14218,
+        "banRate": 17.8291
       },
       {
         "key": "zoe",
@@ -2601,9 +2621,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Zoe.png",
         "tier": 5,
         "rank": 43,
-        "winRate": 47.7702,
-        "pickRate": 0.952568,
-        "banRate": 3.92619
+        "winRate": 47.860200000000006,
+        "pickRate": 0.953796,
+        "banRate": 3.95897
       },
       {
         "key": "shen",
@@ -2611,9 +2631,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Shen.png",
         "tier": 5,
         "rank": 44,
-        "winRate": 48.4064,
-        "pickRate": 0.626829,
-        "banRate": 0.656956
+        "winRate": 48.3944,
+        "pickRate": 0.628863,
+        "banRate": 0.657853
       },
       {
         "key": "camille",
@@ -2621,9 +2641,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Camille.png",
         "tier": 5,
         "rank": 45,
-        "winRate": 46.954,
-        "pickRate": 1.32833,
-        "banRate": 1.79919
+        "winRate": 46.8765,
+        "pickRate": 1.32587,
+        "banRate": 1.8136599999999998
       },
       {
         "key": "ashe",
@@ -2631,9 +2651,9 @@ export const CHAMPIONS_DATA: ChampionsSnapshot = {
         "imageUrl": "https://opgg-static.akamaized.net/meta/images/lol/16.23.1/champion/Ashe.png",
         "tier": 5,
         "rank": 46,
-        "winRate": 44.5031,
-        "pickRate": 0.860379,
-        "banRate": 1.56243
+        "winRate": 44.344699999999996,
+        "pickRate": 0.856878,
+        "banRate": 1.5523500000000001
       }
     ]
   }

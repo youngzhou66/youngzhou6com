@@ -33,7 +33,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
                 <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v2.2.0 · 2026-12-05
+                  当前版本 v2.3.0 · 2026-12-08
                 </p>
               </div>
               <button
@@ -45,6 +45,63 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4">
+                <div className="text-sm font-bold text-sky-300">
+                  🎉 v2.3 · 2026-12-08
+                </div>
+                <div className="mt-2 text-[11px] font-semibold text-gray-300">界面</div>
+                <ul className="list-disc list-inside space-y-1 text-gray-400 text-sm mt-1">
+                  <li>
+                    「📈 升降级历史」挪到<span className="text-white">玩家实际胜率正下方</span>
+                    ，和战绩对照着看
+                  </li>
+                  <li>
+                    玩家名后缀 <span className="text-emerald-300">↑ 绿</span> /
+                    <span className="text-rose-300">↓ 红</span> 箭头 = 最近一次调级方向，
+                    <span className="text-white">鼠标悬停</span>看完整调整记录
+                  </li>
+                  <li>玩家胜率表可点表头「场次 / 胜率 / 均加权」排序</li>
+                </ul>
+
+                <div className="mt-3 text-[11px] font-semibold text-gray-300">调级</div>
+                <ul className="list-disc list-inside space-y-1 text-gray-400 text-sm mt-1">
+                  <li>
+                    <span className="text-emerald-300">↑</span> 夜行少女 上单：
+                    顶级 → <span className="text-white">夯</span>
+                  </li>
+                  <li>
+                    <span className="text-emerald-300">↑</span> 青衫持刹那 上单 / 中单：
+                    NPC → <span className="text-white">人上人</span>
+                  </li>
+                  <li>
+                    <span className="text-emerald-300">↑</span> 万一赢了呢（牛至）打野：
+                    NPC → <span className="text-white">顶级</span>
+                  </li>
+                  <li>
+                    <span className="text-emerald-300">↑</span> 吕庚辰（辰）辅助：
+                    人上人 → <span className="text-white">顶级</span>
+                  </li>
+                  <li>
+                    <span className="text-emerald-300">↑</span> 你的笑点好低（卢超）上单 / 中单：
+                    人上人 → <span className="text-white">顶级</span>
+                  </li>
+                  <li>
+                    <span className="text-rose-300">↓</span> 孤独娱乐 中单：
+                    人上人 → <span className="text-white">NPC</span>
+                  </li>
+                  <li>
+                    <span className="text-rose-300">↓</span> 待到山花烂漫时 上单：
+                    NPC → <span className="text-white">拉完了</span>
+                  </li>
+                </ul>
+
+                <div className="mt-3 text-[11px] font-semibold text-gray-300">数据</div>
+                <ul className="list-disc list-inside space-y-1 text-gray-400 text-sm mt-1">
+                  <li>
+                    英雄池更新（OP.GG 16.23：上单 61 / 打野 63 / 中单 53 / AD 38 / 辅助 46）
+                  </li>
+                </ul>
+              </div>
               <div className="rounded-xl border border-violet-500/30 bg-violet-500/5 p-4">
                 <div className="text-sm font-bold text-violet-300">
                   🎉 v2.2 · 2026-12-05
