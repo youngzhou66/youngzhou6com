@@ -18,6 +18,43 @@ export interface TierChange {
 }
 
 export const TIER_HISTORY: TierChange[] = [
+  // v2.3 · 2026-12-08
+  {
+    date: '2026-12-08',
+    player: '夜行少女',
+    position: 'top',
+    from: 'dingji',
+    to: 'hang',
+  },
+  {
+    date: '2026-12-08',
+    player: '青衫持刹那',
+    position: 'top',
+    from: 'npc',
+    to: 'renshangren',
+  },
+  {
+    date: '2026-12-08',
+    player: '青衫持刹那',
+    position: 'mid',
+    from: 'npc',
+    to: 'renshangren',
+  },
+  {
+    date: '2026-12-08',
+    player: '孤独娱乐',
+    position: 'mid',
+    from: 'renshangren',
+    to: 'npc',
+  },
+  {
+    date: '2026-12-08',
+    player: '待到山花烂漫时',
+    position: 'top',
+    from: 'npc',
+    to: 'lawanle',
+  },
+
   // v2.1 · 2026-11-30
   {
     date: '2026-11-30',
