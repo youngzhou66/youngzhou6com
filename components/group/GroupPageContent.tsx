@@ -55,7 +55,6 @@ import { postGroupSession } from '@/lib/grouping/remote';
 import { adminLogin, clearAdminToken, readAdminToken } from '@/lib/grouping/admin';
 import GameStatsSection from './GameStatsSection';
 import DiceStatsSection from './DiceStatsSection';
-import TierHistorySection from './TierHistorySection';
 import TierTable from './TierTable';
 
 /** 当前版本：改了版本号，版本公告会重新弹一次 */
@@ -692,7 +691,6 @@ export default function GroupPageContent() {
 
           <DiceStatsSection refreshKey={gameStatsRefresh} />
 
-          <TierHistorySection />
 
           <div className="mt-6 text-center">
             <Link

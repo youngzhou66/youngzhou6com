@@ -1,6 +1,6 @@
 'use client';
 
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   adminApiConfigured,
   fetchGameStats,
@@ -12,6 +12,7 @@ import {
   type Position,
 } from '@/data/players';
 import { TIER_HISTORY, isUpgrade } from '@/data/tier-history';
+import TierHistorySection from './TierHistorySection';
 
 const POS_LABEL: Record<string, string> = {
   top: '上单',
@@ -31,6 +32,19 @@ const POS_COLOR: Record<string, string> = {
 
 function pct(value: number): string {
   return `${Math.round(value * 100)}%`;
+}
+
+/** 悬停提示：最近几次档位调整的纯文本摘要 */
+function historyTooltip(name: string, history: typeof TIER_HISTORY): string {
+  const lines = history.map((item) => {
+    const up = isUpgrade(item.from, item.to);
+    const position = POSITION_LABELS[item.position as Position];
+    const note = item.note ? `  (${item.note})` : '';
+
+    return `${item.date}  ${position?.zh ?? item.position}  ${TIER_INFO[item.from].label} → ${TIER_INFO[item.to].label}  ${up ? '↑升级' : '↓降级'}${note}`;
+  });
+
+  return [`${name} 最近 ${history.length} 次调整：`, ...lines].join('\n');
 }
 
 function StreakBadge({ streak }: { streak: number }) {
@@ -56,7 +70,6 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<{ key: 'games' | 'winRate' | 'weightElo'; dir: 'desc' | 'asc' } | null>(null);
   const [matchupPos, setMatchupPos] = useState<'all' | 'top' | 'jungle' | 'mid' | 'adc' | 'support'>('all');
-  const [expandedPlayer, setExpandedPlayer] = useState<string | null>(null);
 
   // 每个玩家的档位调整记录（按日期倒序，组件只取最近 5 条展示）
   const historyByPlayer = useMemo(() => {
@@ -245,29 +258,30 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
               {sortedPlayers.map((player) => {
                 const history = (historyByPlayer.get(player.name) ?? []).slice(0, 5);
                 const hasHistory = history.length > 0;
-                const expanded = expandedPlayer === player.name;
 
                 return (
-                  <Fragment key={player.name}>
-                    <tr className="border-b border-white/5 transition-colors hover:bg-white/[0.03]">
+                    <tr
+                      key={player.name}
+                      className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
+                    >
                       <td className="py-1.5 pl-1 font-medium text-gray-200">
                         {hasHistory ? (
-                          <button
-                            onClick={() => setExpandedPlayer(expanded ? null : player.name)}
-                            className="inline-flex items-center gap-1 transition-colors hover:text-cyan-300"
-                            title={`查看${player.name}最近的档位调整`}
+                          <span
+                            className="cursor-help"
+                            title={historyTooltip(player.name, history)}
                           >
-                            <span className="text-[9px] text-gray-500">
-                              {expanded ? '▼' : '▶'}
-                            </span>
                             {player.name}
                             {/* 最近一次调整的方向：升级绿↑ / 降级红↓ */}
-                            {isUpgrade(history[0].from, history[0].to) ? (
-                              <span className="text-[11px] font-bold text-emerald-400">↑</span>
-                            ) : (
-                              <span className="text-[11px] font-bold text-rose-400">↓</span>
-                            )}
-                          </button>
+                            <span
+                              className={`ml-0.5 text-[11px] font-bold ${
+                                isUpgrade(history[0].from, history[0].to)
+                                  ? 'text-emerald-400'
+                                  : 'text-rose-400'
+                              }`}
+                            >
+                              {isUpgrade(history[0].from, history[0].to) ? '↑' : '↓'}
+                            </span>
+                          </span>
                         ) : (
                           player.name
                         )}
@@ -296,80 +310,15 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                       </td>
                     </tr>
 
-                    {expanded && (
-                      <tr className="border-b border-white/5 bg-black/20">
-                        <td colSpan={6} className="px-1 py-2">
-                          <div className="rounded-lg border border-white/10 bg-white/[0.02] p-2">
-                            <div className="mb-1.5 text-[10px] text-gray-500">
-                              {player.name} 最近 {history.length} 次档位调整
-                            </div>
-                            <ul className="space-y-1">
-                              {history.map((item, index) => {
-                                const up = isUpgrade(item.from, item.to);
-                                const fromTier = TIER_INFO[item.from];
-                                const toTier = TIER_INFO[item.to];
-                                const position = POSITION_LABELS[item.position as Position];
-
-                                return (
-                                  <li
-                                    key={`${item.date}-${item.position}-${index}`}
-                                    className={`flex flex-wrap items-center gap-2 rounded border px-2 py-1 text-[11px] ${
-                                      up
-                                        ? 'border-emerald-500/20 bg-emerald-500/[0.05]'
-                                        : 'border-rose-500/20 bg-rose-500/[0.05]'
-                                    }`}
-                                  >
-                                    <span
-                                      className={`flex h-4 w-4 items-center justify-center rounded-full text-[9px] font-bold ${
-                                        up
-                                          ? 'bg-emerald-500/20 text-emerald-300'
-                                          : 'bg-rose-500/20 text-rose-300'
-                                      }`}
-                                    >
-                                      {up ? '↑' : '↓'}
-                                    </span>
-                                    <span className="text-gray-400">{item.date}</span>
-                                    <span className="rounded border border-white/10 px-1 text-[10px] text-gray-400">
-                                      {position?.zh ?? item.position}
-                                    </span>
-                                    <span className="text-gray-500">{fromTier.label}</span>
-                                    <span className="text-gray-600">→</span>
-                                    <span
-                                      className={
-                                        up ? 'font-semibold text-emerald-300' : 'font-semibold text-rose-300'
-                                      }
-                                    >
-                                      {toTier.icon} {toTier.label}
-                                    </span>
-                                    <span
-                                      className={`rounded px-1 text-[10px] ${
-                                        up
-                                          ? 'bg-emerald-500/15 text-emerald-300'
-                                          : 'bg-rose-500/15 text-rose-300'
-                                      }`}
-                                    >
-                                      {up ? '升级' : '降级'}
-                                    </span>
-                                    {item.note && (
-                                      <span className="rounded bg-amber-500/15 px-1 text-[10px] text-amber-300">
-                                        {item.note}
-                                      </span>
-                                    )}
-                                  </li>
-                                );
-                              })}
-                            </ul>
-                          </div>
-                        </td>
-                      </tr>
-                    )}
-                  </Fragment>
                 );
               })}
             </tbody>
           </table>
         </div>
       </div>
+
+      {/* 升降级历史（紧跟玩家胜率，方便对照） */}
+      <TierHistorySection />
 
       {/* 队友 / 对手 */}
       <div className="mb-6 grid gap-6 lg:grid-cols-2">

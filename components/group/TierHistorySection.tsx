@@ -34,15 +34,13 @@ export default function TierHistorySection() {
   if (groups.length === 0) return null;
 
   return (
-    <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-      <header className="mb-4">
-        <h2 className="font-display text-xl text-white">📈 升降级历史</h2>
-        <p className="mt-1 text-xs text-gray-500">
-          每次档位调整都记在这里，最新在上 · 绿色 ↑ 升级 / 红色 ↓ 降级
-        </p>
-      </header>
+    <div className="mt-5">
+      <h3 className="font-display text-base text-gray-200">📈 升降级历史</h3>
+      <p className="mb-2 text-[11px] text-gray-500">
+        每次档位调整都记在这里，最新在上 · 绿色 ↑ 升级 / 红色 ↓ 降级
+      </p>
 
-      <div className="space-y-5">
+      <div className="space-y-3">
         {groups.map((group) => (
           <div key={group.date}>
             <div className="mb-2 flex items-center gap-2">
@@ -121,6 +119,6 @@ export default function TierHistorySection() {
           </div>
         ))}
       </div>
-    </section>
+    </div>
   );
 }
