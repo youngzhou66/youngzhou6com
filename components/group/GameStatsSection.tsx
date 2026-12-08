@@ -261,9 +261,12 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                               {expanded ? '▼' : '▶'}
                             </span>
                             {player.name}
-                            <span className="rounded bg-amber-500/15 px-1 text-[9px] text-amber-300">
-                              {history.length} 次调整
-                            </span>
+                            {/* 最近一次调整的方向：升级绿↑ / 降级红↓ */}
+                            {isUpgrade(history[0].from, history[0].to) ? (
+                              <span className="text-[11px] font-bold text-emerald-400">↑</span>
+                            ) : (
+                              <span className="text-[11px] font-bold text-rose-400">↓</span>
+                            )}
                           </button>
                         ) : (
                           player.name
