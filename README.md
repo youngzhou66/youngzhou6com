@@ -1,5 +1,9 @@
 # LOL 智能分组
 
+<p align="center">
+  <img src="docs/images/readme-mascot.jpeg" alt="LOL 智能分组" width="520" />
+</p>
+
 一个用于 LOL（英雄联盟）开黑的“分组 + 抽英雄”工具：先把 10 人公平分成蓝红两队，
 再按照每个人分到的位置，从 OP.GG 的英雄榜快照里自动抽 1~3 个英雄（默认每人 2 个）。
 
