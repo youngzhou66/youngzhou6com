@@ -77,6 +77,10 @@ $fonts = @(
   @{ Family = 'Space+Grotesk:wght@500'; Name = 'grotesk'; Weight = '500'; Css = 'Space Grotesk'; Scope = 'ascii' }
 )
 
+# 先下载到临时目录，全部成功后再替换旧文件；失败则保留原字体，避免把站点字体删空
+$stagingDir = Join-Path $env:TEMP ('dsh-fonts-' + [guid]::NewGuid().ToString('N').Substring(0, 8))
+New-Item -ItemType Directory -Force -Path $stagingDir | Out-Null
+
 foreach ($font in $fonts) {
   $index = 0
   $totalBytes = 0
@@ -102,7 +106,7 @@ foreach ($font in $fonts) {
 
     $index++
     $fileName = "$($font.Name)-$index.woff2"
-    $out = Join-Path $fontDir $fileName
+    $out = Join-Path $stagingDir $fileName
     Invoke-WebRequest -Uri $match.Groups[1].Value -Headers @{ 'user-agent' = $ua } -OutFile $out -UseBasicParsing -TimeoutSec 120
 
     $size = (Get-Item $out).Length
@@ -116,6 +120,10 @@ foreach ($font in $fonts) {
 
   Write-Output ("$($font.Name) 合计 " + [math]::Round($totalBytes / 1KB, 1) + " KB / $index 片")
 }
+
+Get-ChildItem $fontDir -Filter '*.woff2' | Remove-Item -Force
+Copy-Item (Join-Path $stagingDir '*.woff2') $fontDir -Force
+Remove-Item $stagingDir -Recurse -Force -ErrorAction SilentlyContinue
 
 $header = "/* 由 scripts/build-fonts.ps1 自动生成，请勿手改。`n * 覆盖当前站点 $($sorted.Count) 个字符，分片加载（Google Fonts text= 有长度上限）。`n * 新增文案后重新运行该脚本即可。 */`n`n"
 
