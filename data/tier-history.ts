@@ -21,6 +21,22 @@ export const TIER_HISTORY: TierChange[] = [
   // 2026-12-21
   {
     date: '2026-12-21',
+    player: '临江边',
+    position: 'jungle',
+    from: 'renji',
+    to: 'songbaoxianren',
+    note: '送包仙人',
+  },
+  {
+    date: '2026-12-21',
+    player: '临江边',
+    position: 'mid',
+    from: 'renji',
+    to: 'songbaoxianren',
+    note: '送包仙人',
+  },
+  {
+    date: '2026-12-21',
     player: '孤独娱乐',
     position: 'mid',
     from: 'npc',
@@ -221,6 +237,7 @@ export const TIER_HISTORY: TierChange[] = [
 
 /** 档位序号（越大越强），用于判断是升级还是降级 */
 const TIER_ORDER: TierKey[] = [
+  'songbaoxianren',
   'renji',
   'lawanle',
   'npc',

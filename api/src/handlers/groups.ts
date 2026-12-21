@@ -10,6 +10,7 @@ const TIERS = new Set([
   'npc',
   'lawanle',
   'renji',
+  'songbaoxianren',
 ]);
 
 interface ChampionRef {

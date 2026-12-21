@@ -7,7 +7,8 @@ export type TierKey =
   | 'renshangren'
   | 'npc'
   | 'lawanle'
-  | 'renji';
+  | 'renji'
+  | 'songbaoxianren';
 
 export interface Player {
   name: string;
@@ -36,6 +37,7 @@ export const TIER_INFO: Record<TierKey, { label: string; elo: number; color: str
   npc:        { label: 'NPC',    elo: 100, color: 'bg-blue-500', icon: '🤖', rank: '白金' },
   lawanle:    { label: '拉完了', elo:  70, color: 'bg-purple-500', icon: '😭', rank: '黄金' },
   renji:      { label: '人机',   elo:  40, color: 'bg-gray-500', icon: '👾', rank: '黑铁 / 骇人鲸' },
+  songbaoxianren: { label: '送包仙人', elo: 10, color: 'bg-zinc-600', icon: '🧙', rank: '无段位' },
 };
 
 export const POSITION_LABELS: Record<Position, { zh: string; en: string; icon: string }> = {
@@ -83,7 +85,7 @@ export const PLAYERS: Player[] = [
   { name: '佳佳pp',          positions: { top: 'lawanle',   jungle: 'lawanle',    mid: 'npc',         adc: 'npc',         support: 'renshangren' } },
   { name: '你的笑点好低', tags: ['撸撸的超'],     positions: { top: 'dingji', jungle: 'hang',     mid: 'dingji', adc: 'renshangren', support: 'npc' } },
   { name: '状态好能一换一',   positions: { top: 'npc',       jungle: 'npc',         mid: 'npc',         adc: 'hang',        support: 'npc' } },
-  { name: '临江边',   tags: ['送包客服'], positions: { top: 'renji',       jungle: 'renji',       mid: 'renji',         adc: 'renji',      support: 'renji' } },
+  { name: '临江边',   tags: ['送包客服'], positions: { top: 'renji',       jungle: 'songbaoxianren',       mid: 'songbaoxianren',         adc: 'renji',      support: 'renji' } },
   { name: '童话书',   positions: { top: 'npc',       jungle: 'lawanle',         mid: 'renshangren',         adc: 'lawanle',        support: 'dingji' } },
   { name: '青山不解风情',     positions: { top: 'lawanle',   jungle: 'lawanle',    mid: 'renshangren', adc: 'lawanle',    support: 'dingji' } },
   { name: '橙子多多l',       positions: { top: 'renshangren', jungle: 'dingji', mid: 'renshangren', adc: 'npc',    support: 'npc' } },
