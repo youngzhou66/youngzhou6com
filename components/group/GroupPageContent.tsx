@@ -42,6 +42,8 @@ import type {
   Team,
 } from '@/lib/grouping/types';
 import AlgorithmModal from './AlgorithmModal';
+import ArenaBanner from './ArenaBanner';
+import styles from './arena.module.css';
 import AnnouncementModal from './AnnouncementModal';
 import ChampionPoolModal from './ChampionPoolModal';
 import GroupSettings from './GroupSettings';
@@ -53,6 +55,7 @@ import TeamResult from './TeamResult';
 import GroupHistorySection from './GroupHistorySection';
 import { postGroupSession } from '@/lib/grouping/remote';
 import { adminLogin, clearAdminToken, readAdminToken } from '@/lib/grouping/admin';
+import { SHOW_INTERNAL_STATS } from '@/lib/features';
 import GameStatsSection from './GameStatsSection';
 import DiceStatsSection from './DiceStatsSection';
 import TierTable from './TierTable';
@@ -582,26 +585,15 @@ export default function GroupPageContent() {
         <div className="aurora-lines" />
         <div className="aurora-grid" />
       </div>
-      <div className="relative min-h-screen text-gray-100 pt-24 pb-16">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-center mb-8"
-          >
-            <h1 className="text-5xl md:text-6xl font-display text-white mb-4">
-              LOL 智能分组
-            </h1>
-            <p className="mx-auto max-w-2xl text-base md:text-lg leading-relaxed text-gray-400">
-              选择 10 位玩家，系统将根据位置加权 ELO 智能平衡双方实力，并按位置抽取英雄
-            </p>
-          </motion.div>
+      <div className="relative min-h-screen text-gray-100 pb-16">
+        <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+          <ArenaBanner />
 
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 }}
-            className="glass rounded-2xl p-6 mb-6"
+            className={`glass rounded-2xl p-3 sm:p-6 mb-6 ${styles.board}`}
           >
             <PlayerSelector
               allPlayers={allPlayers}
@@ -635,7 +627,7 @@ export default function GroupPageContent() {
               onClearCustomPlayers={clearCustomPlayers}
             />
 
-            <StatsPanel />
+            {SHOW_INTERNAL_STATS && <StatsPanel />}
 
             <GroupSettings
               selectedCount={selected.length}
@@ -692,13 +684,15 @@ export default function GroupPageContent() {
           <DiceStatsSection refreshKey={gameStatsRefresh} />
 
 
-          <div className="mt-6 text-center">
-            <Link
-              href="/stats"
-              className="text-sm text-cyan-300/80 transition-colors hover:text-cyan-200"
-            >
-              📊 查看内战战绩 →
-            </Link>
+          <div className="mt-6 flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
+            {SHOW_INTERNAL_STATS && (
+              <Link
+                href="/stats"
+                className="text-sm text-cyan-300/80 transition-colors hover:text-cyan-200"
+              >
+                📊 查看内战战绩 →
+              </Link>
+            )}
 
             <a
               href="#group-history"

@@ -74,9 +74,8 @@ export default function TeamResult({
           {teams[0].players.length === 5 &&
           teams[1].players.length === 5 ? (
             <>
-              <div className="rounded-xl border border-white/10 bg-white/5 px-4 py-3 text-center text-xs text-gray-400">
-                加权 ELO = 原始 ELO × 位置权重（上单/AD ×0.95、中单/打野
-                ×1.05、辅助 ×1.00），分差按加权 ELO 计算。
+              <div className="rounded-xl border border-[#2a3546] bg-[#151c27] px-4 py-3 text-center text-xs text-gray-400">
+                分组完成 · 位置已分配 · 英雄已抽取
               </div>
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {teams.map((team, teamIndex) => (
@@ -95,8 +94,8 @@ export default function TeamResult({
                 transition={{ delay: 0.5 }}
                 className="text-center"
               >
-                <div className="inline-flex items-center gap-6 glass-strong rounded-full px-8 py-4 tnum">
-                  <div className="flex items-center gap-2">
+                <div className="inline-flex max-w-full items-center gap-3 sm:gap-6 glass-strong rounded-2xl sm:rounded-full px-3 sm:px-8 py-4 tnum">
+                  <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2">
                     <span className="text-blue-400 text-xs">蓝方加权</span>
                     <span className="text-xl font-bold text-white">
                       {formatElo(teams[0].totalWeightedElo)}
@@ -110,7 +109,7 @@ export default function TeamResult({
                       {formatElo(eloDiff)} ({(diffRatio * 100).toFixed(1)}%)
                     </span>
                   </div>
-                  <div className="flex items-center gap-2">
+                  <div className="flex flex-col-reverse sm:flex-row items-center gap-1 sm:gap-2">
                     <span className="text-xl font-bold text-white">
                       {formatElo(teams[1].totalWeightedElo)}
                     </span>

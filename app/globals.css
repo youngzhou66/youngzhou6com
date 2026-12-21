@@ -11,12 +11,67 @@
  *   这里直接用系统字体栈，中文/英文/数字都走同一套渲染。
  * ------------------------------------------------------------- */
 :root {
-  --bg-base: #0b0d12;
-  --line-weak: rgba(255, 255, 255, 0.16);
-  --line-strong: rgba(255, 255, 255, 0.22);
-  --glass-top: rgba(255, 255, 255, 0.10);
-  --glass-bottom: rgba(255, 255, 255, 0.035);
-  --accent: #22d3ee;
+  --bg-base: #0d1117;
+  --line-weak: #273142;
+  --line-strong: #344158;
+  --glass-top: rgba(32, 40, 54, 0.96);
+  --glass-bottom: rgba(22, 28, 39, 0.96);
+  --accent: #35d0b3;
+}
+
+/* Final visual overrides. Keep these after the legacy Hextech rules so the
+   refreshed product palette wins in the cascade. */
+.hex-panel,
+.hex-card {
+  background: #171d27;
+  border: 1px solid #2a3546;
+  border-radius: 12px;
+  color: #e8edf4;
+  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.9);
+}
+
+.hex-panel {
+  background-image: none;
+}
+
+.hex-card:hover {
+  background: #1b2330;
+  border-color: #3b4b63;
+}
+
+.hex-title,
+.font-display {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.hex-title {
+  color: #f3f6fa;
+}
+
+.hex-divider {
+  background: #2a3546;
+}
+
+.hex-tab-active {
+  color: #d9fff5;
+  background: rgba(53, 208, 179, 0.12);
+  border-color: rgba(53, 208, 179, 0.35);
+}
+
+.hex-row:hover {
+  background: rgba(53, 208, 179, 0.06);
+}
+
+button {
+  border-radius: 9px;
+}
+
+input[type='text'],
+input[type='password'],
+select,
+textarea {
+  border-radius: 9px;
 }
 
 * {
@@ -84,18 +139,12 @@ a {
 @layer components {
   /* 主要卡片：半透明 + 模糊 + 顶部 1px 高光，背后有光斑才看得出玻璃感 */
   .glass {
-    background-image: linear-gradient(
-      180deg,
-      var(--glass-top),
-      var(--glass-bottom)
-    );
-    background-color: rgba(18, 20, 30, 0.38);
-    -webkit-backdrop-filter: blur(14px) saturate(135%);
-    backdrop-filter: blur(14px) saturate(135%);
+    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
     border: 1px solid var(--line-weak);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.18),
-      0 18px 40px -24px rgba(0, 0, 0, 0.85);
+    box-shadow: 0 16px 36px -28px rgba(0, 0, 0, 0.9);
+    border-radius: 14px;
   }
 
   /* 弹窗：更厚一层，避免背景内容透过来影响阅读 */
@@ -116,7 +165,7 @@ a {
 
   /* 卡片内部的凹陷容器（输入框、分段控件、列表底） */
   .glass-inset {
-    background-color: rgba(0, 0, 0, 0.28);
+    background-color: #0f141c;
     border: 1px solid var(--line-weak);
     box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
   }
@@ -138,6 +187,67 @@ a {
   }
 }
 
+/* Product UI refresh: calmer surfaces, one accent, stronger hierarchy. */
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+button {
+  border-radius: 9px;
+  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+}
+
+button:active {
+  transform: translateY(1px);
+}
+
+input[type='text'],
+input[type='password'],
+select,
+textarea {
+  border-radius: 9px;
+}
+
+.font-display,
+.hex-title {
+  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  letter-spacing: -0.02em;
+}
+
+.hex-panel,
+.hex-card {
+  background: #171d27;
+  border: 1px solid #2a3546;
+  border-radius: 12px;
+  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.9);
+}
+
+.hex-panel {
+  color: #e8edf4;
+}
+
+.hex-card:hover {
+  border-color: #3b4b63;
+  background: #1b2330;
+}
+
+.hex-title {
+  color: #f3f6fa;
+}
+
+.hex-divider {
+  background: #2a3546;
+}
+
+.hex-tab-active {
+  color: #d9fff5;
+  background: rgba(53, 208, 179, 0.12);
+  border-color: rgba(53, 208, 179, 0.35);
+}
+
 @layer utilities {
   /* 背景氛围：只保留两团极淡的光 + 一层细网格，原来 5 层（光斑×2、orb、网格、斜线）太吵 */
   .aurora-bg {
@@ -146,42 +256,17 @@ a {
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background:
-      radial-gradient(
-        60% 45% at 15% 0%,
-        rgba(34, 211, 238, 0.26) 0%,
-        transparent 70%
-      ),
-      radial-gradient(
-        55% 45% at 85% 5%,
-        rgba(99, 102, 241, 0.24) 0%,
-        transparent 70%
-      ),
-      radial-gradient(
-        70% 50% at 50% 100%,
-        rgba(217, 70, 239, 0.14) 0%,
-        transparent 70%
-      );
+    background: radial-gradient(80% 55% at 50% -10%, rgba(53, 208, 179, 0.11), transparent 70%);
   }
 
   .aurora-bg::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image:
-      linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-    background-size: 64px 64px;
-    -webkit-mask-image: radial-gradient(
-      ellipse at 50% 0%,
-      black 15%,
-      transparent 72%
-    );
-    mask-image: radial-gradient(
-      ellipse at 50% 0%,
-      black 15%,
-      transparent 72%
-    );
+    background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 80px 80px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 58%);
+    mask-image: linear-gradient(to bottom, black, transparent 58%);
   }
 }
 

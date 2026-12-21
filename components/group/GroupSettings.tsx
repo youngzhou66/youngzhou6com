@@ -7,6 +7,7 @@ import {
 } from '@/lib/champions/constants';
 import type { ChampionPoolMode } from '@/lib/champions/types';
 import type { SortMode } from '@/lib/grouping/types';
+import styles from './arena.module.css';
 
 interface GroupSettingsProps {
   selectedCount: number;
@@ -41,16 +42,16 @@ export default function GroupSettings({
 
   return (
     <>
-      <div className="mt-6 pt-5 border-t border-white/10">
+      <div className={`mt-6 pt-5 border-t border-white/10 ${styles.settings}`}>
         <div className="flex flex-wrap items-center gap-3 mb-4">
-          <h3 className="text-lg font-display text-white">
-            ⚙️ 分组与英雄设置
+          <h3 className="text-lg font-semibold text-white">
+            分组与英雄设置
           </h3>
           <span className="text-xs text-gray-500">
-            已出结果时修改设置会立即按新配置重新抽取
+            分组后更改英雄池或数量会自动重抽
           </span>
         </div>
-        <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-4 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3">
           <div className="bg-white/5 border border-white/10 rounded-xl p-4">
             <div className="text-sm font-medium text-gray-300 mb-3">
               🧩 分组模式
@@ -96,6 +97,7 @@ export default function GroupSettings({
             {sortMode === 'balanced' ? (
               <>
                 <input
+                  aria-label="加权 ELO 差值阈值"
                   type="range"
                   min="5"
                   max="60"
@@ -111,11 +113,7 @@ export default function GroupSettings({
                   <span>宽松 60%</span>
                 </div>
                 <p className="text-[11px] text-gray-500 mt-2 leading-relaxed">
-                  阈值只管“队伍总分差”。算法会重试 300 套位置组合，
-                  无位置锁定时几乎总能凑出总分差 ≈ 0 的完美五五开，
-                  所以这个滑杆平时拉大拉小结果一样；
-                  只有位置锁定或同队约束把组合压得凑不出完美平衡时，它才真正生效
-                  ——拉得越紧，越可能返回“当前最优”而不是达标阵容。
+                  只限制两队总分差。锁定位置或指定同队后，若没有达标阵容，会选分差最小的一组。
                 </p>
               </>
             ) : (
@@ -168,6 +166,7 @@ export default function GroupSettings({
               </span>
             </div>
             <input
+              aria-label="每人英雄数"
               type="range"
               min="1"
               max="3"
@@ -199,8 +198,9 @@ export default function GroupSettings({
                 : 'border border-white/10 bg-white/[0.06] text-gray-400 cursor-not-allowed'
             }`}
           >
-            ⚔️ 开始分组
-            {selectedCount === 10 ? '' : `（还需 ${10 - selectedCount} 人）`}
+            开始分组
+            {selectedCount < 10 && `（还需 ${10 - selectedCount} 人）`}
+            {selectedCount > 10 && `（请取消 ${selectedCount - 10} 人）`}
           </button>
         </div>
       </div>

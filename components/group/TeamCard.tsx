@@ -8,6 +8,7 @@ import { formatElo, formatWeight } from '@/lib/grouping/elo';
 import { tagStyleFor } from '@/lib/players/tags';
 import type { Team } from '@/lib/grouping/types';
 import ChampionPickCard from './ChampionPickCard';
+import styles from './arena.module.css';
 
 interface TeamCardProps {
   team: Team;
@@ -22,20 +23,20 @@ export default function TeamCard({
 }: TeamCardProps) {
   return (
     <motion.div
-      initial={{ opacity: 0, x: teamIndex === 0 ? -30 : 30 }}
-      animate={{ opacity: 1, x: 0 }}
+      initial={{ opacity: 0, y: 14 }}
+      animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 + teamIndex * 0.1 }}
-      className={`relative rounded-2xl shadow-2xl overflow-hidden border-2 backdrop-blur-md bg-[#14161f]/45 tnum ${
+      className={`${styles.teamCard} relative rounded-2xl overflow-hidden tnum ${
         teamIndex === 0 ? 'border-blue-500/40' : 'border-red-500/40'
       }`}
     >
       <div
-        className={`absolute inset-0 bg-gradient-to-br ${team.color} opacity-25`}
+        className={`absolute inset-0 bg-gradient-to-br ${team.color} opacity-15`}
       />
-      <div className={`relative p-5`}>
+      <div className="relative p-3 sm:p-5">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 rounded-full bg-white/20 flex items-center justify-center text-xl backdrop-blur-sm">
+            <div className={`${styles.teamIcon} w-10 h-10 rounded-xl flex items-center justify-center text-xl`}>
               {teamIndex === 0 ? '🛡️' : '⚔️'}
             </div>
             <div>
@@ -47,7 +48,7 @@ export default function TeamCard({
               </div>
             </div>
           </div>
-          <div className="text-right bg-white/15 backdrop-blur-sm rounded-xl px-4 py-2">
+          <div className={styles.teamScore}>
             <div className="text-white/70 text-xs tracking-wide">
               队伍加权总分
             </div>
@@ -61,7 +62,7 @@ export default function TeamCard({
         </div>
       </div>
 
-      <div className="relative p-4 space-y-2 bg-black/20">
+      <div className="relative p-2 sm:p-4 space-y-2 bg-black/20">
         {POSITIONS.map((position) => {
           const groupedPlayer = team.players.find(
             (player) => player.position === position
@@ -76,7 +77,7 @@ export default function TeamCard({
           return (
             <div
               key={position}
-              className="flex items-center gap-3 p-3 rounded-xl bg-white/[0.035] hover:bg-white/[0.07] border border-white/10 transition-colors"
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 p-2 sm:gap-3 sm:p-3 rounded-xl bg-white/[0.035] hover:bg-white/[0.07] border border-white/10 transition-colors"
             >
               <div
                 className={`w-9 h-9 rounded-lg ${tier.color} flex items-center justify-center text-lg flex-shrink-0`}
@@ -91,7 +92,7 @@ export default function TeamCard({
                   <span className="text-gray-600">·</span>
                   <span>{tier.label}</span>
                 </div>
-                <div className="font-semibold text-white text-sm truncate">
+                <div className="font-semibold text-white text-sm break-words">
                   {groupedPlayer.player.name}
                 </div>
                 {tags.length > 0 && (
@@ -105,21 +106,6 @@ export default function TeamCard({
                       >
                         {tag}
                       </span>
-                    ))}
-                  </div>
-                )}
-                {champions && champions.length > 0 && (
-                  <div
-                    className={`mt-2 grid gap-1.5 ${
-                      champions.length >= 3 ? 'grid-cols-3' : champions.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
-                    }`}
-                  >
-                    {champions.map((champion) => (
-                      <ChampionPickCard
-                        key={champion.key}
-                        champion={champion}
-                        compact={champions.length >= 3}
-                      />
                     ))}
                   </div>
                 )}
@@ -138,6 +124,21 @@ export default function TeamCard({
                   {formatWeight(groupedPlayer.weight)}）
                 </div>
               </div>
+              {champions && champions.length > 0 && (
+                <div
+                  className={`col-span-full grid gap-1.5 ${
+                    champions.length >= 3 ? 'grid-cols-3' : champions.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
+                  }`}
+                >
+                  {champions.map((champion) => (
+                    <ChampionPickCard
+                      key={champion.key}
+                      champion={champion}
+                      compact={champions.length >= 3}
+                    />
+                  ))}
+                </div>
+              )}
             </div>
           );
         })}

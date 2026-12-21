@@ -18,6 +18,22 @@ export interface TierChange {
 }
 
 export const TIER_HISTORY: TierChange[] = [
+  // 2026-12-21
+  {
+    date: '2026-12-21',
+    player: '孤独娱乐',
+    position: 'mid',
+    from: 'npc',
+    to: 'lawanle',
+  },
+  {
+    date: '2026-12-21',
+    player: '待到山花烂漫时',
+    position: 'adc',
+    from: 'renshangren',
+    to: 'npc',
+  },
+
   // v2.3 · 2026-12-08
   {
     date: '2026-12-08',
