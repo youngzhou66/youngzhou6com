@@ -9,14 +9,20 @@ export default function ArenaBanner() {
         <span className={styles.brand}>Youngzhou6</span>
         <a href="#group-history">分组历史</a>
         {SHOW_INTERNAL_STATS && (
-          <a href="/stats" target="_blank" rel="noopener">内战战绩</a>
+          <a href="/stats" target="_blank" rel="noopener">
+            内战战绩
+          </a>
         )}
-        <a href="/tools/" target="_blank" rel="noopener">工具箱 ↗</a>
+        <a href="/tools/" target="_blank" rel="noopener">
+          工具箱 ↗
+        </a>
       </nav>
       <header className={styles.banner}>
-        <div className={styles.patch}>5 V 5 <span /> PATCH {CHAMPIONS_DATA.patch}</div>
+        <div className={styles.patch}>
+          5V5 <span /> PATCH {CHAMPIONS_DATA.patch}
+        </div>
         <h1>LOL 智能分组</h1>
-        <p>选出 10 位玩家，按位置平衡两队实力，自动抽取英雄。</p>
+        <p>选出 10 位玩家，按位置平衡两队实力，自动抽取不重复英雄。</p>
       </header>
     </>
   );

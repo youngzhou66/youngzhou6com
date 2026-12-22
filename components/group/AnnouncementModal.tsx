@@ -1,6 +1,7 @@
 'use client';
 
 import { AnimatePresence, motion } from 'framer-motion';
+import { XIcon } from '@/components/ui/Icons';
 
 interface AnnouncementModalProps {
   isOpen: boolean;
@@ -29,22 +30,74 @@ export default function AnnouncementModal({
             className="glass-strong rounded-2xl p-6 max-w-xl w-full max-h-[85vh] overflow-y-auto"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 mb-4">
+            <div className="mb-4 flex items-start justify-between gap-4 border-b border-slate-400/15 pb-3">
               <div>
-                <h3 className="text-2xl font-display text-white">📢 版本公告</h3>
-                <p className="text-xs text-gray-500 mt-1">
-                  当前版本 v2.3.0 · 2026-12-08
+                <h3 className="font-display text-xl text-slate-100">版本公告</h3>
+                <p className="mt-1 text-xs text-slate-400">
+                  当前版本 v2.4.0 · 2026-12-22
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="text-gray-400 hover:text-white text-xl flex-shrink-0"
+                aria-label="关闭公告"
+                className="flex-shrink-0 rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
               >
-                ✕
+                <XIcon size={18} />
               </button>
             </div>
 
             <div className="space-y-3">
+              <div className="rounded-xl border border-teal-400/35 bg-teal-400/[0.06] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-teal-200">
+                    v2.4.0 · 2026-12-22
+                  </span>
+                  <span className="rounded-full border border-teal-400/35 bg-teal-400/15 px-2 py-0.5 text-[10px] font-medium text-teal-200">
+                    新版本喵
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-300">
+                  叮咚～小站悄悄洗了个澡，顺便换了个新班底继续陪大家开黑喵！
+                </p>
+
+                <div className="mt-3 text-xs font-semibold text-teal-200">
+                  颜值大翻新
+                </div>
+                <ul className="mt-1.5 list-inside list-disc space-y-1 text-sm text-slate-300">
+                  <li>
+                    <span className="text-white">告别“三套衣服叠穿”</span>
+                    ：把之前打架的几代样式彻底理顺，现在全站统一冷静暗色 + 青色主调啦
+                  </li>
+                  <li>
+                    <span className="text-white">档位色不再跟红蓝队撞衫</span>
+                    ：换成 <span className="text-amber-200">S+ ~ F</span> 金 / 翠 / 灰阶梯色，蓝方队伍卡里终于不炸出一堆大红块咯
+                  </li>
+                  <li>
+                    <span className="text-white">图标与文字更顺眼</span>
+                    ：杂乱 emoji 换成统一的极简 SVG 小图标，偏暗的小字也提亮了，眯着眼也能看清
+                  </li>
+                  <li>
+                    <span className="text-white">一眼看懂局势</span>
+                    ：结果区新增蓝红胜算对比条、精简多余说明；档次对照表也改成 8 档齐刷刷一排
+                  </li>
+                </ul>
+
+                <div className="mt-3 text-xs font-semibold text-teal-200">
+                  幕后换班啦
+                </div>
+                <ul className="mt-1.5 list-inside list-disc space-y-1 text-sm text-slate-300">
+                  <li>
+                    小站的主要“打工喵”从{' '}
+                    <span className="text-slate-100">DeepSeek Harness（DeepSeek Flash）</span>{' '}
+                    交接给{' '}
+                    <span className="text-teal-200">
+                      Google Antigravity（Gemini Helium）
+                    </span>
+                    ，以后继续一起打磨界面、陪大家快乐内战喵～
+                  </li>
+                </ul>
+              </div>
               <div className="rounded-xl border border-sky-500/30 bg-sky-500/5 p-4">
                 <div className="text-sm font-bold text-sky-300">
                   🎉 v2.3 · 2026-12-08

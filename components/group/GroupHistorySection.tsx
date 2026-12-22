@@ -13,24 +13,14 @@ import {
   type DiceSession,
 } from '@/lib/grouping/remote';
 import { settleSession } from '@/lib/grouping/admin';
+import { POSITION_META } from '@/lib/ui/theme';
+import {
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  HistoryIcon,
+} from '@/components/ui/Icons';
 
 const PAGE_SIZE = 5;
-
-const POSITION_LABEL: Record<Position, string> = {
-  top: '上',
-  jungle: '野',
-  mid: '中',
-  adc: 'AD',
-  support: '辅',
-};
-
-const POSITION_COLOR: Record<Position, string> = {
-  top: '#CD6D37',
-  jungle: '#0AC8B9',
-  mid: '#9B7DCC',
-  adc: '#E84057',
-  support: '#00BFFF',
-};
 
 const POSITIONS: Position[] = ['top', 'jungle', 'mid', 'adc', 'support'];
 
@@ -62,26 +52,26 @@ function percent(part: number, total: number): string {
 
 /** 一个人的分组结果：位置 + 名字 + 英雄 */
 function PlayerCell({ entry }: { entry: DiceEntry }) {
-  const color = POSITION_COLOR[entry.position];
+  const meta = POSITION_META[entry.position];
 
   return (
-    <div className="flex min-w-[104px] max-w-[168px] flex-1 flex-col gap-0.5 rounded-md border border-white/[0.08] bg-white/[0.03] px-1.5 py-1">
-      <div className="flex items-center gap-1">
+    <div className="flex min-w-[108px] max-w-[172px] flex-1 flex-col gap-0.5 rounded-lg border border-slate-400/10 bg-[#0b111b]/65 px-2 py-1.5">
+      <div className="flex items-center gap-1.5">
         <span
-          className="shrink-0 rounded-sm px-1 text-[10px] leading-4"
-          style={{ color, background: `${color}1f` }}
+          className="shrink-0 rounded px-1 text-[10px] font-semibold leading-4"
+          style={{ color: meta.color, backgroundColor: meta.bg }}
         >
-          {POSITION_LABEL[entry.position]}
+          {meta.short}
         </span>
-        <span className="truncate text-[11px] font-medium text-gray-200" title={entry.name}>
+        <span className="truncate text-xs font-medium text-slate-100" title={entry.name}>
           {entry.name}
         </span>
       </div>
-      <div className="text-[10px] leading-snug text-gray-500">
+      <div className="text-[11px] leading-snug text-slate-400">
         {entry.champions.length > 0 ? (
           entry.champions.map((champion) => champion.name).join(' / ')
         ) : (
-          <span className="text-gray-600">无英雄记录</span>
+          <span className="text-slate-500">无英雄记录</span>
         )}
       </div>
     </div>
@@ -176,19 +166,19 @@ export default function GroupHistorySection({
   if (!diceApiConfigured) return null;
 
   return (
-    <section
-      id="group-history"
-      className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5"
-    >
+    <section id="group-history" className="section-panel mt-6 p-5 sm:p-6">
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display text-xl text-white">📜 分组历史</h2>
-          <p className="mt-1 text-xs text-gray-500">
+          <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
+            <HistoryIcon size={17} className="text-teal-300" />
+            分组历史
+          </h2>
+          <p className="mt-1 text-xs text-slate-400">
             默认只看已结算的对局；管理员登录后可以直接在每行结算输赢
           </p>
         </div>
 
-        <div className="flex gap-1">
+        <div className="glass-inset flex gap-1 rounded-lg p-1">
           {(['settled', 'pending', 'all'] as Filter[]).map((item) => (
             <button
               key={item}
@@ -196,10 +186,10 @@ export default function GroupHistorySection({
                 setFilter(item);
                 setPage(0);
               }}
-              className={`rounded-lg px-2.5 py-1 text-[11px] transition-colors ${
+              className={`rounded-md px-2.5 py-1 text-xs transition-colors ${
                 filter === item
-                  ? 'bg-cyan-400/20 text-cyan-200'
-                  : 'text-gray-500 hover:text-gray-300'
+                  ? 'bg-teal-400/20 font-medium text-teal-200 ring-1 ring-inset ring-teal-400/35'
+                  : 'text-slate-400 hover:text-slate-200'
               }`}
             >
               {FILTER_LABEL[item]}
@@ -209,11 +199,11 @@ export default function GroupHistorySection({
       </header>
 
       {loading && sessions.length === 0 ? (
-        <p className="py-8 text-center text-xs text-gray-500">正在读取…</p>
+        <p className="py-8 text-center text-xs text-slate-400">正在读取…</p>
       ) : error ? (
         <p className="py-8 text-center text-xs text-rose-300">{error}</p>
       ) : total === 0 ? (
-        <p className="py-8 text-center text-xs text-gray-500">
+        <p className="py-8 text-center text-xs text-slate-400">
           {filter === 'settled'
             ? '还没有已结算的对局。管理员登录后，在「待结算」里给抽签记录结果。'
             : '还没有记录。'}
@@ -221,32 +211,34 @@ export default function GroupHistorySection({
       ) : (
         <>
           <div>
-            <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="font-display text-base text-gray-200">最近分组</h3>
+            <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+              <h3 className="text-sm font-semibold text-slate-200">最近分组</h3>
               {total > PAGE_SIZE && (
-                <div className="tnum flex items-center gap-1 text-[11px]">
+                <div className="tnum flex items-center gap-1.5 text-xs">
                   <button
                     onClick={() => setPage(Math.max(0, safePage - 1))}
                     disabled={safePage === 0}
-                    className="rounded border border-white/15 px-2 py-1 text-gray-300 transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex items-center gap-0.5 rounded-lg border border-slate-400/20 bg-[#161f2e] px-2.5 py-1 text-slate-200 transition-colors hover:border-teal-400/40 disabled:cursor-not-allowed disabled:opacity-35"
                   >
-                    ‹ 上一页
+                    <ChevronLeftIcon size={13} />
+                    上一页
                   </button>
-                  <span className="px-2 text-gray-400">
+                  <span className="px-2 text-slate-400">
                     {safePage + 1} / {totalPages}
                   </span>
                   <button
                     onClick={() => setPage(Math.min(totalPages - 1, safePage + 1))}
                     disabled={safePage >= totalPages - 1}
-                    className="rounded border border-white/15 px-2 py-1 text-gray-300 transition-colors hover:border-white/30 disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex items-center gap-0.5 rounded-lg border border-slate-400/20 bg-[#161f2e] px-2.5 py-1 text-slate-200 transition-colors hover:border-teal-400/40 disabled:cursor-not-allowed disabled:opacity-35"
                   >
-                    下一页 ›
+                    下一页
+                    <ChevronRightIcon size={13} />
                   </button>
                 </div>
               )}
             </div>
 
-            <div className="space-y-2">
+            <div className="space-y-2.5">
               {sessions.map((session) => {
                 const settled = session.result === 'blue' || session.result === 'red';
                 const busy = pendingId === session.id;
@@ -254,52 +246,52 @@ export default function GroupHistorySection({
                 return (
                   <div
                     key={session.id}
-                    className="rounded-xl border border-white/[0.08] bg-white/[0.02] p-2.5"
+                    className="rounded-xl border border-slate-400/10 bg-[#161f2e]/75 p-3"
                   >
-                    <div className="mb-1.5 flex flex-wrap items-center justify-between gap-2">
-                      <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="tnum text-[11px] text-gray-400">
+                    <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="tnum text-xs text-slate-300">
                           {formatTime(session.createdAt)}
                         </span>
                         <span
-                          className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                          className={`rounded-md border px-1.5 py-0.5 text-[11px] font-medium ${
                             session.mode === 'balanced'
-                              ? 'border-cyan-400/40 text-cyan-300'
-                              : 'border-violet-400/40 text-violet-300'
+                              ? 'border-teal-400/35 bg-teal-400/10 text-teal-200'
+                              : 'border-indigo-300/35 bg-indigo-400/10 text-indigo-200'
                           }`}
                         >
                           {session.mode === 'balanced' ? '平衡' : '随机'}
                         </span>
                         {session.isReroll && (
-                          <span className="rounded border border-amber-400/40 bg-amber-400/10 px-1 py-0.5 text-[10px] text-amber-300">
+                          <span className="rounded-md border border-amber-400/35 bg-amber-400/10 px-1.5 py-0.5 text-[11px] text-amber-200">
                             重抽
                           </span>
                         )}
                         {settled && (
                           <span
-                            className={`rounded border px-1.5 py-0.5 text-[10px] ${
+                            className={`rounded-md border px-1.5 py-0.5 text-[11px] font-medium ${
                               session.result === 'blue'
-                                ? 'border-sky-400/40 bg-sky-400/10 text-sky-300'
-                                : 'border-rose-400/40 bg-rose-400/10 text-rose-300'
+                                ? 'border-[#4f8cff]/45 bg-[#4f8cff]/15 text-[#9bc0ff]'
+                                : 'border-[#f06575]/45 bg-[#f06575]/15 text-[#f7a0aa]'
                             }`}
                           >
                             {session.result === 'blue' ? '蓝队胜' : '红队胜'}
                           </span>
                         )}
-                        <span className="tnum text-[10px] text-gray-600">
+                        <span className="tnum text-[11px] text-slate-400">
                           分差 {session.diff.toFixed(1)}
                         </span>
                       </div>
 
                       {isAdmin && (
-                        <div className="flex items-center gap-1">
+                        <div className="flex items-center gap-1.5">
                           <button
                             onClick={() => handleSettle(session.id, 'blue')}
                             disabled={busy}
-                            className={`rounded border px-2 py-0.5 text-[10px] transition-colors disabled:opacity-40 ${
+                            className={`rounded-md border px-2 py-0.5 text-[11px] transition-colors disabled:opacity-40 ${
                               session.result === 'blue'
-                                ? 'border-sky-400/60 bg-sky-400/20 text-sky-200'
-                                : 'border-white/15 text-gray-300 hover:border-sky-400/40 hover:text-sky-300'
+                                ? 'border-[#4f8cff]/60 bg-[#4f8cff]/22 text-[#cfe0ff]'
+                                : 'border-slate-400/20 text-slate-300 hover:border-[#4f8cff]/45 hover:text-[#9bc0ff]'
                             }`}
                           >
                             蓝胜
@@ -307,10 +299,10 @@ export default function GroupHistorySection({
                           <button
                             onClick={() => handleSettle(session.id, 'red')}
                             disabled={busy}
-                            className={`rounded border px-2 py-0.5 text-[10px] transition-colors disabled:opacity-40 ${
+                            className={`rounded-md border px-2 py-0.5 text-[11px] transition-colors disabled:opacity-40 ${
                               session.result === 'red'
-                                ? 'border-rose-400/60 bg-rose-400/20 text-rose-200'
-                                : 'border-white/15 text-gray-300 hover:border-rose-400/40 hover:text-rose-300'
+                                ? 'border-[#f06575]/60 bg-[#f06575]/22 text-[#ffd0d6]'
+                                : 'border-slate-400/20 text-slate-300 hover:border-[#f06575]/45 hover:text-[#f7a0aa]'
                             }`}
                           >
                             红胜
@@ -319,7 +311,7 @@ export default function GroupHistorySection({
                             <button
                               onClick={() => handleSettle(session.id, null)}
                               disabled={busy}
-                              className="rounded border border-white/15 px-2 py-0.5 text-[10px] text-gray-500 transition-colors hover:border-white/30 hover:text-gray-300 disabled:opacity-40"
+                              className="rounded-md border border-slate-400/20 px-2 py-0.5 text-[11px] text-slate-400 transition-colors hover:border-slate-400/40 hover:text-slate-200 disabled:opacity-40"
                             >
                               取消
                             </button>
@@ -330,25 +322,25 @@ export default function GroupHistorySection({
 
                     <div className="grid gap-2 sm:grid-cols-2">
                       <div
-                        className={`rounded-lg p-1.5 transition-colors ${
+                        className={`rounded-xl p-2 transition-colors ${
                           session.result === 'blue'
-                            ? 'border-2 border-sky-400/60 bg-sky-400/[0.08] shadow-[0_0_0_1px_rgba(56,189,248,0.15)]'
+                            ? 'border border-[#4f8cff]/55 bg-[#4f8cff]/[0.08]'
                             : session.result === 'red'
-                              ? 'border border-white/5 opacity-55'
-                              : 'border border-white/[0.07] bg-white/[0.02]'
+                              ? 'border border-slate-400/10 bg-[#0b111b]/40 opacity-65'
+                              : 'border border-slate-400/10 bg-[#0b111b]/40'
                         }`}
                       >
-                        <div className="mb-1 flex items-center gap-1.5 px-0.5">
+                        <div className="mb-1.5 flex items-center gap-2 px-0.5">
                           <span
-                            className={`text-[10px] font-bold ${
-                              session.result === 'blue' ? 'text-sky-300' : 'text-gray-500'
+                            className={`text-xs font-semibold ${
+                              session.result === 'blue' ? 'text-[#9bc0ff]' : 'text-slate-400'
                             }`}
                           >
                             蓝队
                           </span>
                           {session.result === 'blue' && (
-                            <span className="rounded bg-sky-400/25 px-1.5 py-0.5 text-[10px] font-bold text-sky-100">
-                              🏆 胜
+                            <span className="rounded bg-[#4f8cff]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#d8e6ff]">
+                              胜
                             </span>
                           )}
                         </div>
@@ -356,25 +348,25 @@ export default function GroupHistorySection({
                       </div>
 
                       <div
-                        className={`rounded-lg p-1.5 transition-colors ${
+                        className={`rounded-xl p-2 transition-colors ${
                           session.result === 'red'
-                            ? 'border-2 border-rose-400/60 bg-rose-400/[0.08] shadow-[0_0_0_1px_rgba(251,113,133,0.15)]'
+                            ? 'border border-[#f06575]/55 bg-[#f06575]/[0.08]'
                             : session.result === 'blue'
-                              ? 'border border-white/5 opacity-55'
-                              : 'border border-white/[0.07] bg-white/[0.02]'
+                              ? 'border border-slate-400/10 bg-[#0b111b]/40 opacity-65'
+                              : 'border border-slate-400/10 bg-[#0b111b]/40'
                         }`}
                       >
-                        <div className="mb-1 flex items-center gap-1.5 px-0.5">
+                        <div className="mb-1.5 flex items-center gap-2 px-0.5">
                           <span
-                            className={`text-[10px] font-bold ${
-                              session.result === 'red' ? 'text-rose-300' : 'text-gray-500'
+                            className={`text-xs font-semibold ${
+                              session.result === 'red' ? 'text-[#f7a0aa]' : 'text-slate-400'
                             }`}
                           >
                             红队
                           </span>
                           {session.result === 'red' && (
-                            <span className="rounded bg-rose-400/25 px-1.5 py-0.5 text-[10px] font-bold text-rose-100">
-                              🏆 胜
+                            <span className="rounded bg-[#f06575]/25 px-1.5 py-0.5 text-[10px] font-bold text-[#ffe0e4]">
+                              胜
                             </span>
                           )}
                         </div>
@@ -386,7 +378,7 @@ export default function GroupHistorySection({
               })}
             </div>
 
-            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-gray-500">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
               <span className="tnum">
                 {FILTER_LABEL[filter]} · 共 {total} 场
               </span>
@@ -397,8 +389,6 @@ export default function GroupHistorySection({
               )}
             </div>
           </div>
-
-          
         </>
       )}
     </section>

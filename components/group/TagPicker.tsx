@@ -10,6 +10,7 @@ import {
   tagStyleFor,
   toggleTag,
 } from '@/lib/players/tags';
+import { XIcon } from '@/components/ui/Icons';
 
 interface TagPickerProps {
   value: string[];
@@ -48,8 +49,8 @@ export default function TagPicker({ value, onChange }: TagPickerProps) {
   return (
     <div>
       <div className="mb-2 flex flex-wrap items-center gap-2">
-        <span className="text-xs text-gray-400">标签（可选）</span>
-        <span className="text-[10px] text-gray-500">
+        <span className="text-xs font-medium text-slate-300">标签（可选）</span>
+        <span className="text-[11px] text-slate-400">
           最多 {MAX_TAGS_PER_PLAYER} 个 · 只做识别用，不影响分组算法
         </span>
       </div>
@@ -68,8 +69,8 @@ export default function TagPicker({ value, onChange }: TagPickerProps) {
               }}
               className={`rounded-full border px-2.5 py-1 text-xs transition-all ${
                 active
-                  ? `${tagStyleFor(preset.label)} font-bold`
-                  : 'border-white/10 bg-white/5 text-gray-400 hover:bg-white/10 hover:text-gray-200'
+                  ? `${tagStyleFor(preset.label)} font-semibold`
+                  : 'border-slate-400/15 bg-[#0b111b] text-slate-400 hover:border-slate-400/30 hover:text-slate-200'
               }`}
             >
               {active ? '✓ ' : ''}
@@ -79,7 +80,7 @@ export default function TagPicker({ value, onChange }: TagPickerProps) {
         })}
       </div>
 
-      <div className="mt-2 flex gap-2">
+      <div className="mt-2.5 flex gap-2">
         <input
           type="text"
           value={customInput}
@@ -95,38 +96,39 @@ export default function TagPicker({ value, onChange }: TagPickerProps) {
           }}
           maxLength={MAX_TAG_LENGTH}
           placeholder="自定义标签，回车添加"
-          className="min-w-0 flex-1 rounded-lg border border-white/10 bg-black/30 px-3 py-1.5 text-xs text-gray-100 focus:border-cyan-500/50 focus:outline-none"
+          className="glass-inset min-w-0 flex-1 px-3 py-1.5 text-xs text-slate-100 placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
         />
         <button
           type="button"
           onClick={handleAddCustom}
           disabled={!customInput.trim()}
-          className={`rounded-lg px-3 py-1.5 text-xs font-medium text-white transition-all ${
+          className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition-all ${
             customInput.trim()
-              ? 'bg-cyan-500 hover:bg-cyan-400'
-              : 'cursor-not-allowed bg-gray-600'
+              ? 'bg-[#35d0b3] text-[#06211d] hover:bg-[#5eead4]'
+              : 'cursor-not-allowed border border-slate-500/20 bg-slate-800/60 text-slate-400'
           }`}
         >
           添加
         </button>
       </div>
 
-      {hint && <p className="mt-1.5 text-xs text-amber-400">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs text-amber-300">{hint}</p>}
 
       {value.length > 0 && (
-        <div className="mt-2 flex flex-wrap items-center gap-1.5">
-          <span className="text-[10px] text-gray-500">已选：</span>
+        <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
+          <span className="text-[11px] text-slate-400">已选：</span>
           {value.map((tag) => (
             <button
               key={tag}
               type="button"
               onClick={() => onChange(removeTag(value, tag))}
               title="点击移除"
-              className={`rounded-full border px-2 py-0.5 text-[11px] transition-opacity hover:opacity-70 ${tagStyleFor(
+              className={`inline-flex items-center gap-1 rounded-full border px-2 py-0.5 text-[11px] transition-opacity hover:opacity-80 ${tagStyleFor(
                 tag
               )}`}
             >
-              {tag} ✕
+              {tag}
+              <XIcon size={11} />
             </button>
           ))}
         </div>

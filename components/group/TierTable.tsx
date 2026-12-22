@@ -1,41 +1,88 @@
 'use client';
 
 import { motion } from 'framer-motion';
-import { TIER_INFO } from '@/data/players';
+import { TIER_INFO, type TierKey } from '@/data/players';
+import { TIER_STYLE } from '@/lib/ui/theme';
+
+const MAX_ELO = Math.max(...Object.values(TIER_INFO).map((item) => item.elo));
 
 export default function TierTable() {
+  const entries = Object.entries(TIER_INFO) as [
+    TierKey,
+    (typeof TIER_INFO)[TierKey]
+  ][];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ delay: 0.3 }}
-      className="mt-8 glass rounded-2xl p-6"
+      transition={{ delay: 0.2 }}
+      className="section-panel mt-6 p-5 sm:p-6"
     >
-      <h3 className="text-2xl font-display text-white mb-4">档次对照表</h3>
-      <p className="text-xs text-gray-500 mb-4">
-        分组按位置权重计算 ELO：上单 / AD ×0.95，中单 / 打野
-        ×1.05，辅助 ×1.00。
-      </p>
-      <div className="tnum grid grid-cols-2 sm:grid-cols-4 md:grid-cols-7 gap-3">
-        {Object.entries(TIER_INFO).map(([key, info]) => (
-          <div
-            key={key}
-            className="flex flex-col items-center p-3 bg-white/[0.035] rounded-lg border border-white/10"
-          >
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <h3 className="font-display text-lg text-slate-100">档次对照表</h3>
+        <p className="text-xs text-slate-400">
+          位置权重：上单 / AD ×0.95 · 中单 / 打野 ×1.05 · 辅助 ×1.00
+        </p>
+      </div>
+
+      <div className="tnum grid grid-cols-2 gap-2.5 sm:grid-cols-4 lg:grid-cols-8">
+        {entries.map(([key, info]) => {
+          const style = TIER_STYLE[key];
+          const isUnranked = key === 'songbaoxianren';
+          const barPct = Math.max(6, Math.round((info.elo / MAX_ELO) * 100));
+
+          return (
             <div
-              className={`w-10 h-10 rounded-full ${info.color} mb-2 flex items-center justify-center text-lg`}
+              key={key}
+              className="group relative flex flex-col items-center overflow-hidden rounded-xl border bg-[#141d2b]/90 px-2.5 pb-3 pt-3.5 text-center transition-all duration-200 hover:-translate-y-0.5"
+              style={{ borderColor: style.cardBorder }}
             >
-              {info.icon}
+              {/* 顶部柔光晕 */}
+              <div
+                className="pointer-events-none absolute inset-x-0 top-0 h-20 opacity-75 transition-opacity duration-200 group-hover:opacity-100"
+                style={{
+                  background: `radial-gradient(70% 100% at 50% 0%, ${style.glow}, transparent 75%)`,
+                }}
+              />
+
+              {/* LOL 段位徽章 */}
+              <div className="relative mb-2 flex h-14 w-full items-center justify-center">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img
+                  src={style.emblem}
+                  alt={style.emblemAlt}
+                  loading="lazy"
+                  className={`object-contain transition-transform duration-200 group-hover:scale-110 ${
+                    isUnranked ? 'h-9 w-9 opacity-75' : 'h-14 w-[72px]'
+                  }`}
+                />
+              </div>
+
+              <div className="relative text-sm font-semibold text-slate-100">
+                {info.label}
+              </div>
+              <div className="relative mt-0.5 text-xs text-slate-300">
+                {info.elo} <span className="text-[11px] text-slate-400">ELO</span>
+              </div>
+
+              {/* 实力阶梯能量条 */}
+              <div className="relative mt-2.5 h-1 w-full overflow-hidden rounded-full bg-slate-800/90">
+                <div
+                  className="h-full rounded-full"
+                  style={{
+                    width: `${barPct}%`,
+                    background: style.barColor,
+                  }}
+                />
+              </div>
+
+              <div className="relative mt-2.5 rounded-md border border-slate-400/15 bg-[#0b111b]/80 px-2 py-0.5 text-[11px] text-slate-300">
+                {info.rank}
+              </div>
             </div>
-            <div className="text-sm font-medium text-gray-200">
-              {info.label}
-            </div>
-            <div className="text-xs text-gray-500">{info.elo} ELO</div>
-            <div className="mt-1 text-[11px] text-cyan-400/80 bg-cyan-500/10 px-2 py-0.5 rounded">
-              {info.rank}
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </motion.div>
   );

@@ -7,6 +7,8 @@ import { CHAMPION_POOL_OPTIONS } from '@/lib/champions/constants';
 import { championPoolFor } from '@/lib/champions/pool';
 import type { ChampionPoolMode } from '@/lib/champions/types';
 import { POSITIONS } from '@/lib/grouping/constants';
+import { POSITION_META } from '@/lib/ui/theme';
+import { LayersIcon, PositionIcon, XIcon } from '@/components/ui/Icons';
 
 interface ChampionPoolModalProps {
   isOpen: boolean;
@@ -34,68 +36,74 @@ export default function ChampionPoolModal({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
           onClick={onClose}
         >
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 20 }}
+            initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
-            exit={{ opacity: 0, scale: 0.9, y: 20 }}
-            className="glass-strong rounded-2xl p-6 max-w-4xl w-full max-h-[85vh] overflow-y-auto"
+            exit={{ opacity: 0, scale: 0.94, y: 16 }}
+            className="glass-strong max-h-[85vh] w-full max-w-4xl overflow-y-auto rounded-2xl p-6"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="flex items-start justify-between gap-4 mb-1">
+            <div className="mb-1 flex items-start justify-between gap-4">
               <div>
-                <h3 className="text-2xl font-display text-white">
-                  🗂️ 当前英雄池
+                <h3 className="font-display flex items-center gap-2 text-xl text-slate-100">
+                  <LayersIcon size={18} className="text-teal-300" />
+                  当前英雄池
                 </h3>
-                <p className="text-xs text-gray-500 mt-1">
+                <p className="mt-1 text-xs text-slate-400">
                   {selectedPoolOption?.label} · 共 {championCount} 名英雄 · Patch{' '}
                   {CHAMPIONS_DATA.patch}
                 </p>
               </div>
               <button
                 onClick={onClose}
-                className="text-gray-400 hover:text-white text-xl flex-shrink-0"
+                aria-label="关闭弹窗"
+                className="rounded-lg p-1.5 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
               >
-                ✕
+                <XIcon size={18} />
               </button>
             </div>
-            <p className="text-[11px] text-gray-500 mb-5">
+            <p className="mb-5 text-xs text-slate-400">
               按位置显示当前可选英雄，抽取时会从对应位置的池子中随机选择
             </p>
 
             <div className="space-y-5">
               {POSITIONS.map((position) => {
                 const list = championPoolFor(position, championPoolMode);
+                const meta = POSITION_META[position];
 
                 return (
                   <div key={position}>
-                    <div className="flex items-center gap-2 mb-2">
-                      <span className="text-sm font-bold text-white">
-                        {POSITION_LABELS[position].icon}{' '}
+                    <div className="mb-2.5 flex items-center gap-2">
+                      <span
+                        className="flex items-center gap-1.5 text-sm font-semibold"
+                        style={{ color: meta.color }}
+                      >
+                        <PositionIcon position={position} size={15} />
                         {POSITION_LABELS[position].zh}
                       </span>
-                      <span className="text-xs text-gray-500">
-                        ({list.length})
+                      <span className="tnum text-xs text-slate-400">
+                        {list.length}
                       </span>
-                      <div className="flex-1 h-px bg-white/10" />
+                      <div className="h-px flex-1 bg-slate-400/15" />
                     </div>
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10 gap-2">
+                    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-10">
                       {list.map((champion) => (
                         <div
                           key={champion.key}
                           title={champion.name}
-                          className="flex flex-col items-center gap-1 bg-white/5 border border-white/5 rounded-lg p-2 hover:bg-white/10 transition-colors"
+                          className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-400/10 bg-[#0b111b]/60 p-2 transition-colors hover:border-teal-400/30 hover:bg-[#161f2e]"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img
                             src={champion.imageUrl}
                             alt={champion.name}
                             loading="lazy"
-                            className="w-10 h-10 rounded-full object-cover"
+                            className="h-10 w-10 rounded-full border border-slate-400/15 object-cover"
                           />
-                          <span className="text-[11px] text-gray-300 max-w-full truncate">
+                          <span className="max-w-full truncate text-[11px] text-slate-300">
                             {champion.name}
                           </span>
                         </div>

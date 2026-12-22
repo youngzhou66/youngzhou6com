@@ -59,9 +59,16 @@ import { SHOW_INTERNAL_STATS } from '@/lib/features';
 import GameStatsSection from './GameStatsSection';
 import DiceStatsSection from './DiceStatsSection';
 import TierTable from './TierTable';
+import {
+  ChartIcon,
+  HistoryIcon,
+  LockIcon,
+  UnlockIcon,
+  XIcon,
+} from '@/components/ui/Icons';
 
 /** 当前版本：改了版本号，版本公告会重新弹一次 */
-const APP_VERSION = '2.3.0';
+const APP_VERSION = '2.4.0';
 const ANNOUNCEMENT_SEEN_KEY = 'lol:announcement-seen';
 
 export default function GroupPageContent() {
@@ -684,28 +691,31 @@ export default function GroupPageContent() {
           <DiceStatsSection refreshKey={gameStatsRefresh} />
 
 
-          <div className="mt-6 flex flex-wrap justify-center items-center gap-x-5 gap-y-2">
+          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-slate-400/10 pt-5">
             {SHOW_INTERNAL_STATS && (
               <Link
                 href="/stats"
-                className="text-sm text-cyan-300/80 transition-colors hover:text-cyan-200"
+                className="inline-flex items-center gap-1.5 text-sm text-teal-300/90 transition-colors hover:text-teal-200"
               >
-                📊 查看内战战绩 →
+                <ChartIcon size={14} />
+                查看内战战绩 →
               </Link>
             )}
 
             <a
               href="#group-history"
-              className="text-sm text-gray-400 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-slate-100"
             >
-              📜 分组历史
+              <HistoryIcon size={14} />
+              分组历史
             </a>
 
             <button
               onClick={() => setShowAdminLogin(true)}
-              className="text-sm text-gray-500 transition-colors hover:text-white"
+              className="inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-slate-100"
             >
-              {isAdmin ? '🔓 退出管理员' : '🔒 管理员登录'}
+              {isAdmin ? <UnlockIcon size={14} /> : <LockIcon size={14} />}
+              {isAdmin ? '退出管理员' : '管理员登录'}
             </button>
           </div>
         </div>
@@ -713,25 +723,35 @@ export default function GroupPageContent() {
 
       {showAdminLogin && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center p-4 backdrop-blur-md"
-          style={{ background: 'rgba(2,8,15,.85)' }}
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
           onClick={() => setShowAdminLogin(false)}
         >
           <div
-            className="w-full max-w-sm rounded-2xl border border-white/12 bg-[#0d1522] p-5"
+            className="glass-strong w-full max-w-sm rounded-2xl p-5"
             onClick={(event) => event.stopPropagation()}
           >
-            <h3 className="font-display text-lg text-white">管理员登录</h3>
-            <p className="mt-1 text-[11px] text-gray-500">
-              登录后可以在「分组历史」里给每场抽签结算输赢
-            </p>
+            <div className="flex items-start justify-between gap-3">
+              <div>
+                <h3 className="font-display text-lg text-slate-100">管理员登录</h3>
+                <p className="mt-1 text-xs text-slate-400">
+                  登录后可在「分组历史」里结算每场抽签输赢
+                </p>
+              </div>
+              <button
+                onClick={() => setShowAdminLogin(false)}
+                aria-label="关闭登录弹窗"
+                className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+              >
+                <XIcon size={16} />
+              </button>
+            </div>
 
             {isAdmin ? (
               <div className="mt-4 space-y-3">
                 <p className="text-xs text-emerald-300">已登录，token 有效 7 天</p>
                 <button
                   onClick={handleAdminLogout}
-                  className="w-full rounded-lg border border-white/15 py-2 text-sm text-gray-300 transition-colors hover:border-rose-400/40 hover:text-rose-300"
+                  className="w-full rounded-lg border border-slate-400/20 py-2 text-sm text-slate-200 transition-colors hover:border-rose-400/45 hover:text-rose-300"
                 >
                   退出登录
                 </button>
@@ -749,13 +769,13 @@ export default function GroupPageContent() {
                     if (event.key === 'Enter') void handleAdminLogin();
                   }}
                   placeholder="管理员密码"
-                  className="w-full rounded-lg border border-white/10 bg-black/30 px-3 py-2 text-sm text-gray-100 outline-none focus:border-cyan-400/50"
+                  className="glass-inset w-full px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
                 />
-                {adminError && <p className="text-[11px] text-rose-300">{adminError}</p>}
+                {adminError && <p className="text-xs text-rose-300">{adminError}</p>}
                 <button
                   onClick={() => void handleAdminLogin()}
                   disabled={adminBusy || !adminPassword.trim()}
-                  className="w-full rounded-lg bg-cyan-500/20 py-2 text-sm text-cyan-200 transition-colors hover:bg-cyan-500/30 disabled:opacity-40"
+                  className="w-full rounded-lg bg-[#35d0b3] py-2 text-sm font-semibold text-[#06211d] transition-colors hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-45"
                 >
                   {adminBusy ? '登录中…' : '登录'}
                 </button>

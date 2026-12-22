@@ -7,6 +7,8 @@ import { POSITIONS } from '@/lib/grouping/constants';
 import { formatElo, formatWeight } from '@/lib/grouping/elo';
 import { tagStyleFor } from '@/lib/players/tags';
 import type { Team } from '@/lib/grouping/types';
+import { POSITION_META, TIER_STYLE } from '@/lib/ui/theme';
+import { PositionIcon, ShieldIcon, SwordsIcon } from '@/components/ui/Icons';
 import ChampionPickCard from './ChampionPickCard';
 import styles from './arena.module.css';
 
@@ -21,48 +23,64 @@ export default function TeamCard({
   teamIndex,
   championDraws,
 }: TeamCardProps) {
+  const isBlue = teamIndex === 0;
+
   return (
     <motion.div
       initial={{ opacity: 0, y: 14 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.2 + teamIndex * 0.1 }}
-      className={`${styles.teamCard} relative rounded-2xl overflow-hidden tnum ${
-        teamIndex === 0 ? 'border-blue-500/40' : 'border-red-500/40'
-      }`}
+      transition={{ delay: 0.1 + teamIndex * 0.08 }}
+      className={`${styles.teamCard} ${
+        isBlue ? styles.teamCardBlue : styles.teamCardRed
+      } tnum relative overflow-hidden rounded-2xl`}
     >
       <div
-        className={`absolute inset-0 bg-gradient-to-br ${team.color} opacity-15`}
+        className={`pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b ${
+          isBlue
+            ? 'from-[#4f8cff]/14 to-transparent'
+            : 'from-[#f06575]/14 to-transparent'
+        }`}
       />
-      <div className="relative p-3 sm:p-5">
-        <div className="flex items-center justify-between">
+
+      <div className="relative p-4 sm:p-5">
+        <div className="flex items-center justify-between gap-3">
           <div className="flex items-center gap-3">
-            <div className={`${styles.teamIcon} w-10 h-10 rounded-xl flex items-center justify-center text-xl`}>
-              {teamIndex === 0 ? '🛡️' : '⚔️'}
+            <div
+              className={`flex h-10 w-10 items-center justify-center rounded-xl border ${
+                isBlue
+                  ? 'border-[#4f8cff]/35 bg-[#4f8cff]/15 text-[#8cb4ff]'
+                  : 'border-[#f06575]/35 bg-[#f06575]/15 text-[#f598a3]'
+              }`}
+            >
+              {isBlue ? <ShieldIcon size={20} /> : <SwordsIcon size={20} />}
             </div>
             <div>
-              <h3 className="text-3xl font-display text-white">
+              <h3 className="font-display text-2xl text-white sm:text-[26px]">
                 {team.name}
               </h3>
-              <div className="text-white/80 text-xs mt-0.5">
-                {teamIndex === 0 ? 'BLUE SIDE' : 'RED SIDE'}
+              <div
+                className={`mt-0.5 text-[11px] font-medium tracking-wider ${
+                  isBlue ? 'text-[#8cb4ff]' : 'text-[#f598a3]'
+                }`}
+              >
+                {isBlue ? 'BLUE SIDE' : 'RED SIDE'}
               </div>
             </div>
           </div>
+
           <div className={styles.teamScore}>
-            <div className="text-white/70 text-xs tracking-wide">
-              队伍加权总分
-            </div>
-            <div className="text-white text-3xl font-bold">
+            <div className="text-[11px] text-slate-400">加权总分</div>
+            <div className="text-2xl font-bold leading-tight text-white sm:text-3xl">
               {formatElo(team.totalWeightedElo)}
             </div>
-            <div className="text-white/70 text-[10px] mt-0.5">
-              原始总分 {formatElo(team.totalRawElo)}
+            <div className="mt-0.5 text-[11px] text-slate-400">
+              原始 {formatElo(team.totalRawElo)}
             </div>
           </div>
         </div>
       </div>
 
-      <div className="relative p-2 sm:p-4 space-y-2 bg-black/20">
+      <div className="relative space-y-2 border-t border-slate-400/10 bg-[#0b111b]/45 p-3 sm:p-4">
         {POSITIONS.map((position) => {
           const groupedPlayer = team.players.find(
             (player) => player.position === position
@@ -71,28 +89,37 @@ export default function TeamCard({
           if (!groupedPlayer) return null;
 
           const tier = TIER_INFO[groupedPlayer.tier];
+          const tierStyle = TIER_STYLE[groupedPlayer.tier];
+          const posMeta = POSITION_META[position];
           const champions = championDraws[groupedPlayer.player.name];
           const tags = groupedPlayer.player.tags ?? [];
 
           return (
             <div
               key={position}
-              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 p-2 sm:gap-3 sm:p-3 rounded-xl bg-white/[0.035] hover:bg-white/[0.07] border border-white/10 transition-colors"
+              className="grid grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2.5 rounded-xl border border-slate-400/10 bg-[#161f2e]/85 p-2.5 transition-colors hover:border-slate-400/25 hover:bg-[#1c2738]/90 sm:gap-3 sm:p-3"
             >
               <div
-                className={`w-9 h-9 rounded-lg ${tier.color} flex items-center justify-center text-lg flex-shrink-0`}
+                className="flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-lg border"
+                style={{
+                  color: posMeta.color,
+                  backgroundColor: posMeta.bg,
+                  borderColor: posMeta.border,
+                }}
+                title={POSITION_LABELS[position].zh}
               >
-                {POSITION_LABELS[position].icon}
+                <PositionIcon position={position} size={18} />
               </div>
-              <div className="flex-1 min-w-0">
-                <div className="text-xs text-gray-400 flex items-center gap-1.5">
-                  <span className="font-medium text-gray-300">
+
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5 text-xs">
+                  <span className="font-medium" style={{ color: posMeta.color }}>
                     {POSITION_LABELS[position].zh}
                   </span>
-                  <span className="text-gray-600">·</span>
-                  <span>{tier.label}</span>
+                  <span className="text-slate-600">·</span>
+                  <span className="text-slate-400">{tier.label}</span>
                 </div>
-                <div className="font-semibold text-white text-sm break-words">
+                <div className="break-words text-sm font-semibold text-slate-100">
                   {groupedPlayer.player.name}
                 </div>
                 {tags.length > 0 && (
@@ -110,24 +137,42 @@ export default function TeamCard({
                   </div>
                 )}
               </div>
-              <div className="flex flex-col items-end gap-1 flex-shrink-0">
+
+              <div className="flex flex-shrink-0 flex-col items-end gap-1">
                 <div
-                  className={`px-2.5 py-1 rounded-full text-white text-xs font-bold ${tier.color}`}
-                  title={`${POSITION_LABELS[position].zh}位置权重 ×${formatWeight(
+                  className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-xs font-semibold ${tierStyle.badgeClass}`}
+                  title={`${tier.label} · ${POSITION_LABELS[position].zh}位置权重 ×${formatWeight(
                     groupedPlayer.weight
                   )}`}
                 >
-                  {tier.icon} 原始 {formatElo(groupedPlayer.rawElo)}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={tierStyle.emblem}
+                    alt={tierStyle.emblemAlt}
+                    className={
+                      groupedPlayer.tier === 'songbaoxianren'
+                        ? 'h-3.5 w-3.5 object-contain opacity-80'
+                        : 'h-4 w-5 object-contain'
+                    }
+                  />
+                  <span>{formatElo(groupedPlayer.rawElo)}</span>
                 </div>
-                <div className="text-[10px] text-gray-500 whitespace-nowrap">
-                  加权 {formatElo(groupedPlayer.weightedElo)}（×
-                  {formatWeight(groupedPlayer.weight)}）
+                <div className="whitespace-nowrap text-[11px] text-slate-400">
+                  加权 {formatElo(groupedPlayer.weightedElo)}
+                  <span className="ml-1 text-slate-500">
+                    ×{formatWeight(groupedPlayer.weight)}
+                  </span>
                 </div>
               </div>
+
               {champions && champions.length > 0 && (
                 <div
                   className={`col-span-full grid gap-1.5 ${
-                    champions.length >= 3 ? 'grid-cols-3' : champions.length === 2 ? 'grid-cols-2' : 'grid-cols-1'
+                    champions.length >= 3
+                      ? 'grid-cols-3'
+                      : champions.length === 2
+                      ? 'grid-cols-2'
+                      : 'grid-cols-1'
                   }`}
                 >
                   {champions.map((champion) => (

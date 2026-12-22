@@ -7,6 +7,7 @@ import type {
   PairConstraint,
   PairConstraintType,
 } from '@/lib/grouping/types';
+import { PlusIcon, UsersIcon, XIcon } from '@/components/ui/Icons';
 
 interface PairConstraintEditorProps {
   players: Player[];
@@ -48,23 +49,30 @@ export default function PairConstraintEditor({
 
   return (
     <motion.div
-      initial={{ opacity: 0, y: 20 }}
+      initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.25 }}
-      className="glass rounded-2xl p-6 mb-6"
+      transition={{ delay: 0.2 }}
+      className="glass mb-6 p-4 sm:p-6"
     >
-      <h3 className="text-xl font-display text-white mb-1">🤝 同队约束（可选）</h3>
-      <p className="text-xs text-gray-500 mb-4">
-        支持指定任意两名玩家“必须同队”或“不要同队”，两种分组模式都会遵守。
-      </p>
+      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
+        <div className="flex items-center gap-2">
+          <UsersIcon size={16} className="text-teal-300" />
+          <h3 className="font-display text-lg text-slate-100">
+            同队约束（可选）
+          </h3>
+        </div>
+        <p className="text-xs text-slate-400">
+          指定任意两名玩家“必须同队”或“不要同队”，两种模式均会遵守
+        </p>
+      </div>
 
       <div className="flex flex-wrap items-end gap-3">
-        <label className="flex-1 min-w-[150px]">
-          <span className="block text-xs text-gray-400 mb-1">玩家 A</span>
+        <label className="min-w-[150px] flex-1">
+          <span className="mb-1 block text-xs text-slate-400">玩家 A</span>
           <select
             value={playerA}
             onChange={(event) => setPlayerA(event.target.value)}
-            className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-gray-100 text-sm focus:outline-none focus:border-cyan-500/50"
+            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-teal-400/60 focus:outline-none"
           >
             {players.map((player) => (
               <option key={player.name} value={player.name}>
@@ -74,14 +82,14 @@ export default function PairConstraintEditor({
           </select>
         </label>
 
-        <label className="w-[150px]">
-          <span className="block text-xs text-gray-400 mb-1">关系</span>
+        <label className="w-[140px]">
+          <span className="mb-1 block text-xs text-slate-400">关系</span>
           <select
             value={type}
             onChange={(event) =>
               setType(event.target.value as PairConstraintType)
             }
-            className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-gray-100 text-sm focus:outline-none focus:border-cyan-500/50"
+            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-teal-400/60 focus:outline-none"
           >
             {CONSTRAINT_OPTIONS.map((option) => (
               <option key={option.id} value={option.id}>
@@ -91,12 +99,12 @@ export default function PairConstraintEditor({
           </select>
         </label>
 
-        <label className="flex-1 min-w-[150px]">
-          <span className="block text-xs text-gray-400 mb-1">玩家 B</span>
+        <label className="min-w-[150px] flex-1">
+          <span className="mb-1 block text-xs text-slate-400">玩家 B</span>
           <select
             value={playerB}
             onChange={(event) => setPlayerB(event.target.value)}
-            className="w-full px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-gray-100 text-sm focus:outline-none focus:border-cyan-500/50"
+            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-teal-400/60 focus:outline-none"
           >
             {players.map((player) => (
               <option key={player.name} value={player.name}>
@@ -109,13 +117,14 @@ export default function PairConstraintEditor({
         <button
           onClick={() => onAddConstraint(playerA, playerB, type)}
           disabled={!canAdd}
-          className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+          className={`inline-flex h-[38px] items-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-all ${
             canAdd
-              ? 'bg-cyan-500 hover:bg-cyan-400 text-white'
-              : 'bg-gray-600 text-gray-300 cursor-not-allowed'
+              ? 'bg-[#35d0b3] text-[#06211d] hover:bg-[#5eead4]'
+              : 'cursor-not-allowed border border-slate-500/20 bg-slate-800/60 text-slate-400'
           }`}
         >
-          ➕ 添加约束
+          <PlusIcon size={14} />
+          添加约束
         </button>
       </div>
 
@@ -129,35 +138,37 @@ export default function PairConstraintEditor({
             return (
               <div
                 key={constraint.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-white/10 bg-white/5 px-4 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-400/15 bg-[#161f2e] px-4 py-2.5"
               >
                 <div className="min-w-0">
-                  <div className="text-sm text-gray-200">
-                    <span className="font-semibold text-white">
+                  <div className="flex flex-wrap items-center gap-2 text-sm text-slate-200">
+                    <span className="font-semibold text-slate-100">
                       {constraint.playerA}
                     </span>
-                    <span className="text-gray-500"> 与 </span>
-                    <span className="font-semibold text-white">
+                    <span className="text-slate-400">与</span>
+                    <span className="font-semibold text-slate-100">
                       {constraint.playerB}
                     </span>
                     <span
-                      className={`ml-2 inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
+                      className={`inline-flex rounded-full border px-2 py-0.5 text-xs font-medium ${
                         constraint.type === 'avoid'
-                          ? 'border-red-500/20 bg-red-500/10 text-red-300'
-                          : 'border-emerald-500/20 bg-emerald-500/10 text-emerald-300'
+                          ? 'border-rose-400/30 bg-rose-400/10 text-rose-200'
+                          : 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200'
                       }`}
                     >
                       {option?.label}
                     </span>
                   </div>
-                  <div className="mt-0.5 text-[11px] text-gray-500">
+                  <div className="mt-0.5 text-xs text-slate-400">
                     {option?.hint}
                   </div>
                 </div>
                 <button
                   onClick={() => onRemoveConstraint(constraint.id)}
-                  className="text-xs text-gray-500 hover:text-red-400 transition-colors"
+                  aria-label="删除约束"
+                  className="inline-flex items-center gap-1 rounded-md px-2 py-1 text-xs text-slate-400 transition-colors hover:bg-rose-400/10 hover:text-rose-300"
                 >
+                  <XIcon size={13} />
                   删除
                 </button>
               </div>
@@ -165,12 +176,10 @@ export default function PairConstraintEditor({
           })}
         </div>
       ) : (
-        <p className="mt-4 text-xs text-gray-600">暂无同队约束</p>
+        <p className="mt-4 text-xs text-slate-400">
+          暂无同队约束 · 同位置两人无法“必须同队”，约束冲突时分组会提示失败
+        </p>
       )}
-
-      <p className="mt-3 text-[11px] text-gray-500">
-        注意：同一位置的两人无法“必须同队”；如果约束无解，分组会提示失败。
-      </p>
     </motion.div>
   );
 }

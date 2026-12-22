@@ -7,6 +7,7 @@ import type { ChampionDraws, ChampionPoolMode } from '@/lib/champions/types';
 import { DEFAULT_ELO_THRESHOLD } from '@/lib/grouping/constants';
 import { formatElo, winProbabilityFor } from '@/lib/grouping/elo';
 import type { Team } from '@/lib/grouping/types';
+import { RefreshIcon } from '@/components/ui/Icons';
 import TeamCard from './TeamCard';
 
 interface TeamResultProps {
@@ -28,8 +29,6 @@ export default function TeamResult({
   resultRef,
   onRerollChampions,
 }: TeamResultProps) {
-  // eloDiff 是「分差绝对值」用于展示；算胜率必须用带符号的差值，
-  // 否则绝对值恒 ≥ 0 会让蓝方胜率永远 ≥ 50%（即使蓝方总分更低）。
   const signedEloDiffFromBlue = teams
     ? teams[0].totalWeightedElo - teams[1].totalWeightedElo
     : 0;
@@ -39,24 +38,27 @@ export default function TeamResult({
     : 1;
   const diffRatio = maxElo > 0 ? eloDiff / maxElo : 0;
 
-  // 颜色一律按用户当前阈值判定：过去最严格的一档写死在 10%，
-  // 导致把阈值调到 5% 时，8% 的分差仍会显示成黄色“差距不大”。
   const withinStrict = diffRatio <= DEFAULT_ELO_THRESHOLD;
   const withinThreshold = diffRatio <= threshold;
   const balanceColor = withinStrict
-    ? 'text-green-400'
+    ? 'text-emerald-300'
     : withinThreshold
-    ? 'text-yellow-400'
-    : 'text-red-400';
+    ? 'text-amber-300'
+    : 'text-rose-300';
+  const balanceBadge = withinStrict
+    ? 'border-emerald-400/30 bg-emerald-400/10 text-emerald-200'
+    : withinThreshold
+    ? 'border-amber-400/30 bg-amber-400/10 text-amber-200'
+    : 'border-rose-400/30 bg-rose-400/10 text-rose-200';
   const balanceLabel = withinStrict
-    ? '⚖️ 势均力敌'
+    ? '势均力敌'
     : withinThreshold
-    ? '🙂 差距不大'
-    : '😅 有一定差距';
+    ? '差距不大'
+    : '有一定差距';
 
-  // 蓝方胜率用带符号差值，红方取其补数：两者恒为 100%，
-  // 且 ELO 更高的一方胜率必然更高。
   const blueWinRate = teams ? winProbabilityFor(signedEloDiffFromBlue) : 0.5;
+  const bluePercent = Math.round(blueWinRate * 1000) / 10;
+  const redPercent = Math.round((1 - blueWinRate) * 1000) / 10;
   const formatWinRate = (value: number) => `${(value * 100).toFixed(1)}%`;
 
   return (
@@ -65,19 +67,23 @@ export default function TeamResult({
         <motion.div
           key="result"
           ref={resultRef}
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -20 }}
-          transition={{ duration: 0.4 }}
-          className="space-y-6 scroll-mt-24"
+          exit={{ opacity: 0, y: -16 }}
+          transition={{ duration: 0.35 }}
+          className="scroll-mt-24 space-y-5"
         >
-          {teams[0].players.length === 5 &&
-          teams[1].players.length === 5 ? (
+          {teams[0].players.length === 5 && teams[1].players.length === 5 ? (
             <>
-              <div className="rounded-xl border border-[#2a3546] bg-[#151c27] px-4 py-3 text-center text-xs text-gray-400">
-                分组完成 · 位置已分配 · 英雄已抽取
+              <div className="flex items-center justify-center gap-3">
+                <span className="h-px flex-1 bg-slate-400/15" />
+                <span className="text-xs font-medium tracking-wide text-slate-300">
+                  分组完成 · 位置已分配 · 英雄已抽取
+                </span>
+                <span className="h-px flex-1 bg-slate-400/15" />
               </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+              <div className="grid grid-cols-1 gap-5 lg:grid-cols-2">
                 {teams.map((team, teamIndex) => (
                   <TeamCard
                     key={team.name}
@@ -89,70 +95,80 @@ export default function TeamResult({
               </div>
 
               <motion.div
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.5 }}
-                className="text-center"
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.25 }}
+                className="glass-strong mx-auto max-w-2xl rounded-2xl p-5"
               >
-                <div className="inline-flex max-w-full items-center gap-3 sm:gap-6 glass-strong rounded-2xl sm:rounded-full px-3 sm:px-8 py-4 tnum">
-                  <div className="flex flex-col sm:flex-row items-center gap-1 sm:gap-2">
-                    <span className="text-blue-400 text-xs">蓝方加权</span>
-                    <span className="text-xl font-bold text-white">
+                <div className="tnum flex flex-wrap items-center justify-between gap-4">
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-xs font-medium text-[#7aa8ff]">
+                      蓝方加权
+                    </span>
+                    <span className="text-2xl font-bold text-white">
                       {formatElo(teams[0].totalWeightedElo)}
                     </span>
                   </div>
-                  <div className="flex flex-col items-center">
-                    <span className="text-xs text-gray-500">VS</span>
+
+                  <div className="flex flex-col items-center gap-1">
                     <span
-                      className={`text-lg font-bold ${balanceColor}`}
+                      className={`rounded-full border px-2.5 py-0.5 text-xs font-semibold ${balanceBadge}`}
                     >
-                      {formatElo(eloDiff)} ({(diffRatio * 100).toFixed(1)}%)
+                      {balanceLabel}
+                    </span>
+                    <span className={`text-sm font-semibold ${balanceColor}`}>
+                      分差 {formatElo(eloDiff)}（{(diffRatio * 100).toFixed(1)}%）
                     </span>
                   </div>
-                  <div className="flex flex-col-reverse sm:flex-row items-center gap-1 sm:gap-2">
-                    <span className="text-xl font-bold text-white">
+
+                  <div className="flex items-baseline gap-2">
+                    <span className="text-2xl font-bold text-white">
                       {formatElo(teams[1].totalWeightedElo)}
                     </span>
-                    <span className="text-red-400 text-xs">红方加权</span>
+                    <span className="text-xs font-medium text-[#f48a96]">
+                      红方加权
+                    </span>
                   </div>
                 </div>
-                <div className="mt-3">
-                  <span className={`text-sm ${balanceColor}`}>
-                    {balanceLabel}
-                  </span>
+
+                {/* 蓝红胜算对比条 */}
+                <div className="mt-4">
+                  <div className="tnum mb-1.5 flex items-center justify-between text-xs font-medium">
+                    <span className="text-[#8cb4ff]">
+                      蓝方胜算 {formatWinRate(blueWinRate)}
+                    </span>
+                    <span className="text-[#f598a3]">
+                      红方胜算 {formatWinRate(1 - blueWinRate)}
+                    </span>
+                  </div>
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div
+                      className="h-full bg-[#4f8cff] transition-all duration-500"
+                      style={{ width: `${bluePercent}%` }}
+                    />
+                    <div
+                      className="h-full bg-[#f06575] transition-all duration-500"
+                      style={{ width: `${redPercent}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-xs">
-                  <span className="rounded-lg border border-blue-500/20 bg-blue-500/10 px-3 py-1 text-blue-300">
-                    蓝方胜算 {formatWinRate(blueWinRate)}
-                  </span>
-                  <span className="rounded-lg border border-red-500/20 bg-red-500/10 px-3 py-1 text-red-300">
-                    红方胜算 {formatWinRate(1 - blueWinRate)}
-                  </span>
-                </div>
-                <div className="mt-2 text-[11px] text-gray-500">
-                  分差按位置加权 ELO 计算 · 胜率由标准 ELO 公式（Δ400 ≈ 10 倍胜算）估算，仅供参考
-                </div>
-                <div className="mt-1 text-[11px] text-gray-600">
-                  英雄卡：名字下方两个数字依次是胜率 · 登场率（OP.GG 同分段数据，绿=胜率过半）
-                </div>
-                <div className="mx-auto mt-2 max-w-lg text-[11px] leading-relaxed text-gray-500">
-                  注意：这里衡量的是“队伍总分差”。总分为 0 不等于每条路都公平——
-                  某一路可能差好几个档次，被另一路反向抵消掉，算法只保证总分接近。
-                </div>
+
                 {championDrawError && (
-                  <div className="mt-4 mx-auto max-w-lg rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300">
-                    ⚠️ {championDrawError}
+                  <div className="mt-4 rounded-xl border border-rose-400/30 bg-rose-400/10 px-4 py-2.5 text-xs text-rose-200">
+                    {championDrawError}
                   </div>
                 )}
-                <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-400/15 pt-4">
                   <button
                     onClick={onRerollChampions}
                     title="保持当前队伍和位置，只重新抽取英雄"
-                    className="px-5 py-2 bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 text-sm rounded-lg border border-cyan-500/30 transition-colors"
+                    className="inline-flex items-center gap-1.5 rounded-lg border border-teal-400/35 bg-teal-400/15 px-4 py-2 text-sm font-medium text-teal-200 transition-colors hover:bg-teal-400/25"
                   >
-                    🎲 重新抽英雄
+                    <RefreshIcon size={14} />
+                    重新抽英雄
                   </button>
-                  <span className="text-xs text-gray-500">
+                  <span className="text-xs text-slate-400">
                     {
                       CHAMPION_POOL_OPTIONS.find(
                         (option) => option.id === championPoolMode
@@ -160,25 +176,29 @@ export default function TeamResult({
                     }
                   </span>
                 </div>
+
+                <p className="mt-3 text-[11px] leading-relaxed text-slate-400">
+                  按位置加权总分与标准 ELO 公式估算胜算（仅保证总分接近，单路可能存在档位差）；英雄卡数字依次为 OP.GG 胜率与登场率。
+                </p>
               </motion.div>
             </>
           ) : (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
-              className="text-center py-12 glass rounded-2xl"
+              className="glass rounded-2xl px-6 py-12 text-center"
             >
-              <div className="text-6xl mb-4">😢</div>
-              <h3 className="text-2xl font-display text-white mb-2">分组失败</h3>
-              <p className="text-gray-400">
-                无法为 10 位玩家分配满足位置约束的阵容，请尝试：
+              <h3 className="font-display mb-2 text-2xl text-slate-100">
+                分组失败
+              </h3>
+              <p className="text-sm text-slate-300">
+                无法为 10 位玩家分配满足当前约束的阵容，请尝试：
               </p>
-              <ul className="text-gray-400 text-sm mt-4 space-y-1">
-                <li>• 取消位置锁定后重试</li>
-                <li>• 更换部分玩家后重试</li>
-                <li>• 检查“同队/不要同队”约束是否冲突</li>
-                <li>• 切换「真随机」模式</li>
-                <li>• 调高加权 ELO 差值阈值</li>
+              <ul className="mx-auto mt-4 max-w-sm space-y-1.5 text-left text-xs text-slate-400">
+                <li>• 取消部分位置锁定后重试</li>
+                <li>• 检查“必须同队 / 不要同队”约束是否冲突</li>
+                <li>• 更换部分玩家或切换「真随机」模式</li>
+                <li>• 适当调高加权 ELO 差值阈值</li>
               </ul>
             </motion.div>
           )}

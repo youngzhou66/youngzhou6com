@@ -19,6 +19,14 @@ import {
   MAX_PLAYER_NAME_LENGTH,
   tagStyleFor,
 } from '@/lib/players/tags';
+import {
+  PlusIcon,
+  SearchIcon,
+  ShuffleIcon,
+  TrashIcon,
+  UsersIcon,
+  XIcon,
+} from '@/components/ui/Icons';
 import TagPicker from './TagPicker';
 import styles from './arena.module.css';
 
@@ -107,16 +115,35 @@ export default function PlayerSelector({
         <div className={styles.progress}>
           <h2>选择玩家</h2>
           <span className={styles.slots} aria-hidden="true">
-            {Array.from({ length: 10 }, (_, i) => <i key={i} data-filled={i < selected.length} />)}
+            {Array.from({ length: 10 }, (_, i) => (
+              <i key={i} data-filled={i < selected.length} />
+            ))}
           </span>
-          <span role="status" data-over={selected.length > 10}>已选 {selected.length} / 10</span>
+          <span role="status" className="tnum" data-over={selected.length > 10}>
+            已选 {selected.length} / 10
+          </span>
         </div>
         <div className={styles.actions}>
-          <button onClick={onShowAlgorithm}>算法原理</button>
-          <button onClick={onClearAll} disabled={!selected.length}>清空</button>
-          <button onClick={onToggleAddForm} aria-expanded={showAddForm}>{showAddForm ? '收起表单' : '+ 添加玩家'}</button>
-          <button onClick={onRandomSelect}>
-            <svg width="16" height="16" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><path d="M3 6h3c5 0 7 12 12 12h3m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-3.5m4-5C15 8 16 6 18 6h3m-3-3 3 3-3 3" /></svg>
+          <button className={styles.actionBtn} onClick={onShowAlgorithm}>
+            算法原理
+          </button>
+          <button
+            className={styles.actionBtn}
+            onClick={onClearAll}
+            disabled={!selected.length}
+          >
+            清空
+          </button>
+          <button
+            className={styles.actionBtn}
+            onClick={onToggleAddForm}
+            aria-expanded={showAddForm}
+          >
+            {!showAddForm && <PlusIcon size={14} />}
+            {showAddForm ? '收起表单' : '添加玩家'}
+          </button>
+          <button className={styles.actionPrimary} onClick={onRandomSelect}>
+            <ShuffleIcon size={15} />
             随机选 10 人
           </button>
         </div>
@@ -130,45 +157,45 @@ export default function PlayerSelector({
             exit={{ opacity: 0, height: 0 }}
             className="mb-4 overflow-hidden"
           >
-            <div className="bg-white/5 border border-white/10 rounded-xl p-4">
-              <div className="flex items-center gap-4 mb-4 flex-wrap">
+            <div className="rounded-xl border border-slate-400/20 bg-[#161f2e] p-4">
+              <div className="mb-4 flex flex-wrap items-center gap-3">
                 <input
                   type="text"
                   value={newPlayerName}
                   onChange={(event) =>
                     onNewPlayerNameChange(event.target.value)
                   }
-                  placeholder="玩家名称"
+                  placeholder="玩家名称（最多 8 字）"
                   maxLength={MAX_PLAYER_NAME_LENGTH}
-                  className="flex-1 min-w-[150px] px-3 py-2 bg-black/30 border border-white/10 rounded-lg text-gray-100 text-sm focus:outline-none focus:border-cyan-500/50"
+                  className="glass-inset min-w-[160px] flex-1 px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
                 />
                 <button
                   onClick={onAddCustomPlayer}
                   disabled={!newPlayerName.trim()}
-                  className={`px-4 py-2 rounded-lg text-sm font-medium text-white transition-all ${
+                  className={`rounded-lg px-4 py-2 text-sm font-semibold transition-all ${
                     newPlayerName.trim()
-                      ? 'bg-cyan-500 hover:bg-cyan-400'
-                      : 'border border-white/10 bg-white/[0.06] text-gray-400 cursor-not-allowed'
+                      ? 'bg-[#35d0b3] text-[#06211d] hover:bg-[#5eead4]'
+                      : 'cursor-not-allowed border border-slate-500/20 bg-slate-700/30 text-slate-400'
                   }`}
                 >
                   确认添加
                 </button>
               </div>
               {addPlayerError && (
-                <p className="-mt-2 mb-3 text-xs text-red-400">
-                  ⚠️ {addPlayerError}
+                <p className="-mt-2 mb-3 text-xs text-rose-300">
+                  {addPlayerError}
                 </p>
               )}
-              <div className="text-xs text-gray-400 mb-2">
-                为每个位置选择档次:
+              <div className="mb-2 text-xs text-slate-300">
+                为每个位置选择档次
               </div>
-              <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
+              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
                 {POSITIONS.map((position) => (
                   <div
                     key={position}
-                    className="bg-black/30 rounded-lg p-2 border border-white/5"
+                    className="rounded-lg border border-slate-400/15 bg-[#0b111b] p-2"
                   >
-                    <div className="text-xs text-gray-400 mb-1 text-center">
+                    <div className="mb-1 text-center text-xs text-slate-400">
                       {POSITION_LABELS[position].zh}
                     </div>
                     <select
@@ -179,7 +206,7 @@ export default function PlayerSelector({
                           event.target.value as TierKey
                         )
                       }
-                      className="w-full text-xs bg-black/35 border border-white/10 rounded px-1 py-1 text-gray-100 focus:outline-none focus:border-cyan-500/50"
+                      className="w-full rounded border border-slate-400/15 bg-[#111824] px-1.5 py-1 text-xs text-slate-100 focus:border-teal-400/60 focus:outline-none"
                     >
                       {TIER_KEYS.map((key) => (
                         <option key={key} value={key}>
@@ -191,7 +218,7 @@ export default function PlayerSelector({
                 ))}
               </div>
 
-              <div className="mt-4 border-t border-white/10 pt-3">
+              <div className="mt-4 border-t border-slate-400/15 pt-3">
                 <TagPicker
                   value={newPlayerTags}
                   onChange={onNewPlayerTagsChange}
@@ -203,19 +230,20 @@ export default function PlayerSelector({
       </AnimatePresence>
 
       {customPlayers.length > 0 && (
-        <div className="mb-4 bg-white/5 border border-white/10 rounded-xl p-3">
+        <div className="mb-4 rounded-xl border border-slate-400/15 bg-[#161f2e]/70 p-3.5">
           <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs text-gray-300">
-                🧑‍💻 临时玩家（{customPlayers.length}）
+              <span className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-200">
+                <UsersIcon size={14} className="text-teal-300" />
+                临时玩家（{customPlayers.length}）
               </span>
-              <span className="text-[10px] text-gray-500">
+              <span className="text-[11px] text-slate-400">
                 仅保存在本机浏览器，换设备或清缓存会丢失
               </span>
             </div>
             {confirmingClear ? (
               <div className="flex items-center gap-2">
-                <span className="text-[11px] text-red-300">
+                <span className="text-xs text-rose-300">
                   确定删除全部 {customPlayers.length} 人？
                 </span>
                 <button
@@ -223,13 +251,13 @@ export default function PlayerSelector({
                     onClearCustomPlayers();
                     setConfirmingClear(false);
                   }}
-                  className="text-xs text-red-300 hover:text-red-200"
+                  className="text-xs font-medium text-rose-300 hover:text-rose-200"
                 >
                   确定删除
                 </button>
                 <button
                   onClick={() => setConfirmingClear(false)}
-                  className="text-xs text-gray-400 hover:text-gray-200"
+                  className="text-xs text-slate-400 hover:text-slate-200"
                 >
                   取消
                 </button>
@@ -237,9 +265,10 @@ export default function PlayerSelector({
             ) : (
               <button
                 onClick={() => setConfirmingClear(true)}
-                className="text-xs text-gray-500 transition-colors hover:text-red-400"
+                className="inline-flex items-center gap-1 text-xs text-slate-400 transition-colors hover:text-rose-300"
               >
-                🗑️ 全部删除
+                <TrashIcon size={13} />
+                全部删除
               </button>
             )}
           </div>
@@ -247,15 +276,16 @@ export default function PlayerSelector({
             {customPlayers.map((player) => (
               <div
                 key={player.name}
-                className="flex items-center gap-1 bg-cyan-500/10 border border-cyan-500/30 rounded-full px-2 py-1"
+                className="flex items-center gap-1 rounded-full border border-teal-400/30 bg-teal-400/10 px-2.5 py-1"
               >
-                <span className="text-xs text-cyan-300">{player.name}</span>
+                <span className="text-xs text-teal-200">{player.name}</span>
                 <button
                   onClick={() => onRemoveCustomPlayer(player.name)}
+                  aria-label={`删除临时玩家 ${player.name}`}
                   title={`删除临时玩家 ${player.name}`}
-                  className="text-gray-500 hover:text-red-400 text-xs ml-1"
+                  className="ml-0.5 text-slate-400 hover:text-rose-300"
                 >
-                  ✕
+                  <XIcon size={12} />
                 </button>
               </div>
             ))}
@@ -263,11 +293,11 @@ export default function PlayerSelector({
         </div>
       )}
 
-      <div className="mb-4 border-t border-white/10 pt-4">
-        <div className="mb-3 flex flex-wrap items-center gap-2">
+      <div className="mb-4 border-t border-slate-400/15 pt-4">
+        <div className="mb-3 flex flex-wrap items-center gap-3">
           <div className="relative min-w-[200px] flex-1 sm:max-w-xs">
-            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-sm text-gray-500">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+            <span className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400">
+              <SearchIcon size={15} />
             </span>
             <input
               type="text"
@@ -275,27 +305,28 @@ export default function PlayerSelector({
               onChange={(event) => onSearchQueryChange(event.target.value)}
               aria-label="搜索玩家"
               placeholder="搜索玩家 ID，空格分隔关键词"
-              className="w-full rounded-lg border border-white/10 bg-black/30 py-2 pl-9 pr-8 text-sm text-gray-100 focus:border-cyan-500/50 focus:outline-none"
+              className="glass-inset w-full py-2 pl-9 pr-8 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
             />
             {searchQuery.length > 0 && (
               <button
                 onClick={() => onSearchQueryChange('')}
+                aria-label="清空搜索"
                 title="清空搜索"
-                className="absolute right-2 top-1/2 -translate-y-1/2 px-1 text-gray-500 transition-colors hover:text-gray-200"
+                className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 transition-colors hover:text-slate-100"
               >
-                ✕
+                <XIcon size={14} />
               </button>
             )}
           </div>
 
-          <span className="text-xs text-gray-400" role="status">
+          <span className="text-xs text-slate-400" role="status">
             共 {allPlayers.length} 人{isFiltering && `，匹配 ${visiblePlayers.length} 人`}
           </span>
 
           {isFiltering && (
             <button
               onClick={resetFilters}
-              className="text-xs text-cyan-400/80 transition-colors hover:text-cyan-300"
+              className="text-xs font-medium text-teal-300 transition-colors hover:text-teal-200"
             >
               重置筛选
             </button>
@@ -304,9 +335,7 @@ export default function PlayerSelector({
 
         {availableTags.length > 0 && (
           <div className={styles.filters}>
-            <span className="mr-1 text-xs text-gray-400">
-              标签多选
-            </span>
+            <span className="mr-1 text-xs text-slate-400">标签筛选</span>
             {availableTags.map((tag) => {
               const active = selectedTags.includes(tag);
 
@@ -317,10 +346,10 @@ export default function PlayerSelector({
                   onClick={() =>
                     setSelectedTags(toggleFilterTag(selectedTags, tag))
                   }
-                  className={`rounded-full border px-2.5 py-1 text-[11px] transition-all ${
+                  className={`rounded-full border px-2.5 py-1 text-xs transition-all ${
                     active
-                      ? `${tagStyleFor(tag)} font-bold`
-                      : 'border-white/10 bg-white/5 text-gray-400 hover:bg-white/10 hover:text-gray-200'
+                      ? `${tagStyleFor(tag)} font-semibold`
+                      : 'border-slate-400/15 bg-[#161f2e] text-slate-400 hover:border-slate-400/30 hover:text-slate-200'
                   }`}
                 >
                   {active ? '✓ ' : ''}
@@ -333,15 +362,17 @@ export default function PlayerSelector({
       </div>
 
       {visiblePlayers.length === 0 ? (
-        <div className="rounded-xl border border-white/10 bg-white/5 py-10 text-center">
-          <div className="mb-2 text-3xl">🔍</div>
-          <p className="text-sm text-gray-400">没有匹配的玩家</p>
-          <p className="mt-1 text-xs text-gray-500">
-            试试换个关键词，或点下方按钮重置筛选
+        <div className="rounded-xl border border-slate-400/15 bg-[#161f2e]/60 py-12 text-center">
+          <div className="mx-auto mb-3 flex h-11 w-11 items-center justify-center rounded-full border border-slate-400/20 bg-slate-800/60 text-slate-400">
+            <SearchIcon size={18} />
+          </div>
+          <p className="text-sm font-medium text-slate-300">没有匹配的玩家</p>
+          <p className="mt-1 text-xs text-slate-400">
+            试试换个关键词，或点击下方按钮重置筛选
           </p>
           <button
             onClick={resetFilters}
-            className="mt-3 rounded-lg border border-cyan-500/30 bg-cyan-500/20 px-4 py-1.5 text-xs text-cyan-300 transition-colors hover:bg-cyan-500/30"
+            className="mt-4 rounded-lg border border-teal-400/35 bg-teal-400/15 px-4 py-1.5 text-xs font-medium text-teal-200 transition-colors hover:bg-teal-400/25"
           >
             重置筛选
           </button>
@@ -358,7 +389,9 @@ export default function PlayerSelector({
             return (
               <button
                 key={player.name}
-                className={`${styles.player} group ${isCustom ? 'ring-1 ring-cyan-400/50' : ''}`}
+                className={`${styles.player} group ${
+                  isCustom ? 'ring-1 ring-teal-400/40' : ''
+                }`}
                 onClick={() => onTogglePlayer(player.name)}
                 aria-pressed={isSelected}
                 title={player.name}
@@ -378,7 +411,7 @@ export default function PlayerSelector({
                     ))}
                     {tags.length > 2 && (
                       <span
-                        className="rounded-full border border-white/10 bg-white/5 px-1.5 py-0.5 text-[10px] leading-tight text-gray-400"
+                        className="rounded-full border border-slate-400/20 bg-slate-800/80 px-1.5 py-0.5 text-[10px] leading-tight text-slate-300"
                         title={tags.join(' / ')}
                       >
                         +{tags.length - 2}
@@ -387,9 +420,8 @@ export default function PlayerSelector({
                   </span>
                 )}
 
-                {/* 悬停时浮出完整标签，避免卡片里塞不下 */}
                 {tags.length > 2 && (
-                  <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-1 hidden w-max max-w-full -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-lg border border-white/15 bg-[#0b1220]/95 px-2 py-1.5 shadow-lg group-hover:flex group-focus-visible:flex">
+                  <span className="pointer-events-none absolute left-1/2 top-full z-20 mt-1.5 hidden w-max max-w-full -translate-x-1/2 flex-wrap items-center justify-center gap-1 rounded-lg border border-slate-400/25 bg-[#0b111b]/95 px-2 py-1.5 shadow-xl group-hover:flex group-focus-visible:flex">
                     {tags.map((tag) => (
                       <TagChip key={tag} label={tag} />
                     ))}

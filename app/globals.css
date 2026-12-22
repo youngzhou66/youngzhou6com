@@ -4,74 +4,32 @@
 @tailwind components;
 @tailwind utilities;
 
-/* ---------------------------------------------------------------
- * 设计 token（玻璃拟态 2.0）
- * - 不再从 Google Fonts 拉 Inter：Inter 没有中文，中英会混排两套字形，
- *   而且 fonts.googleapis.com 在国内经常超时、还会阻塞首屏渲染。
- *   这里直接用系统字体栈，中文/英文/数字都走同一套渲染。
- * ------------------------------------------------------------- */
+/* =====================================================================
+ * 统一设计 Token（暗色电竞工具风 · 单一强调色）
+ * 全站唯一视觉真相来源：不再叠加多代风格覆盖
+ * ===================================================================== */
 :root {
-  --bg-base: #0d1117;
-  --line-weak: #273142;
-  --line-strong: #344158;
-  --glass-top: rgba(32, 40, 54, 0.96);
-  --glass-bottom: rgba(22, 28, 39, 0.96);
+  --bg-base: #0a0f17;
+  --surface-panel: #111824;
+  --surface-card: #161f2e;
+  --surface-raised: #1c2738;
+  --surface-inset: #0b111b;
+
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-default: rgba(148, 163, 184, 0.22);
+  --border-strong: rgba(148, 163, 184, 0.34);
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+
   --accent: #35d0b3;
-}
+  --accent-bright: #5eead4;
+  --accent-soft: rgba(53, 208, 179, 0.14);
+  --accent-border: rgba(53, 208, 179, 0.36);
 
-/* Final visual overrides. Keep these after the legacy Hextech rules so the
-   refreshed product palette wins in the cascade. */
-.hex-panel,
-.hex-card {
-  background: #171d27;
-  border: 1px solid #2a3546;
-  border-radius: 12px;
-  color: #e8edf4;
-  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.9);
-}
-
-.hex-panel {
-  background-image: none;
-}
-
-.hex-card:hover {
-  background: #1b2330;
-  border-color: #3b4b63;
-}
-
-.hex-title,
-.font-display {
-  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  letter-spacing: -0.02em;
-}
-
-.hex-title {
-  color: #f3f6fa;
-}
-
-.hex-divider {
-  background: #2a3546;
-}
-
-.hex-tab-active {
-  color: #d9fff5;
-  background: rgba(53, 208, 179, 0.12);
-  border-color: rgba(53, 208, 179, 0.35);
-}
-
-.hex-row:hover {
-  background: rgba(53, 208, 179, 0.06);
-}
-
-button {
-  border-radius: 9px;
-}
-
-input[type='text'],
-input[type='password'],
-select,
-textarea {
-  border-radius: 9px;
+  --team-blue: #4f8cff;
+  --team-red: #f06575;
 }
 
 * {
@@ -87,7 +45,7 @@ body {
 }
 
 body {
-  color: #e8ecf3;
+  color: var(--text-primary);
   background-color: var(--bg-base);
   font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
     'HarmonyOS Sans SC', 'Microsoft YaHei', 'Noto Sans SC', Roboto, sans-serif;
@@ -102,92 +60,6 @@ a {
   text-decoration: none;
 }
 
-::selection {
-  background-color: rgba(34, 211, 238, 0.28);
-  color: #ffffff;
-}
-
-/* 键盘焦点：原来全站没有任何 focus 样式，TAB 走一圈看不到落点 */
-:focus-visible {
-  outline: 2px solid rgba(34, 211, 238, 0.6);
-  outline-offset: 2px;
-  border-radius: 6px;
-}
-
-/* 细滚动条，避免默认白条破坏深色玻璃 */
-::-webkit-scrollbar {
-  width: 10px;
-  height: 10px;
-}
-
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.12);
-  border: 3px solid transparent;
-  background-clip: content-box;
-  border-radius: 999px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.22);
-  background-clip: content-box;
-}
-
-@layer components {
-  /* 主要卡片：半透明 + 模糊 + 顶部 1px 高光，背后有光斑才看得出玻璃感 */
-  .glass {
-    background: linear-gradient(180deg, var(--glass-top), var(--glass-bottom));
-    -webkit-backdrop-filter: none;
-    backdrop-filter: none;
-    border: 1px solid var(--line-weak);
-    box-shadow: 0 16px 36px -28px rgba(0, 0, 0, 0.9);
-    border-radius: 14px;
-  }
-
-  /* 弹窗：更厚一层，避免背景内容透过来影响阅读 */
-  .glass-strong {
-    background-image: linear-gradient(
-      180deg,
-      rgba(255, 255, 255, 0.09),
-      rgba(255, 255, 255, 0.035)
-    );
-    background-color: rgba(18, 20, 28, 0.82);
-    -webkit-backdrop-filter: blur(22px) saturate(140%);
-    backdrop-filter: blur(22px) saturate(140%);
-    border: 1px solid var(--line-strong);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.12),
-      0 32px 64px -32px rgba(0, 0, 0, 0.9);
-  }
-
-  /* 卡片内部的凹陷容器（输入框、分段控件、列表底） */
-  .glass-inset {
-    background-color: #0f141c;
-    border: 1px solid var(--line-weak);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.45);
-  }
-
-  /* 展示字体：站酷庆科黄油体（自托管子集，仅覆盖站内用到的字符） */
-  .font-display {
-    font-family: 'ZCOOL QingKe HuangYou', system-ui, -apple-system,
-      'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-    font-weight: 400;
-    letter-spacing: 0.015em;
-  }
-
-  /* 数字对齐：ELO / 胜率 / 排名这类需要按位对齐；数字走 Space Grotesk，中文自动回落 */
-  .tnum {
-    font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI',
-      'PingFang SC', 'Microsoft YaHei', sans-serif;
-    font-variant-numeric: tabular-nums;
-    font-feature-settings: 'tnum' 1;
-  }
-}
-
-/* Product UI refresh: calmer surfaces, one accent, stronger hierarchy. */
 button,
 input,
 select,
@@ -197,10 +69,11 @@ textarea {
 
 button {
   border-radius: 9px;
-  transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, transform 160ms ease;
+  transition: background-color 160ms ease, border-color 160ms ease,
+    color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
 }
 
-button:active {
+button:active:enabled {
   transform: translateY(1px);
 }
 
@@ -211,66 +84,277 @@ textarea {
   border-radius: 9px;
 }
 
-.font-display,
-.hex-title {
-  font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
-  letter-spacing: -0.02em;
+::selection {
+  background-color: rgba(53, 208, 179, 0.28);
+  color: #ffffff;
 }
 
-.hex-panel,
-.hex-card {
-  background: #171d27;
-  border: 1px solid #2a3546;
-  border-radius: 12px;
-  box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.9);
+:focus-visible {
+  outline: 2px solid rgba(53, 208, 179, 0.65);
+  outline-offset: 2px;
+  border-radius: 6px;
 }
 
-.hex-panel {
-  color: #e8edf4;
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
 }
 
-.hex-card:hover {
-  border-color: #3b4b63;
-  background: #1b2330;
+::-webkit-scrollbar-track {
+  background: transparent;
 }
 
-.hex-title {
-  color: #f3f6fa;
+::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.2);
+  border: 2px solid transparent;
+  background-clip: content-box;
+  border-radius: 999px;
 }
 
-.hex-divider {
-  background: #2a3546;
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.34);
+  background-clip: content-box;
 }
 
-.hex-tab-active {
-  color: #d9fff5;
-  background: rgba(53, 208, 179, 0.12);
-  border-color: rgba(53, 208, 179, 0.35);
+@layer components {
+  /* 主面板：实色分层 + 细边框 + 顶部微高光 */
+  .glass {
+    background: linear-gradient(180deg, #141c2a 0%, var(--surface-panel) 100%);
+    border: 1px solid var(--border-subtle);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.045),
+      0 18px 40px -28px rgba(0, 0, 0, 0.85);
+    border-radius: 16px;
+  }
+
+  /* 弹窗与悬浮摘要条：细腻毛玻璃 + 清晰描边 */
+  .glass-strong {
+    background: linear-gradient(
+      180deg,
+      rgba(22, 31, 46, 0.94) 0%,
+      rgba(15, 22, 34, 0.96) 100%
+    );
+    -webkit-backdrop-filter: blur(20px) saturate(135%);
+    backdrop-filter: blur(20px) saturate(135%);
+    border: 1px solid var(--border-default);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.08),
+      0 32px 64px -28px rgba(0, 0, 0, 0.9);
+  }
+
+  /* 凹陷容器（输入框、分段控件、列表底槽） */
+  .glass-inset {
+    background-color: var(--surface-inset);
+    border: 1px solid var(--border-subtle);
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+  }
+
+  /* 次级统计/历史区块面板 */
+  .section-panel {
+    background: linear-gradient(180deg, #131b29 0%, #101723 100%);
+    border: 1px solid var(--border-subtle);
+    border-radius: 16px;
+    box-shadow:
+      inset 0 1px 0 rgba(255, 255, 255, 0.04),
+      0 16px 36px -28px rgba(0, 0, 0, 0.85);
+  }
+
+  /* 标题排版：统一无衬线字体族与清晰字重 */
+  .font-display {
+    font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+      'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+  }
+
+  /* 数字对齐：Space Grotesk + 等宽数字 */
+  .tnum {
+    font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI',
+      'PingFang SC', 'Microsoft YaHei', sans-serif;
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: 'tnum' 1;
+  }
+
+  /* 兼容 /stats 与 StatsPanel 的语义类（单一定义，与主站视觉统一） */
+  .hex-panel,
+  .hex-card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: 12px;
+    color: var(--text-primary);
+    box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.9);
+  }
+
+  .hex-card {
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .hex-card:hover {
+    background: var(--surface-raised);
+    border-color: var(--border-default);
+  }
+
+  .hex-title {
+    font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
+      'Microsoft YaHei', sans-serif;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    color: var(--text-primary);
+  }
+
+  .hex-tech {
+    font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+  }
+
+  .hex-label {
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .hex-divider {
+    height: 1px;
+    background: var(--border-subtle);
+  }
+
+  .hex-tab {
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--text-muted);
+    border: 1px solid transparent;
+    border-radius: 8px;
+    transition: color 150ms ease, border-color 150ms ease,
+      background-color 150ms ease;
+  }
+
+  .hex-tab-active {
+    color: #d9fff5;
+    background: var(--accent-soft);
+    border-color: var(--accent-border);
+  }
+
+  .hex-bar {
+    height: 4px;
+    border-radius: 999px;
+    background: rgba(148, 163, 184, 0.16);
+    overflow: hidden;
+  }
+
+  .hex-bar > span {
+    display: block;
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+  }
+
+  .hex-pos {
+    display: inline-block;
+    padding: 1px 6px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.4;
+  }
+
+  .hex-pos-top {
+    background: rgba(217, 134, 78, 0.18);
+    color: #e9a372;
+    border: 1px solid rgba(217, 134, 78, 0.3);
+  }
+
+  .hex-pos-jungle {
+    background: rgba(53, 208, 179, 0.16);
+    color: #5eead4;
+    border: 1px solid rgba(53, 208, 179, 0.28);
+  }
+
+  .hex-pos-mid {
+    background: rgba(167, 139, 250, 0.16);
+    color: #c4b5fd;
+    border: 1px solid rgba(167, 139, 250, 0.28);
+  }
+
+  .hex-pos-bottom {
+    background: rgba(244, 114, 128, 0.16);
+    color: #fda4af;
+    border: 1px solid rgba(244, 114, 128, 0.28);
+  }
+
+  .hex-pos-support {
+    background: rgba(96, 165, 250, 0.16);
+    color: #93c5fd;
+    border: 1px solid rgba(96, 165, 250, 0.28);
+  }
+
+  .hex-side-blue {
+    background: linear-gradient(90deg, rgba(79, 140, 255, 0.12), rgba(79, 140, 255, 0.01));
+    border-left: 2px solid rgba(79, 140, 255, 0.65);
+  }
+
+  .hex-side-red {
+    background: linear-gradient(90deg, rgba(240, 101, 117, 0.12), rgba(240, 101, 117, 0.01));
+    border-left: 2px solid rgba(240, 101, 117, 0.65);
+  }
+
+  .hex-row {
+    border-bottom: 1px solid var(--border-subtle);
+    transition: background-color 120ms ease;
+  }
+
+  .hex-row:hover {
+    background: rgba(53, 208, 179, 0.05);
+  }
+
+  .hex-badge {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    line-height: 15px;
+    letter-spacing: 0.04em;
+  }
+
+  .hex-badge-mvp {
+    color: #171204;
+    background: #eab308;
+  }
+
+  .hex-badge-svp {
+    color: #06201c;
+    background: #35d0b3;
+  }
 }
 
 @layer utilities {
-  /* 背景氛围：只保留两团极淡的光 + 一层细网格，原来 5 层（光斑×2、orb、网格、斜线）太吵 */
+  /* 背景氛围：顶部极淡青蓝光晕 + 渐隐细网格 */
   .aurora-bg {
     position: fixed;
     inset: 0;
     z-index: 0;
     overflow: hidden;
     pointer-events: none;
-    background: radial-gradient(80% 55% at 50% -10%, rgba(53, 208, 179, 0.11), transparent 70%);
+    background:
+      radial-gradient(75% 48% at 50% -12%, rgba(53, 208, 179, 0.1), transparent 72%),
+      radial-gradient(45% 36% at 88% 8%, rgba(79, 140, 255, 0.06), transparent 70%);
   }
 
   .aurora-bg::before {
     content: '';
     position: absolute;
     inset: 0;
-    background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
-    background-size: 80px 80px;
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent 58%);
-    mask-image: linear-gradient(to bottom, black, transparent 58%);
+    background-image:
+      linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+    background-size: 72px 72px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 52%);
+    mask-image: linear-gradient(to bottom, black, transparent 52%);
   }
 }
 
-/* 尊重系统的减少动效设置 */
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -279,192 +363,5 @@ textarea {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-/* ---------------------------------------------------------------
- * 海克斯（Hextech）风格 —— 赛事数据面板用
- * 取自英雄联盟官方视觉：深黑底 + 金 #C89B3C + 青 #0AC8B9 + 切角
- * ------------------------------------------------------------- */
-:root {
-  --hex-abyss: #010a13;
-  --hex-deep: #0a1428;
-  --hex-card: #1e2328;
-  --hex-gold: #c89b3c;
-  --hex-gold-bright: #f7efdd;
-  --hex-teal: #0ac8b9;
-  --hex-crimson: #e84057;
-  --hex-text: #d8ccb2;
-  --hex-text-dim: #a49c88;
-  --hex-muted: #857e6f;
-  --hex-line: rgba(200, 155, 60, 0.18);
-  --hex-line-strong: rgba(200, 155, 60, 0.38);
-  --hex-bevel: polygon(
-    0 0,
-    calc(100% - 10px) 0,
-    100% 10px,
-    100% 100%,
-    10px 100%,
-    0 calc(100% - 10px)
-  );
-}
-
-@layer components {
-  .hex-panel {
-    background: linear-gradient(180deg, #1d2738 0%, #141c2a 100%);
-    border: 1px solid rgba(200, 155, 60, 0.42);
-    border-radius: 4px;
-    color: var(--hex-text);
-    box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 0 0 1px rgba(0, 0, 0, 0.45),
-      0 22px 48px -30px #000;
-  }
-
-  .hex-card {
-    background: linear-gradient(180deg, #242f40 0%, #18202e 100%);
-    border: 1px solid rgba(200, 155, 60, 0.3);
-    border-radius: 3px;
-    color: var(--hex-text);
-    transition: border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .hex-card:hover {
-    border-color: rgba(200, 155, 60, 0.6);
-  }
-
-  .hex-title {
-    font-family: 'ZCOOL QingKe HuangYou', var(--font-sans, system-ui), sans-serif;
-    letter-spacing: 0.06em;
-    color: var(--hex-gold-bright);
-  }
-
-  .hex-tech {
-    font-family: 'Bahnschrift', 'DIN Alternate', 'Segoe UI', system-ui, sans-serif;
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.02em;
-  }
-
-  .hex-label {
-    font-size: 10px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--hex-muted);
-  }
-
-  .hex-divider {
-    height: 1px;
-    background: linear-gradient(
-      90deg,
-      transparent,
-      rgba(200, 155, 60, 0.45),
-      transparent
-    );
-  }
-
-  .hex-tab {
-    padding: 6px 14px;
-    font-size: 12px;
-    color: var(--hex-text-dim);
-    border: 1px solid transparent;
-    transition: color 0.15s ease, border-color 0.15s ease, background 0.15s ease;
-  }
-
-  .hex-tab-active {
-    color: var(--hex-gold-bright);
-    background: rgba(200, 155, 60, 0.12);
-    border-color: var(--hex-line-strong);
-  }
-
-  .hex-bar {
-    height: 4px;
-    background: rgba(200, 155, 60, 0.12);
-    overflow: hidden;
-  }
-
-  .hex-bar > span {
-    display: block;
-    height: 100%;
-    background: linear-gradient(90deg, var(--hex-gold), #e8c87a);
-  }
-}
-
-/* 对局详情里用到的紧凑行 / 位置标签（照参考站的比例做） */
-@layer components {
-  .hex-pos {
-    display: inline-block;
-    padding: 1px 6px;
-    border-radius: 2px;
-    font-size: 11px;
-    font-weight: 600;
-    line-height: 1.4;
-  }
-
-  .hex-pos-top {
-    background: rgba(205, 109, 55, 0.22);
-    color: #cd6d37;
-    border: 1px solid rgba(205, 109, 55, 0.3);
-  }
-
-  .hex-pos-jungle {
-    background: rgba(10, 200, 185, 0.22);
-    color: #0ac8b9;
-    border: 1px solid rgba(10, 200, 185, 0.3);
-  }
-
-  .hex-pos-mid {
-    background: rgba(155, 125, 204, 0.22);
-    color: #9b7dcc;
-    border: 1px solid rgba(155, 125, 204, 0.3);
-  }
-
-  .hex-pos-bottom {
-    background: rgba(232, 64, 87, 0.22);
-    color: #e84057;
-    border: 1px solid rgba(232, 64, 87, 0.3);
-  }
-
-  .hex-pos-support {
-    background: rgba(0, 191, 255, 0.22);
-    color: #00bfff;
-    border: 1px solid rgba(0, 191, 255, 0.3);
-  }
-
-  .hex-side-blue {
-    background: linear-gradient(90deg, rgba(0, 191, 255, 0.1), rgba(0, 191, 255, 0.01));
-    border-left: 2px solid rgba(0, 191, 255, 0.6);
-  }
-
-  .hex-side-red {
-    background: linear-gradient(90deg, rgba(232, 64, 87, 0.1), rgba(232, 64, 87, 0.01));
-    border-left: 2px solid rgba(232, 64, 87, 0.6);
-  }
-
-  .hex-row {
-    border-bottom: 1px solid rgba(255, 255, 255, 0.07);
-    transition: background 0.12s ease;
-  }
-
-  .hex-row:hover {
-    background: rgba(200, 155, 60, 0.06);
-  }
-
-  .hex-badge {
-    display: inline-block;
-    padding: 0 4px;
-    font-size: 9px;
-    font-weight: 700;
-    line-height: 14px;
-    letter-spacing: 0.04em;
-  }
-
-  .hex-badge-mvp {
-    color: #06121a;
-    background: #c89b3c;
-  }
-
-  .hex-badge-svp {
-    color: #06121a;
-    background: #0ac8b9;
   }
 }

@@ -18,7 +18,7 @@ function ChampionIcon({
   if (failed) {
     return (
       <div
-        className={`${sizeClass} flex flex-shrink-0 items-center justify-center rounded-md border border-white/10 bg-cyan-500/10 text-[11px] font-semibold text-cyan-200`}
+        className={`${sizeClass} flex flex-shrink-0 items-center justify-center rounded-md border border-slate-400/20 bg-teal-400/10 text-xs font-semibold text-teal-200`}
       >
         {name.slice(0, 1)}
       </div>
@@ -32,7 +32,7 @@ function ChampionIcon({
       alt={name}
       loading="lazy"
       onError={() => setFailed(true)}
-      className={`${sizeClass} flex-shrink-0 rounded-md border border-white/10 object-cover`}
+      className={`${sizeClass} flex-shrink-0 rounded-md border border-slate-400/20 object-cover`}
     />
   );
 }
@@ -51,27 +51,29 @@ export default function ChampionPickCard({
 
   if (compact) {
     const compactWinColor =
-      champion.winRate >= 50 ? 'text-emerald-300' : 'text-red-300';
+      champion.winRate >= 50 ? 'text-emerald-300' : 'text-rose-300';
 
     return (
       <div
         title={title}
-        className="flex h-full min-w-0 flex-col items-center gap-0.5 rounded-lg border border-white/10 bg-white/[0.04] px-1 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
+        className="flex h-full min-w-0 flex-col items-center gap-1 rounded-lg border border-slate-400/10 bg-[#0b111b]/70 px-1.5 py-2 transition-colors hover:border-teal-400/35"
       >
-        <ChampionIcon name={champion.name} url={champion.imageUrl} sizeClass="h-8 w-8" />
+        <ChampionIcon
+          name={champion.name}
+          url={champion.imageUrl}
+          sizeClass="h-8 w-8"
+        />
 
-        {/* 名字固定两行高度并居中：1 行 / 2 行的卡片内部对齐一致，不会一高一低 */}
-        <div className="flex h-[22px] w-full items-center justify-center">
-          <span className="line-clamp-2 text-center text-[10px] font-medium leading-[11px] text-gray-200">
+        <div className="flex h-[26px] w-full items-center justify-center">
+          <span className="line-clamp-2 text-center text-[11px] font-medium leading-[13px] text-slate-200">
             {champion.name}
           </span>
         </div>
 
-        {/* 3 个英雄时也要能看到胜率/登场率：两个数字靠颜色区分，不加文字前缀 */}
-        <div className="tnum flex items-center gap-1 text-[9px] leading-none">
+        <div className="tnum flex items-center gap-1 text-[10px] leading-none">
           <span className={compactWinColor}>{champion.winRate.toFixed(1)}</span>
-          <span className="h-2 w-px bg-white/15" />
-          <span className="text-sky-300/75">{champion.pickRate.toFixed(1)}</span>
+          <span className="h-2 w-px bg-slate-600" />
+          <span className="text-slate-300">{champion.pickRate.toFixed(1)}</span>
         </div>
       </div>
     );
@@ -79,26 +81,30 @@ export default function ChampionPickCard({
 
   const winColor =
     champion.winRate >= 50
-      ? 'bg-emerald-500/10 text-emerald-300 border-emerald-500/20'
-      : 'bg-red-500/10 text-red-300 border-red-500/20';
+      ? 'bg-emerald-400/10 text-emerald-300 border-emerald-400/25'
+      : 'bg-rose-400/10 text-rose-300 border-rose-400/25';
 
   return (
     <div
       title={title}
-      className="flex min-w-0 items-start gap-1.5 rounded-lg border border-white/10 bg-white/[0.04] px-1.5 py-1.5 shadow-sm transition-colors hover:border-cyan-400/30"
+      className="flex min-w-0 items-center gap-2 rounded-lg border border-slate-400/10 bg-[#0b111b]/70 px-2 py-2 transition-colors hover:border-teal-400/35"
     >
-      <ChampionIcon name={champion.name} url={champion.imageUrl} sizeClass="h-8 w-8" />
+      <ChampionIcon
+        name={champion.name}
+        url={champion.imageUrl}
+        sizeClass="h-8 w-8"
+      />
       <div className="min-w-0 flex-1">
-        <div className="text-[11px] font-semibold leading-tight text-gray-100 break-words">
+        <div className="break-words text-xs font-semibold leading-tight text-slate-100">
           {champion.name}
         </div>
-        <div className="mt-1 flex flex-wrap items-center gap-1">
+        <div className="tnum mt-1 flex flex-wrap items-center gap-1">
           <span
-            className={`inline-flex items-center rounded border px-1 py-0.5 text-[9px] font-medium leading-none ${winColor}`}
+            className={`inline-flex items-center rounded border px-1.5 py-0.5 text-[10px] font-medium leading-none ${winColor}`}
           >
             胜 {champion.winRate.toFixed(1)}%
           </span>
-          <span className="inline-flex items-center rounded border border-sky-500/20 bg-sky-500/10 px-1 py-0.5 text-[9px] font-medium leading-none text-sky-300">
+          <span className="inline-flex items-center rounded border border-slate-400/20 bg-slate-700/35 px-1.5 py-0.5 text-[10px] font-medium leading-none text-slate-300">
             登 {champion.pickRate.toFixed(1)}%
           </span>
         </div>

@@ -12,23 +12,9 @@ import {
   type Position,
 } from '@/data/players';
 import { TIER_HISTORY, isUpgrade } from '@/data/tier-history';
+import { POSITION_META } from '@/lib/ui/theme';
+import { ChartIcon, SwordsIcon } from '@/components/ui/Icons';
 import TierHistorySection from './TierHistorySection';
-
-const POS_LABEL: Record<string, string> = {
-  top: '上单',
-  jungle: '打野',
-  mid: '中单',
-  adc: 'AD',
-  support: '辅助',
-};
-
-const POS_COLOR: Record<string, string> = {
-  top: '#CD6D37',
-  jungle: '#0AC8B9',
-  mid: '#9B7DCC',
-  adc: '#E84057',
-  support: '#00BFFF',
-};
 
 function pct(value: number): string {
   return `${Math.round(value * 100)}%`;
@@ -124,15 +110,15 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
 
   if (loading && !stats) {
     return (
-      <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <p className="py-6 text-center text-xs text-gray-500">正在读取对局统计…</p>
+      <section className="section-panel mt-6 p-5 sm:p-6">
+        <p className="py-6 text-center text-xs text-slate-400">正在读取对局统计…</p>
       </section>
     );
   }
 
   if (error) {
     return (
-      <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+      <section className="section-panel mt-6 p-5 sm:p-6">
         <p className="py-6 text-center text-xs text-rose-300">{error}</p>
       </section>
     );
@@ -167,9 +153,12 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
 
   if (!overview || overview.settledSessions === 0) {
     return (
-      <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
-        <h2 className="font-display text-xl text-white">📊 对局统计</h2>
-        <p className="mt-2 text-xs text-gray-500">
+      <section className="section-panel mt-6 p-5 sm:p-6">
+        <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
+          <ChartIcon size={17} className="text-teal-300" />
+          对局统计
+        </h2>
+        <p className="mt-2 text-xs text-slate-400">
           还没有已结算的对局。管理员登录后，在「分组历史 → 待结算」里给每场抽签记录输赢，
           这里就会出现玩家胜率、位置胜率、队友/对手和英雄胜率。
         </p>
@@ -178,33 +167,36 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
   }
 
   return (
-    <section className="mt-6 rounded-2xl border border-white/10 bg-white/[0.03] p-5">
+    <section className="section-panel mt-6 p-5 sm:p-6">
       <header className="mb-4">
-        <h2 className="font-display text-xl text-white">📊 对局统计</h2>
-        <p className="mt-1 text-xs text-gray-500">
-          只统计已结算的 {overview.settledSessions} 场，和上面的抽签次数分开
+        <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
+          <ChartIcon size={17} className="text-teal-300" />
+          对局统计
+        </h2>
+        <p className="mt-1 text-xs text-slate-400">
+          只统计已结算的 {overview.settledSessions} 场，和抽签次数分开计算
         </p>
       </header>
 
       {/* 总览 */}
-      <div className="mb-5 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-          <div className="text-[11px] text-gray-500">已结算对局</div>
+      <div className="mb-6 grid gap-3 sm:grid-cols-3">
+        <div className="rounded-xl border border-slate-400/10 bg-[#161f2e] p-4">
+          <div className="text-xs text-slate-400">已结算对局</div>
           <div className="tnum mt-1 text-2xl font-bold text-white">
             {overview.settledSessions}
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-          <div className="text-[11px] text-gray-500">赛前预测命中</div>
-          <div className="tnum mt-1 text-2xl font-bold text-cyan-300">
+        <div className="rounded-xl border border-slate-400/10 bg-[#161f2e] p-4">
+          <div className="text-xs text-slate-400">赛前预测命中</div>
+          <div className="tnum mt-1 text-2xl font-bold text-teal-300">
             {overview.predict.samples > 0 ? pct(overview.predict.hitRate) : '-'}
           </div>
-          <div className="mt-0.5 text-[10px] text-gray-600">
+          <div className="mt-0.5 text-[11px] text-slate-400">
             {overview.predict.hits}/{overview.predict.samples} 场（分差为 0 不计）
           </div>
         </div>
-        <div className="rounded-xl border border-white/10 bg-white/[0.03] p-3">
-          <div className="text-[11px] text-gray-500">玩家</div>
+        <div className="rounded-xl border border-slate-400/10 bg-[#161f2e] p-4">
+          <div className="text-xs text-slate-400">参战玩家</div>
           <div className="tnum mt-1 text-2xl font-bold text-white">{players.length}</div>
         </div>
       </div>
@@ -212,20 +204,20 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       {/* 玩家胜率 */}
       <div className="mb-6">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-display text-base text-gray-200">玩家实际胜率</h3>
-          <span className="text-[10px] text-gray-600">
-            点表头「场次 / 胜率 / 均加权」可切换正序倒序
+          <h3 className="text-sm font-semibold text-slate-100">玩家实际胜率</h3>
+          <span className="text-[11px] text-slate-400">
+            点表头「场次 / 胜率 / 均加权」可切换排序
           </span>
         </div>
-        <p className="mb-2 text-[11px] text-gray-500">
-          默认按「综合分」排：胜率向 50% 收缩（3 场先验），场次少不会因为 1 胜 0 负排到第一
+        <p className="mb-2.5 mt-0.5 text-xs text-slate-400">
+          默认按「综合分」排：胜率向 50% 收缩（3 场先验），避免 1 胜 0 负直接排第一
         </p>
 
         <div className="overflow-x-auto">
           <table className="w-full border-collapse text-xs">
             <thead>
-              <tr className="border-b border-white/10 text-left text-[11px] text-gray-500">
-                <th className="py-1.5 pl-1 font-normal">玩家</th>
+              <tr className="border-b border-slate-400/15 text-left text-[11px] text-slate-400">
+                <th className="py-2 pl-1 font-medium">玩家</th>
                 {([
                   ['games', '场次'],
                   ['winRate', '胜率'],
@@ -234,24 +226,24 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                   const active = sort?.key === key;
 
                   return (
-                    <th key={key} className="py-1.5 font-normal">
+                    <th key={key} className="py-2 font-medium">
                       <button
                         onClick={() => cycleSort(key)}
-                        className={`inline-flex items-center gap-0.5 transition-colors hover:text-gray-200 ${
-                          active ? 'text-cyan-300' : ''
+                        className={`inline-flex items-center gap-0.5 transition-colors hover:text-slate-100 ${
+                          active ? 'text-teal-300' : ''
                         }`}
                         title={`按${label}排序`}
                       >
                         {label}
-                        <span className="text-[9px]">
+                        <span className="text-[10px]">
                           {active ? (sort?.dir === 'desc' ? '▼' : '▲') : '⇅'}
                         </span>
                       </button>
                     </th>
                   );
                 })}
-                <th className="py-1.5 font-normal">位置胜率</th>
-                <th className="py-1.5 pr-1 font-normal">状态</th>
+                <th className="py-2 font-medium">位置胜率</th>
+                <th className="py-2 pr-1 font-medium">状态</th>
               </tr>
             </thead>
             <tbody className="tnum">
@@ -262,21 +254,20 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                 return (
                     <tr
                       key={player.name}
-                      className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
+                      className="border-b border-slate-400/10 transition-colors hover:bg-white/[0.03]"
                     >
-                      <td className="py-1.5 pl-1 font-medium text-gray-200">
+                      <td className="py-2 pl-1 font-medium text-slate-100">
                         {hasHistory ? (
                           <span
                             className="cursor-help"
                             title={historyTooltip(player.name, history)}
                           >
                             {player.name}
-                            {/* 最近一次调整的方向：升级绿↑ / 降级红↓ */}
                             <span
-                              className={`ml-0.5 text-[11px] font-bold ${
+                              className={`ml-1 text-[11px] font-bold ${
                                 isUpgrade(history[0].from, history[0].to)
-                                  ? 'text-emerald-400'
-                                  : 'text-rose-400'
+                                  ? 'text-emerald-300'
+                                  : 'text-rose-300'
                               }`}
                             >
                               {isUpgrade(history[0].from, history[0].to) ? '↑' : '↓'}
@@ -286,26 +277,26 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                           player.name
                         )}
                       </td>
-                      <td className="py-1.5 text-gray-400">{player.games}</td>
+                      <td className="py-2 text-slate-300">{player.games}</td>
                       <td
-                        className={`py-1.5 font-semibold ${
+                        className={`py-2 font-semibold ${
                           player.winRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
                         }`}
                       >
                         {pct(player.winRate)}
-                        <span className="ml-1 text-[10px] text-gray-600">
+                        <span className="ml-1.5 text-[11px] font-normal text-slate-400">
                           {player.wins}/{player.games}
                         </span>
                       </td>
-                      <td className="py-1.5 text-gray-400">
+                      <td className="py-2 text-slate-300">
                         {player.avgWeightElo.toFixed(1)}
                       </td>
-                      <td className="py-1.5 text-[10px] text-gray-500">
+                      <td className="py-2 text-[11px] text-slate-400">
                         {player.positions
                           .map((item) => `${item.label} ${pct(item.winRate)}（${item.games}）`)
                           .join(' · ') || '-'}
                       </td>
-                      <td className="py-1.5 pr-1">
+                      <td className="py-2 pr-1">
                         <StreakBadge streak={player.streak} />
                       </td>
                     </tr>
@@ -321,26 +312,26 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       <TierHistorySection />
 
       {/* 队友 / 对手 */}
-      <div className="mb-6 grid gap-6 lg:grid-cols-2">
+      <div className="mb-6 mt-6 grid gap-6 lg:grid-cols-2">
         <div>
-          <h3 className="font-display text-base text-gray-200">最佳队友</h3>
-          <p className="mb-2 text-[11px] text-gray-500">同队胜率</p>
+          <h3 className="text-sm font-semibold text-slate-100">最佳队友</h3>
+          <p className="mb-2 mt-0.5 text-xs text-slate-400">同队胜率</p>
 
           {teammates.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
+            <p className="py-4 text-center text-xs text-slate-400">暂无数据</p>
           ) : (
-            <ul className="space-y-1">
+            <ul className="space-y-1.5">
               {teammates.slice(0, 8).map((pair) => (
                 <li
                   key={`${pair.a}-${pair.b}`}
-                  className="flex items-center justify-between gap-2 rounded border border-white/[0.06] px-2 py-1 text-[11px]"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-400/10 bg-[#161f2e]/70 px-3 py-1.5 text-xs"
                 >
-                  <span className="text-gray-300">
+                  <span className="text-slate-200">
                     {pair.a} + {pair.b}
                   </span>
-                  <span className="tnum text-emerald-300">
+                  <span className="tnum font-medium text-emerald-300">
                     {pct(pair.winRate)}
-                    <span className="ml-1 text-gray-600">{pair.games} 场</span>
+                    <span className="ml-1.5 font-normal text-slate-400">{pair.games} 场</span>
                   </span>
                 </li>
               ))}
@@ -349,26 +340,26 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
         </div>
 
         <div>
-          <h3 className="font-display text-base text-gray-200">最难对手</h3>
-          <p className="mb-2 text-[11px] text-gray-500">
+          <h3 className="text-sm font-semibold text-slate-100">最难对手</h3>
+          <p className="mb-2 mt-0.5 text-xs text-slate-400">
             作为对手时的胜率（越低越难打）
           </p>
 
           {opponents.length === 0 ? (
-            <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
+            <p className="py-4 text-center text-xs text-slate-400">暂无数据</p>
           ) : (
-            <ul className="space-y-1">
+            <ul className="space-y-1.5">
               {opponents.slice(0, 8).map((pair) => (
                 <li
                   key={`${pair.a}-${pair.b}`}
-                  className="flex items-center justify-between gap-2 rounded border border-white/[0.06] px-2 py-1 text-[11px]"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-400/10 bg-[#161f2e]/70 px-3 py-1.5 text-xs"
                 >
-                  <span className="text-gray-300">
+                  <span className="text-slate-200">
                     {pair.a} vs {pair.b}
                   </span>
-                  <span className="tnum text-rose-300">
+                  <span className="tnum font-medium text-rose-300">
                     {pct(pair.winRate)}
-                    <span className="ml-1 text-gray-600">{pair.games} 场</span>
+                    <span className="ml-1.5 font-normal text-slate-400">{pair.games} 场</span>
                   </span>
                 </li>
               ))}
@@ -379,75 +370,82 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
 
       {/* 对位胜率 */}
       <div className="mb-6">
-        <div className="flex flex-wrap items-baseline justify-between gap-2">
-          <h3 className="font-display text-base text-gray-200">⚔️ 对位胜率</h3>
-          <div className="flex flex-wrap gap-1">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
+            <SwordsIcon size={14} className="text-teal-300" />
+            对位胜率
+          </h3>
+          <div className="glass-inset flex flex-wrap gap-1 rounded-lg p-1">
             {(['all', 'top', 'jungle', 'mid', 'adc', 'support'] as const).map((value) => (
               <button
                 key={value}
                 onClick={() => setMatchupPos(value)}
-                className={`rounded-lg px-2 py-0.5 text-[11px] transition-colors ${
+                className={`rounded-md px-2 py-0.5 text-[11px] transition-colors ${
                   matchupPos === value
-                    ? 'bg-cyan-400/20 text-cyan-200'
-                    : 'text-gray-500 hover:text-gray-300'
+                    ? 'bg-teal-400/20 font-medium text-teal-200 ring-1 ring-inset ring-teal-400/35'
+                    : 'text-slate-400 hover:text-slate-200'
                 }`}
               >
-                {value === 'all' ? '全部' : POS_LABEL[value]}
+                {value === 'all' ? '全部' : POSITION_META[value].zh}
               </button>
             ))}
           </div>
         </div>
-        <p className="mb-2 text-[11px] text-gray-500">
+        <p className="mb-2 mt-1 text-xs text-slate-400">
           同位置对决（蓝方 vs 红方），只统计已结算的对局；胜负按队伍结果算
         </p>
 
         {filteredMatchups.length === 0 ? (
-          <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
+          <p className="py-4 text-center text-xs text-slate-400">暂无数据</p>
         ) : (
           <div className="max-h-[360px] overflow-y-auto">
             <table className="w-full border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-left text-[11px] text-gray-500">
-                  <th className="py-1.5 pl-1 font-normal">位置</th>
-                  <th className="py-1.5 font-normal">蓝方</th>
-                  <th className="py-1.5 font-normal">红方</th>
-                  <th className="py-1.5 font-normal">场次</th>
-                  <th className="py-1.5 font-normal">战绩</th>
-                  <th className="py-1.5 pr-1 font-normal">蓝方胜率</th>
+                <tr className="border-b border-slate-400/15 text-left text-[11px] text-slate-400">
+                  <th className="py-2 pl-1 font-medium">位置</th>
+                  <th className="py-2 font-medium">蓝方</th>
+                  <th className="py-2 font-medium">红方</th>
+                  <th className="py-2 font-medium">场次</th>
+                  <th className="py-2 font-medium">战绩</th>
+                  <th className="py-2 pr-1 font-medium">蓝方胜率</th>
                 </tr>
               </thead>
               <tbody className="tnum">
-                {filteredMatchups.map((item) => (
-                  <tr
-                    key={`${item.position}-${item.a}-${item.b}`}
-                    className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
-                  >
-                    <td className="py-1.5 pl-1">
-                      <span
-                        className="rounded-sm px-1 text-[10px] leading-4"
-                        style={{
-                          color: POS_COLOR[item.position],
-                          background: `${POS_COLOR[item.position]}1f`,
-                        }}
-                      >
-                        {POS_LABEL[item.position] ?? item.position}
-                      </span>
-                    </td>
-                    <td className="py-1.5 font-medium text-gray-200">{item.a}</td>
-                    <td className="py-1.5 text-gray-400">{item.b}</td>
-                    <td className="py-1.5 text-gray-500">{item.games}</td>
-                    <td className="py-1.5 text-gray-400">
-                      {item.aWins}:{item.games - item.aWins}
-                    </td>
-                    <td
-                      className={`py-1.5 pr-1 font-semibold ${
-                        item.aWinRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
-                      }`}
+                {filteredMatchups.map((item) => {
+                  const posMeta = POSITION_META[item.position as Position];
+
+                  return (
+                    <tr
+                      key={`${item.position}-${item.a}-${item.b}`}
+                      className="border-b border-slate-400/10 transition-colors hover:bg-white/[0.03]"
                     >
-                      {pct(item.aWinRate)}
-                    </td>
-                  </tr>
-                ))}
+                      <td className="py-2 pl-1">
+                        <span
+                          className="rounded px-1.5 py-0.5 text-[10px] font-medium leading-4"
+                          style={{
+                            color: posMeta?.color ?? '#94a3b8',
+                            backgroundColor: posMeta?.bg ?? 'rgba(148,163,184,0.14)',
+                          }}
+                        >
+                          {posMeta?.zh ?? item.position}
+                        </span>
+                      </td>
+                      <td className="py-2 font-medium text-slate-100">{item.a}</td>
+                      <td className="py-2 text-slate-300">{item.b}</td>
+                      <td className="py-2 text-slate-400">{item.games}</td>
+                      <td className="py-2 text-slate-300">
+                        {item.aWins}:{item.games - item.aWins}
+                      </td>
+                      <td
+                        className={`py-2 pr-1 font-semibold ${
+                          item.aWinRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
+                        }`}
+                      >
+                        {pct(item.aWinRate)}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>
@@ -456,40 +454,40 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
 
       {/* 英雄胜率 */}
       <div>
-        <h3 className="font-display text-base text-gray-200">英雄胜率</h3>
-        <p className="mb-2 text-[11px] text-gray-500">
+        <h3 className="text-sm font-semibold text-slate-100">英雄胜率</h3>
+        <p className="mb-2 mt-0.5 text-xs text-slate-400">
           抽到该英雄时的队伍胜率
         </p>
 
         {champions.length === 0 ? (
-          <p className="py-4 text-center text-xs text-gray-500">暂无数据</p>
+          <p className="py-4 text-center text-xs text-slate-400">暂无数据</p>
         ) : (
           <div className="max-h-[360px] overflow-y-auto">
             <table className="w-full border-collapse text-xs">
               <thead>
-                <tr className="border-b border-white/10 text-left text-[11px] text-gray-500">
-                  <th className="py-1.5 pl-1 font-normal">英雄</th>
-                  <th className="py-1.5 font-normal">出场</th>
-                  <th className="py-1.5 font-normal">胜率</th>
-                  <th className="py-1.5 pr-1 font-normal">分位置</th>
+                <tr className="border-b border-slate-400/15 text-left text-[11px] text-slate-400">
+                  <th className="py-2 pl-1 font-medium">英雄</th>
+                  <th className="py-2 font-medium">出场</th>
+                  <th className="py-2 font-medium">胜率</th>
+                  <th className="py-2 pr-1 font-medium">分位置</th>
                 </tr>
               </thead>
               <tbody className="tnum">
                 {champions.map((champion) => (
                   <tr
                     key={champion.key}
-                    className="border-b border-white/5 transition-colors hover:bg-white/[0.03]"
+                    className="border-b border-slate-400/10 transition-colors hover:bg-white/[0.03]"
                   >
-                    <td className="py-1.5 pl-1 font-medium text-gray-200">{champion.name}</td>
-                    <td className="py-1.5 text-gray-400">{champion.picks}</td>
+                    <td className="py-2 pl-1 font-medium text-slate-100">{champion.name}</td>
+                    <td className="py-2 text-slate-300">{champion.picks}</td>
                     <td
-                      className={`py-1.5 font-semibold ${
+                      className={`py-2 font-semibold ${
                         champion.winRate >= 0.5 ? 'text-emerald-300' : 'text-rose-300'
                       }`}
                     >
                       {pct(champion.winRate)}
                     </td>
-                    <td className="py-1.5 pr-1 text-[10px] text-gray-500">
+                    <td className="py-2 pr-1 text-[11px] text-slate-400">
                       {champion.positions
                         .map((item) => `${item.label} ${item.wins}/${item.games}`)
                         .join(' · ')}
