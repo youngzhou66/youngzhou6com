@@ -68,7 +68,7 @@ export default {
     }
 
     if (path === '/api/game-stats' && request.method === 'GET') {
-      return handleGameStatsGet(env, cors);
+      return handleGameStatsGet(url, env, cors);
     }
 
     return json({ ok: false, error: 'not_found' }, 404, cors);

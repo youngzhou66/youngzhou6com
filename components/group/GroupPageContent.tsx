@@ -68,7 +68,7 @@ import {
 } from '@/components/ui/Icons';
 
 /** 当前版本：改了版本号，版本公告会重新弹一次 */
-const APP_VERSION = '2.4.0';
+const APP_VERSION = '2.5.0';
 const ANNOUNCEMENT_SEEN_KEY = 'lol:announcement-seen';
 
 export default function GroupPageContent() {

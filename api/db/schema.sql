@@ -58,6 +58,7 @@ CREATE INDEX IF NOT EXISTS idx_participants_win ON participants (player_name, wi
 CREATE TABLE IF NOT EXISTS group_sessions (
   id          TEXT PRIMARY KEY,
   created_at  TEXT NOT NULL,
+  game_mode   TEXT NOT NULL DEFAULT 'rift',
   mode        TEXT NOT NULL,
   threshold   REAL NOT NULL DEFAULT 0.1,
   diff        REAL NOT NULL DEFAULT 0,
@@ -84,6 +85,7 @@ CREATE TABLE IF NOT EXISTS group_champions (
 );
 
 CREATE INDEX IF NOT EXISTS idx_group_sessions_created ON group_sessions (created_at DESC);
+CREATE INDEX IF NOT EXISTS idx_group_sessions_mode_created ON group_sessions (game_mode, created_at DESC);
 CREATE INDEX IF NOT EXISTS idx_group_entries_player ON group_entries (player_name);
 CREATE INDEX IF NOT EXISTS idx_group_entries_session ON group_entries (session_id);
 CREATE INDEX IF NOT EXISTS idx_group_champions_name ON group_champions (champion_name);

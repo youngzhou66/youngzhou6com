@@ -14,6 +14,11 @@ export interface Player {
   name: string;
   positions: Record<Position, TierKey>;
   /**
+   * 海斗（海克斯大乱斗）专属评级，不绑定位置。
+   * 未填写时默认视为 'npc'（白金 / 100 ELO）。
+   */
+  haidouTier?: TierKey;
+  /**
    * 玩家标签，纯展示信息，不参与分组计算。
    * 常驻成员直接写在这里（进 git，所有人可见）；
    * 临时玩家的标签在页面「添加玩家」时确定，存浏览器本地，见 lib/players/。
@@ -47,6 +52,13 @@ export const POSITION_LABELS: Record<Position, { zh: string; en: string; icon: s
   adc:     { zh: 'AD',   en: 'ADC',     icon: '🏹' },
   support: { zh: '辅助', en: 'Support', icon: '💚' },
 };
+
+export const DEFAULT_HAIDOU_TIER: TierKey = 'npc';
+
+/** 获取玩家的海斗专属评级（未配置时默认 NPC / 白金） */
+export function haidouTierOf(player: Pick<Player, 'haidouTier'>): TierKey {
+  return player.haidouTier ?? DEFAULT_HAIDOU_TIER;
+}
 
 export const PLAYERS: Player[] = [
   { name: '大灰蛛',         tags: ['咕咕嘎嘎'], positions: { top: 'npc',    jungle: 'dingji', mid: 'lawanle',        adc: 'renshangren', support: 'npc' } },

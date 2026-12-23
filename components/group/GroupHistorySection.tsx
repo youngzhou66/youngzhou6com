@@ -1,7 +1,8 @@
 'use client';
 
 import { useEffect, useMemo, useState } from 'react';
-import type { Position } from '@/data/players';
+import { TIER_INFO, type Position } from '@/data/players';
+import type { GameMode } from '@/lib/grouping/haidou';
 import {
   diceApiConfigured,
   fetchChampionStats,
@@ -13,7 +14,7 @@ import {
   type DiceSession,
 } from '@/lib/grouping/remote';
 import { settleSession } from '@/lib/grouping/admin';
-import { POSITION_META } from '@/lib/ui/theme';
+import { POSITION_META, TIER_STYLE } from '@/lib/ui/theme';
 import {
   ChevronLeftIcon,
   ChevronRightIcon,
@@ -50,8 +51,34 @@ function percent(part: number, total: number): string {
   return `${Math.round((part / total) * 100)}%`;
 }
 
-/** 一个人的分组结果：位置 + 名字 + 英雄 */
-function PlayerCell({ entry }: { entry: DiceEntry }) {
+/** 一个人的分组结果：峡谷显示位置+英雄，海斗显示海斗评级 */
+function PlayerCell({ entry, isHaidou }: { entry: DiceEntry; isHaidou: boolean }) {
+  if (isHaidou || entry.position === 'any') {
+    const tierStyle = TIER_STYLE[entry.tier];
+    const tier = TIER_INFO[entry.tier];
+
+    return (
+      <div className="flex min-w-[108px] max-w-[172px] flex-1 flex-col gap-0.5 rounded-lg border border-slate-400/10 bg-[#0b111b]/65 px-2 py-1.5">
+        <span className="truncate text-xs font-medium text-slate-100" title={entry.name}>
+          {entry.name}
+        </span>
+        <span className="tnum inline-flex items-center gap-1 text-[11px] text-slate-400">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={tierStyle.emblem}
+            alt={tierStyle.emblemAlt}
+            className={
+              entry.tier === 'songbaoxianren'
+                ? 'h-3 w-3 object-contain opacity-80'
+                : 'h-3.5 w-4 object-contain'
+            }
+          />
+          {tier.label} {entry.weightElo}
+        </span>
+      </div>
+    );
+  }
+
   const meta = POSITION_META[entry.position];
 
   return (
@@ -78,25 +105,28 @@ function PlayerCell({ entry }: { entry: DiceEntry }) {
   );
 }
 
-function TeamCell({ list }: { list: DiceEntry[] }) {
+function TeamCell({ list, isHaidou }: { list: DiceEntry[]; isHaidou: boolean }) {
   return (
     <div className="flex flex-wrap gap-1">
       {list.map((entry) => (
-        <PlayerCell key={`${entry.name}-${entry.position}`} entry={entry} />
+        <PlayerCell key={`${entry.name}-${entry.position}`} entry={entry} isHaidou={isHaidou} />
       ))}
     </div>
   );
 }
 
 export default function GroupHistorySection({
+  gameMode = 'rift',
   refreshKey = 0,
   isAdmin = false,
   onSettled,
 }: {
+  gameMode?: GameMode;
   refreshKey?: number;
   isAdmin?: boolean;
   onSettled?: () => void;
 }) {
+  const isHaidou = gameMode === 'haidou';
   const [filter, setFilter] = useState<Filter>('settled');
   const [page, setPage] = useState(0);
   const [sessions, setSessions] = useState<DiceSession[]>([]);
@@ -118,9 +148,9 @@ export default function GroupHistorySection({
     setLoading(true);
 
     Promise.all([
-      fetchGroupSessions(PAGE_SIZE, page * PAGE_SIZE, filter),
-      fetchGroupStats(0),
-      fetchChampionStats(0),
+      fetchGroupSessions(PAGE_SIZE, page * PAGE_SIZE, filter, gameMode),
+      fetchGroupStats(0, 'settled', gameMode),
+      fetchChampionStats(0, 'settled', gameMode),
     ])
       .then(([sessionPage, statsResult, championResult]) => {
         if (cancelled) return;
@@ -140,7 +170,7 @@ export default function GroupHistorySection({
     return () => {
       cancelled = true;
     };
-  }, [page, filter, refreshKey, localRefresh]);
+  }, [page, filter, gameMode, refreshKey, localRefresh]);
 
   const totalPages = Math.max(1, Math.ceil(total / PAGE_SIZE));
   const safePage = Math.min(page, totalPages - 1);
@@ -171,10 +201,12 @@ export default function GroupHistorySection({
         <div>
           <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
             <HistoryIcon size={17} className="text-teal-300" />
-            分组历史
+            {isHaidou ? '海斗分组历史' : '分组历史'}
           </h2>
           <p className="mt-1 text-xs text-slate-400">
-            默认只看已结算的对局；管理员登录后可以直接在每行结算输赢
+            {isHaidou
+              ? '与峡谷历史完全隔离 · 管理员登录后可以直接在每行结算输赢'
+              : '默认只看已结算的对局；管理员登录后可以直接在每行结算输赢'}
           </p>
         </div>
 
@@ -344,7 +376,7 @@ export default function GroupHistorySection({
                             </span>
                           )}
                         </div>
-                        <TeamCell list={session.blue} />
+                        <TeamCell list={session.blue} isHaidou={isHaidou} />
                       </div>
 
                       <div
@@ -370,7 +402,7 @@ export default function GroupHistorySection({
                             </span>
                           )}
                         </div>
-                        <TeamCell list={session.red} />
+                        <TeamCell list={session.red} isHaidou={isHaidou} />
                       </div>
                     </div>
                   </div>

@@ -3,12 +3,15 @@
 import { AnimatePresence, motion } from 'framer-motion';
 import { useMemo, useState } from 'react';
 import {
+  haidouTierOf,
   POSITION_LABELS,
   TIER_INFO,
   type Player,
   type Position,
   type TierKey,
 } from '@/data/players';
+import type { GameMode } from '@/lib/grouping/haidou';
+import { TIER_STYLE } from '@/lib/ui/theme';
 import { POSITIONS, TIER_KEYS } from '@/lib/grouping/constants';
 import {
   collectAvailableTags,
@@ -31,12 +34,14 @@ import TagPicker from './TagPicker';
 import styles from './arena.module.css';
 
 interface PlayerSelectorProps {
+  gameMode?: GameMode;
   allPlayers: Player[];
   customPlayers: Player[];
   selected: string[];
   showAddForm: boolean;
   newPlayerName: string;
   newPlayerTiers: Record<Position, TierKey>;
+  newPlayerHaidouTier?: TierKey;
   newPlayerTags: string[];
   addPlayerError: string | null;
   searchQuery: string;
@@ -44,9 +49,10 @@ interface PlayerSelectorProps {
   onRandomSelect: () => void;
   onClearAll: () => void;
   onToggleAddForm: () => void;
-  onShowAlgorithm: () => void;
+  onShowAlgorithm?: () => void;
   onNewPlayerNameChange: (value: string) => void;
   onNewPlayerTierChange: (position: Position, tier: TierKey) => void;
+  onNewPlayerHaidouTierChange?: (tier: TierKey) => void;
   onNewPlayerTagsChange: (tags: string[]) => void;
   onAddCustomPlayer: () => void;
   onRemoveCustomPlayer: (name: string) => void;
@@ -67,12 +73,14 @@ function TagChip({ label }: { label: string }) {
 }
 
 export default function PlayerSelector({
+  gameMode = 'rift',
   allPlayers,
   customPlayers,
   selected,
   showAddForm,
   newPlayerName,
   newPlayerTiers,
+  newPlayerHaidouTier = 'npc',
   newPlayerTags,
   addPlayerError,
   searchQuery,
@@ -83,12 +91,14 @@ export default function PlayerSelector({
   onShowAlgorithm,
   onNewPlayerNameChange,
   onNewPlayerTierChange,
+  onNewPlayerHaidouTierChange,
   onNewPlayerTagsChange,
   onAddCustomPlayer,
   onRemoveCustomPlayer,
   onClearCustomPlayers,
   onSearchQueryChange,
 }: PlayerSelectorProps) {
+  const isHaidou = gameMode === 'haidou';
   const selectedSet = new Set(selected);
   const [confirmingClear, setConfirmingClear] = useState(false);
   const [selectedTags, setSelectedTags] = useState<string[]>([]);
@@ -124,9 +134,11 @@ export default function PlayerSelector({
           </span>
         </div>
         <div className={styles.actions}>
-          <button className={styles.actionBtn} onClick={onShowAlgorithm}>
-            算法原理
-          </button>
+          {onShowAlgorithm && (
+            <button className={styles.actionBtn} onClick={onShowAlgorithm}>
+              算法原理
+            </button>
+          )}
           <button
             className={styles.actionBtn}
             onClick={onClearAll}
@@ -186,37 +198,63 @@ export default function PlayerSelector({
                   {addPlayerError}
                 </p>
               )}
-              <div className="mb-2 text-xs text-slate-300">
-                为每个位置选择档次
-              </div>
-              <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
-                {POSITIONS.map((position) => (
-                  <div
-                    key={position}
-                    className="rounded-lg border border-slate-400/15 bg-[#0b111b] p-2"
+              {isHaidou ? (
+                <div className="mb-1 flex flex-wrap items-center gap-3">
+                  <span className="text-xs text-slate-300">海斗专属评级</span>
+                  <select
+                    value={newPlayerHaidouTier}
+                    onChange={(event) =>
+                      onNewPlayerHaidouTierChange?.(
+                        event.target.value as TierKey
+                      )
+                    }
+                    className="rounded-lg border border-slate-400/20 bg-[#0b111b] px-3 py-1.5 text-xs text-slate-100 focus:border-teal-400/60 focus:outline-none"
                   >
-                    <div className="mb-1 text-center text-xs text-slate-400">
-                      {POSITION_LABELS[position].zh}
-                    </div>
-                    <select
-                      value={newPlayerTiers[position]}
-                      onChange={(event) =>
-                        onNewPlayerTierChange(
-                          position,
-                          event.target.value as TierKey
-                        )
-                      }
-                      className="w-full rounded border border-slate-400/15 bg-[#111824] px-1.5 py-1 text-xs text-slate-100 focus:border-teal-400/60 focus:outline-none"
-                    >
-                      {TIER_KEYS.map((key) => (
-                        <option key={key} value={key}>
-                          {TIER_INFO[key].label} ({TIER_INFO[key].elo})
-                        </option>
-                      ))}
-                    </select>
+                    {TIER_KEYS.map((key) => (
+                      <option key={key} value={key}>
+                        {TIER_INFO[key].label} ({TIER_INFO[key].elo})
+                      </option>
+                    ))}
+                  </select>
+                  <span className="text-[11px] text-slate-400">
+                    海斗不绑定位置；峡谷各位置将默认设为 NPC
+                  </span>
+                </div>
+              ) : (
+                <>
+                  <div className="mb-2 text-xs text-slate-300">
+                    为每个位置选择档次
                   </div>
-                ))}
-              </div>
+                  <div className="grid grid-cols-2 gap-2 sm:grid-cols-5">
+                    {POSITIONS.map((position) => (
+                      <div
+                        key={position}
+                        className="rounded-lg border border-slate-400/15 bg-[#0b111b] p-2"
+                      >
+                        <div className="mb-1 text-center text-xs text-slate-400">
+                          {POSITION_LABELS[position].zh}
+                        </div>
+                        <select
+                          value={newPlayerTiers[position]}
+                          onChange={(event) =>
+                            onNewPlayerTierChange(
+                              position,
+                              event.target.value as TierKey
+                            )
+                          }
+                          className="w-full rounded border border-slate-400/15 bg-[#111824] px-1.5 py-1 text-xs text-slate-100 focus:border-teal-400/60 focus:outline-none"
+                        >
+                          {TIER_KEYS.map((key) => (
+                            <option key={key} value={key}>
+                              {TIER_INFO[key].label} ({TIER_INFO[key].elo})
+                            </option>
+                          ))}
+                        </select>
+                      </div>
+                    ))}
+                  </div>
+                </>
+              )}
 
               <div className="mt-4 border-t border-slate-400/15 pt-3">
                 <TagPicker
@@ -403,6 +441,30 @@ export default function PlayerSelector({
                 )}
 
                 <span className={styles.name}>{player.name}</span>
+
+                {isHaidou && (() => {
+                  const tierKey = haidouTierOf(player);
+                  const tierStyle = TIER_STYLE[tierKey];
+                  const tier = TIER_INFO[tierKey];
+
+                  return (
+                    <span
+                      className={`tnum inline-flex items-center gap-1 rounded-full px-1.5 py-0.5 text-[10px] leading-tight ${tierStyle.chipClass}`}
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={tierStyle.emblem}
+                        alt={tierStyle.emblemAlt}
+                        className={
+                          tierKey === 'songbaoxianren'
+                            ? 'h-3 w-3 object-contain opacity-80'
+                            : 'h-3.5 w-4 object-contain'
+                        }
+                      />
+                      {tier.label} {tier.elo}
+                    </span>
+                  );
+                })()}
 
                 {tags.length > 0 && (
                   <span className={styles.tags}>

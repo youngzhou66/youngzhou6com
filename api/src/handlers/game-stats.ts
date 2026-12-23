@@ -57,17 +57,22 @@ function winRate(tally: Tally): number {
 }
 
 export async function handleGameStatsGet(
+  url: URL,
   env: Env,
   cors: Record<string, string>
 ): Promise<Response> {
+  const gameMode = url.searchParams.get('gameMode') === 'haidou' ? 'haidou' : 'rift';
+
   const settledRes = await env.DB.prepare(
     `SELECT e.session_id AS session_id, s.result, s.diff, s.created_at,
             e.player_name, e.position, e.team_id, e.weight_elo
      FROM group_sessions s
      JOIN group_entries e ON e.session_id = s.id
-     WHERE s.result IS NOT NULL
+     WHERE s.game_mode = ? AND s.result IS NOT NULL
      ORDER BY s.created_at ASC`
-  ).all<EntryRow>();
+  )
+    .bind(gameMode)
+    .all<EntryRow>();
 
   const rows = settledRes.results ?? [];
   const sessionIds = [...new Set(rows.map((row) => row.session_id))];
@@ -250,33 +255,35 @@ export async function handleGameStatsGet(
 
   const matchupMap = new Map<string, MatchupRecord>();
 
-  for (const session of sessionList) {
-    const blueEntries = session.entries.filter((entry) => entry.team_id === 100);
-    const redEntries = session.entries.filter((entry) => entry.team_id === 200);
+  if (gameMode === 'rift') {
+    for (const session of sessionList) {
+      const blueEntries = session.entries.filter((entry) => entry.team_id === 100);
+      const redEntries = session.entries.filter((entry) => entry.team_id === 200);
 
-    if (blueEntries.length !== 5 || redEntries.length !== 5) continue;
+      if (blueEntries.length !== 5 || redEntries.length !== 5) continue;
 
-    const blueByPos = new Map(blueEntries.map((entry) => [entry.position, entry]));
-    const redByPos = new Map(redEntries.map((entry) => [entry.position, entry]));
+      const blueByPos = new Map(blueEntries.map((entry) => [entry.position, entry]));
+      const redByPos = new Map(redEntries.map((entry) => [entry.position, entry]));
 
-    for (const position of POSITIONS) {
-      const a = blueByPos.get(position);
-      const b = redByPos.get(position);
+      for (const position of POSITIONS) {
+        const a = blueByPos.get(position);
+        const b = redByPos.get(position);
 
-      if (!a || !b) continue;
+        if (!a || !b) continue;
 
-      const key = `${position}||${a.player_name}||${b.player_name}`;
-      const record = matchupMap.get(key) ?? {
-        position,
-        a: a.player_name,
-        b: b.player_name,
-        games: 0,
-        aWins: 0,
-      };
+        const key = `${position}||${a.player_name}||${b.player_name}`;
+        const record = matchupMap.get(key) ?? {
+          position,
+          a: a.player_name,
+          b: b.player_name,
+          games: 0,
+          aWins: 0,
+        };
 
-      record.games++;
-      if (session.result === 'blue') record.aWins++;
-      matchupMap.set(key, record);
+        record.games++;
+        if (session.result === 'blue') record.aWins++;
+        matchupMap.set(key, record);
+      }
     }
   }
 
@@ -422,6 +429,7 @@ export async function handleGameStatsGet(
   return Response.json(
     {
       ok: true,
+      gameMode,
       overview: {
         settledSessions,
         predict: {

@@ -10,7 +10,10 @@
  */
 
 import type { Position, TierKey } from '@/data/players';
+import type { GameMode } from './haidou';
 import type { SortMode } from './types';
+
+export type { GameMode };
 
 const API_BASE = (
   process.env.NEXT_PUBLIC_STATS_API_BASE ?? ''
@@ -25,7 +28,7 @@ export interface DiceChampion {
 
 export interface DiceEntry {
   name: string;
-  position: Position;
+  position: Position | 'any';
   tier: TierKey;
   weightElo: number;
   /** 这次分组抽到的英雄 */
@@ -35,6 +38,7 @@ export interface DiceEntry {
 export interface DiceSession {
   id: string;
   createdAt: string;
+  gameMode?: GameMode;
   mode: SortMode;
   threshold: number;
   diff: number;
@@ -84,6 +88,7 @@ async function requestJson<T>(path: string, init?: RequestInit): Promise<T> {
 /** 上报一次分组结果；失败返回 false，调用方不需要处理异常 */
 export async function postGroupSession(payload: {
   createdAt: string;
+  gameMode?: GameMode;
   mode: SortMode;
   threshold: number;
   diff: number;
@@ -109,13 +114,14 @@ export async function postGroupSession(payload: {
 export async function fetchGroupSessions(
   limit = 20,
   offset = 0,
-  filter: 'settled' | 'pending' | 'all' = 'settled'
+  filter: 'settled' | 'pending' | 'all' = 'settled',
+  gameMode: GameMode = 'rift'
 ): Promise<DiceSessionPage> {
   const data = await requestJson<{
     ok: boolean;
     sessions?: DiceSession[];
     total?: number;
-  }>(`/api/group-sessions?limit=${limit}&offset=${offset}&filter=${filter}`);
+  }>(`/api/group-sessions?limit=${limit}&offset=${offset}&filter=${filter}&gameMode=${gameMode}`);
 
   return {
     sessions: data.sessions ?? [],
@@ -127,13 +133,14 @@ export async function fetchGroupSessions(
 
 export async function fetchGroupStats(
   limit = 0,
-  filter: 'settled' | 'pending' | 'all' = 'settled'
+  filter: 'settled' | 'pending' | 'all' = 'settled',
+  gameMode: GameMode = 'rift'
 ): Promise<{ players: DicePositionStat[]; limit: number }> {
   const data = await requestJson<{
     ok: boolean;
     players?: DicePositionStat[];
     limit?: number;
-  }>(`/api/group-stats?limit=${limit}&filter=${filter}`);
+  }>(`/api/group-stats?limit=${limit}&filter=${filter}&gameMode=${gameMode}`);
 
   return { players: data.players ?? [], limit: data.limit ?? limit };
 }
@@ -147,12 +154,13 @@ export interface ChampionPickStat {
 
 export async function fetchChampionStats(
   limit = 0,
-  filter: 'settled' | 'pending' | 'all' = 'settled'
+  filter: 'settled' | 'pending' | 'all' = 'settled',
+  gameMode: GameMode = 'rift'
 ): Promise<ChampionPickStat[]> {
   const data = await requestJson<{
     ok: boolean;
     champions?: ChampionPickStat[];
-  }>(`/api/champion-stats?limit=${limit}&filter=${filter}`);
+  }>(`/api/champion-stats?limit=${limit}&filter=${filter}&gameMode=${gameMode}`);
 
   return data.champions ?? [];
 }

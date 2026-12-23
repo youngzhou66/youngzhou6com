@@ -250,3 +250,18 @@ const TIER_ORDER: TierKey[] = [
 export function isUpgrade(from: TierKey, to: TierKey): boolean {
   return TIER_ORDER.indexOf(to) > TIER_ORDER.indexOf(from);
 }
+
+/**
+ * 海斗专属升降级历史（不绑定位置）。
+ * 以后调整某位玩家的海斗评级（haidouTier）时，在这里追加记录即可。
+ */
+export interface HaidouTierChange {
+  /** YYYY-MM-DD */
+  date: string;
+  player: string;
+  from: TierKey;
+  to: TierKey;
+  note?: string;
+}
+
+export const HAIDOU_TIER_HISTORY: HaidouTierChange[] = [];

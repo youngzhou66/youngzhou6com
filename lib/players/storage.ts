@@ -86,8 +86,15 @@ function parsePlayer(value: unknown): Player | null {
 
   // 标签是可选的：缺失或格式不对就当作"没有标签"，不影响这条玩家记录本身是否可用
   const tags = isStringArray(value.tags) ? normalizeTags(value.tags) : [];
+  // 海斗评级可选：旧缓存缺失时保持 undefined（运行时回退为默认 NPC）
+  const haidouTier = isTierKey(value.haidouTier) ? value.haidouTier : undefined;
 
-  return tags.length > 0 ? { name, positions, tags } : { name, positions };
+  return {
+    name,
+    positions,
+    ...(haidouTier ? { haidouTier } : {}),
+    ...(tags.length > 0 ? { tags } : {}),
+  };
 }
 
 /**
@@ -136,6 +143,7 @@ export function saveCustomPlayers(players: readonly Player[]): void {
     return {
       name: player.name,
       positions: player.positions,
+      ...(player.haidouTier ? { haidouTier: player.haidouTier } : {}),
       // 没有标签就不写这个字段，保持缓存干净
       ...(tags.length > 0 ? { tags } : {}),
     };

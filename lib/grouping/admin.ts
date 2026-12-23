@@ -185,8 +185,12 @@ export async function settleSession(
   }
 }
 
-export async function fetchGameStats(): Promise<GameStats> {
-  const data = await requestJson<{ ok: boolean } & GameStats>('/api/game-stats');
+export async function fetchGameStats(
+  gameMode: 'rift' | 'haidou' = 'rift'
+): Promise<GameStats> {
+  const data = await requestJson<{ ok: boolean } & GameStats>(
+    `/api/game-stats?gameMode=${gameMode}`
+  );
 
   return {
     overview: data.overview,

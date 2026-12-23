@@ -1,7 +1,9 @@
 import type { Env } from '../types';
 
-/** 合法的位置与档位（与前端 data/players.ts 保持一致） */
+/** 合法的位置、档位与模式（与前端 data/players.ts 保持一致） */
+type GameMode = 'rift' | 'haidou';
 const POSITIONS = new Set(['top', 'jungle', 'mid', 'adc', 'support']);
+const HAIDOU_POSITION = 'any';
 const TIERS = new Set([
   'hangbaole',
   'hang',
@@ -12,6 +14,10 @@ const TIERS = new Set([
   'renji',
   'songbaoxianren',
 ]);
+
+function parseGameMode(value: unknown): GameMode {
+  return value === 'haidou' ? 'haidou' : 'rift';
+}
 
 interface ChampionRef {
   key: string;
@@ -28,6 +34,7 @@ interface EntryPayload {
 
 interface SessionPayload {
   createdAt: string;
+  gameMode: GameMode;
   mode: 'balanced' | 'random';
   threshold: number;
   diff: number;
@@ -52,7 +59,7 @@ function num(value: unknown, fallback: number): number {
   return typeof value === 'number' && Number.isFinite(value) ? value : fallback;
 }
 
-function parseEntries(value: unknown): EntryPayload[] | null {
+function parseEntries(value: unknown, gameMode: GameMode): EntryPayload[] | null {
   if (!Array.isArray(value) || value.length !== 5) return null;
 
   const out: EntryPayload[] = [];
@@ -61,11 +68,13 @@ function parseEntries(value: unknown): EntryPayload[] | null {
     if (!isRecord(raw)) return null;
 
     const name = text(raw.name, 32);
-    const position = text(raw.position, 16);
+    const rawPosition = text(raw.position, 16);
+    const position = gameMode === 'haidou' ? HAIDOU_POSITION : rawPosition;
     const tier = text(raw.tier, 24);
 
     if (!name || !position || !tier) return null;
-    if (!POSITIONS.has(position) || !TIERS.has(tier)) return null;
+    if (gameMode === 'rift' && !POSITIONS.has(position)) return null;
+    if (!TIERS.has(tier)) return null;
 
     const champions: ChampionRef[] = [];
 
@@ -94,8 +103,9 @@ function parseEntries(value: unknown): EntryPayload[] | null {
 function parsePayload(raw: unknown): SessionPayload | null {
   if (!isRecord(raw)) return null;
 
-  const blue = parseEntries(raw.blue);
-  const red = parseEntries(raw.red);
+  const gameMode = parseGameMode(raw.gameMode);
+  const blue = parseEntries(raw.blue, gameMode);
+  const red = parseEntries(raw.red, gameMode);
 
   if (!blue || !red) return null;
 
@@ -103,6 +113,7 @@ function parsePayload(raw: unknown): SessionPayload | null {
 
   return {
     createdAt: text(raw.createdAt, 40) || new Date().toISOString(),
+    gameMode,
     mode,
     threshold: num(raw.threshold, 0.1),
     diff: num(raw.diff, 0),
@@ -139,11 +150,12 @@ export async function handleGroupSessionPost(
   const id = `g${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 
   const insertSession = env.DB.prepare(
-    `INSERT INTO group_sessions (id, created_at, mode, threshold, diff, is_reroll)
-     VALUES (?, ?, ?, ?, ?, ?)`
+    `INSERT INTO group_sessions (id, created_at, game_mode, mode, threshold, diff, is_reroll)
+     VALUES (?, ?, ?, ?, ?, ?, ?)`
   ).bind(
     id,
     payload.createdAt,
+    payload.gameMode,
     payload.mode,
     payload.threshold,
     payload.diff,
@@ -195,29 +207,33 @@ export async function handleGroupSessionsGet(
   const offset = Math.max(Number(url.searchParams.get('offset') ?? 0) || 0, 0);
 
   // 默认只看已结算的（管理员结算过的对局）；可切到 all / pending
+  const gameMode = parseGameMode(url.searchParams.get('gameMode'));
   const filterParam = url.searchParams.get('filter') ?? 'settled';
   const filter =
     filterParam === 'all' || filterParam === 'pending' ? filterParam : 'settled';
   const where =
     filter === 'settled'
-      ? 'WHERE result IS NOT NULL'
+      ? 'WHERE game_mode = ? AND result IS NOT NULL'
       : filter === 'pending'
-        ? 'WHERE result IS NULL'
-        : '';
+        ? 'WHERE game_mode = ? AND result IS NULL'
+        : 'WHERE game_mode = ?';
 
   const [totalRow, { results: sessions }] = await Promise.all([
-    env.DB.prepare(`SELECT COUNT(*) AS n FROM group_sessions ${where}`).first<{ n: number }>(),
+    env.DB.prepare(`SELECT COUNT(*) AS n FROM group_sessions ${where}`)
+      .bind(gameMode)
+      .first<{ n: number }>(),
     env.DB.prepare(
-      `SELECT id, created_at, mode, threshold, diff, is_reroll, result, settled_at, note
+      `SELECT id, created_at, game_mode, mode, threshold, diff, is_reroll, result, settled_at, note
        FROM group_sessions
        ${where}
        ORDER BY created_at DESC, id DESC
        LIMIT ? OFFSET ?`
     )
-      .bind(limit, offset)
+      .bind(gameMode, limit, offset)
       .all<{
       id: string;
       created_at: string;
+      game_mode: string;
       mode: string;
       threshold: number;
       diff: number;
@@ -303,6 +319,7 @@ export async function handleGroupSessionsGet(
   return Response.json(
     {
       ok: true,
+      gameMode,
       filter,
       total,
       limit,
@@ -310,6 +327,7 @@ export async function handleGroupSessionsGet(
       sessions: list.map((session) => ({
         id: session.id,
         createdAt: session.created_at,
+        gameMode: session.game_mode === 'haidou' ? 'haidou' : 'rift',
         mode: session.mode,
         threshold: session.threshold,
         diff: session.diff,
@@ -351,15 +369,16 @@ export async function handleGroupStatsGet(
   const rawLimit = Number(url.searchParams.get('limit') ?? 0) || 0;
   const scopeAll = rawLimit <= 0;
   const limit = Math.min(Math.max(rawLimit, 1), 5000);
+  const gameMode = parseGameMode(url.searchParams.get('gameMode'));
   const filterParam = url.searchParams.get('filter') ?? 'settled';
   const filter =
     filterParam === 'all' || filterParam === 'pending' ? filterParam : 'settled';
   const where =
     filter === 'settled'
-      ? 'WHERE s.result IS NOT NULL'
+      ? 'WHERE s.game_mode = ? AND s.result IS NOT NULL'
       : filter === 'pending'
-        ? 'WHERE s.result IS NULL'
-        : '';
+        ? 'WHERE s.game_mode = ? AND s.result IS NULL'
+        : 'WHERE s.game_mode = ?';
 
   const sql = scopeAll
     ? `SELECT e.player_name, e.position, COUNT(*) AS n
@@ -370,13 +389,13 @@ export async function handleGroupStatsGet(
     : `SELECT e.player_name, e.position, COUNT(*) AS n
        FROM group_entries e
        JOIN (
-         SELECT id, result FROM group_sessions ORDER BY created_at DESC LIMIT ?
+         SELECT id, game_mode, result FROM group_sessions WHERE game_mode = ? ORDER BY created_at DESC LIMIT ?
        ) s ON s.id = e.session_id
        ${where}
        GROUP BY e.player_name, e.position`;
 
   const stmt = env.DB.prepare(sql);
-  const { results } = await (scopeAll ? stmt : stmt.bind(limit)).all<{
+  const { results } = await (scopeAll ? stmt.bind(gameMode) : stmt.bind(gameMode, limit, gameMode)).all<{
     player_name: string;
     position: string;
     n: number;
@@ -419,15 +438,16 @@ export async function handleChampionStatsGet(
   const rawLimit = Number(url.searchParams.get('limit') ?? 0) || 0;
   const scopeAll = rawLimit <= 0;
   const limit = Math.min(Math.max(rawLimit, 1), 5000);
+  const gameMode = parseGameMode(url.searchParams.get('gameMode'));
   const filterParam = url.searchParams.get('filter') ?? 'settled';
   const filter =
     filterParam === 'all' || filterParam === 'pending' ? filterParam : 'settled';
   const where =
     filter === 'settled'
-      ? 'WHERE s.result IS NOT NULL'
+      ? 'WHERE s.game_mode = ? AND s.result IS NOT NULL'
       : filter === 'pending'
-        ? 'WHERE s.result IS NULL'
-        : '';
+        ? 'WHERE s.game_mode = ? AND s.result IS NULL'
+        : 'WHERE s.game_mode = ?';
 
   const sql = scopeAll
     ? `SELECT c.champion_name AS name, c.champion_key AS key,
@@ -445,14 +465,14 @@ export async function handleChampionStatsGet(
               COUNT(DISTINCT c.player_name) AS players
        FROM group_champions c
        JOIN (
-         SELECT id, result FROM group_sessions ORDER BY created_at DESC LIMIT ?
+         SELECT id, game_mode, result FROM group_sessions WHERE game_mode = ? ORDER BY created_at DESC LIMIT ?
        ) s ON s.id = c.session_id
        ${where}
        GROUP BY c.champion_key
        ORDER BY picks DESC, name ASC`;
 
   const stmt = env.DB.prepare(sql);
-  const { results } = await (scopeAll ? stmt : stmt.bind(limit)).all<{
+  const { results } = await (scopeAll ? stmt.bind(gameMode) : stmt.bind(gameMode, limit, gameMode)).all<{
       name: string;
       key: string;
       picks: number;

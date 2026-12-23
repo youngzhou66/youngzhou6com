@@ -34,7 +34,7 @@ export default function AnnouncementModal({
               <div>
                 <h3 className="font-display text-xl text-slate-100">版本公告</h3>
                 <p className="mt-1 text-xs text-slate-400">
-                  当前版本 v2.4.0 · 2026-12-22
+                  当前版本 v2.5.0 · 2026-12-23
                 </p>
               </div>
               <button
@@ -50,10 +50,47 @@ export default function AnnouncementModal({
               <div className="rounded-xl border border-teal-400/35 bg-teal-400/[0.06] p-4">
                 <div className="flex items-center justify-between gap-2">
                   <span className="text-sm font-bold text-teal-200">
-                    v2.4.0 · 2026-12-22
+                    v2.5.0 · 2026-12-23
                   </span>
                   <span className="rounded-full border border-teal-400/35 bg-teal-400/15 px-2 py-0.5 text-[10px] font-medium text-teal-200">
-                    新版本喵
+                    新模式喵
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-300">
+                  叮咚～爱打海克斯大乱斗的小伙伴有福啦，海斗专属抽签与独立战绩正式开张喵！
+                </p>
+
+                <div className="mt-3 text-xs font-semibold text-teal-200">
+                  全新海斗 5v5 模式
+                </div>
+                <ul className="mt-1.5 list-inside list-disc space-y-1 text-sm text-slate-300">
+                  <li>
+                    <span className="text-white">独立入口上线</span>
+                    ：顶栏新增「峡谷 5v5 / 海斗」切换，直达{' '}
+                    <span className="text-teal-200">/haidou</span>，链接直接甩群里就能开组
+                  </li>
+                  <li>
+                    <span className="text-white">专属无位置评级</span>
+                    ：海斗不再看五路和位置权重，目前先全员默认{' '}
+                    <span className="text-teal-200">NPC（100 ELO）</span>
+                    ，以后按大家海斗表现单独调级
+                  </li>
+                  <li>
+                    <span className="text-white">纯分队更清爽</span>
+                    ：不锁位置、不抽英雄，精确枚举全部 <span className="text-white">126 种</span> 5v5 切分，继续支持「必须同队 / 不要同队」约束
+                  </li>
+                  <li>
+                    <span className="text-white">战绩完全隔离</span>
+                    ：海斗历史、管理员结算、玩家胜率、最佳队友 / 最难对手全部和峡谷分开算，互不污染数据
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-teal-400/20 bg-teal-400/[0.03] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-teal-200">
+                    v2.4.0 · 2026-12-22
                   </span>
                 </div>
 

@@ -4,9 +4,16 @@ import { motion } from 'framer-motion';
 import { TIER_INFO, type TierKey } from '@/data/players';
 import { TIER_STYLE } from '@/lib/ui/theme';
 
+import type { GameMode } from '@/lib/grouping/haidou';
+
 const MAX_ELO = Math.max(...Object.values(TIER_INFO).map((item) => item.elo));
 
-export default function TierTable() {
+interface TierTableProps {
+  gameMode?: GameMode;
+}
+
+export default function TierTable({ gameMode = 'rift' }: TierTableProps) {
+  const isHaidou = gameMode === 'haidou';
   const entries = Object.entries(TIER_INFO) as [
     TierKey,
     (typeof TIER_INFO)[TierKey]
@@ -20,9 +27,13 @@ export default function TierTable() {
       className="section-panel mt-6 p-5 sm:p-6"
     >
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-lg text-slate-100">档次对照表</h3>
+        <h3 className="font-display text-lg text-slate-100">
+          {isHaidou ? '海斗档次对照表' : '档次对照表'}
+        </h3>
         <p className="text-xs text-slate-400">
-          位置权重：上单 / AD ×0.95 · 中单 / 打野 ×1.05 · 辅助 ×1.00
+          {isHaidou
+            ? '海斗专属评级 · 不绑定位置、不乘位置权重 · 当前默认全员 NPC（100 ELO）'
+            : '位置权重：上单 / AD ×0.95 · 中单 / 打野 ×1.05 · 辅助 ×1.00'}
         </p>
       </div>
 

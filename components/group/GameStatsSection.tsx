@@ -11,7 +11,12 @@ import {
   TIER_INFO,
   type Position,
 } from '@/data/players';
-import { TIER_HISTORY, isUpgrade } from '@/data/tier-history';
+import {
+  HAIDOU_TIER_HISTORY,
+  TIER_HISTORY,
+  isUpgrade,
+} from '@/data/tier-history';
+import type { GameMode } from '@/lib/grouping/haidou';
 import { POSITION_META } from '@/lib/ui/theme';
 import { ChartIcon, SwordsIcon } from '@/components/ui/Icons';
 import TierHistorySection from './TierHistorySection';
@@ -51,7 +56,14 @@ function StreakBadge({ streak }: { streak: number }) {
   );
 }
 
-export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: number }) {
+export default function GameStatsSection({
+  gameMode = 'rift',
+  refreshKey = 0,
+}: {
+  gameMode?: GameMode;
+  refreshKey?: number;
+}) {
+  const isHaidou = gameMode === 'haidou';
   const [stats, setStats] = useState<GameStats | null>(null);
   const [loading, setLoading] = useState(true);
   const [sort, setSort] = useState<{ key: 'games' | 'winRate' | 'weightElo'; dir: 'desc' | 'asc' } | null>(null);
@@ -61,14 +73,16 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
   const historyByPlayer = useMemo(() => {
     const map = new Map<string, typeof TIER_HISTORY>();
 
-    for (const change of [...TIER_HISTORY].sort((a, b) => b.date.localeCompare(a.date))) {
-      const list = map.get(change.player) ?? [];
-      list.push(change);
-      map.set(change.player, list);
+    if (!isHaidou) {
+      for (const change of [...TIER_HISTORY].sort((a, b) => b.date.localeCompare(a.date))) {
+        const list = map.get(change.player) ?? [];
+        list.push(change);
+        map.set(change.player, list);
+      }
     }
 
     return map;
-  }, []);
+  }, [isHaidou]);
 
   function cycleSort(key: 'games' | 'winRate' | 'weightElo') {
     setSort((current) => {
@@ -88,7 +102,7 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
     let cancelled = false;
     setLoading(true);
 
-    fetchGameStats()
+    fetchGameStats(gameMode)
       .then((data) => {
         if (cancelled) return;
         setStats(data);
@@ -104,7 +118,7 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
     return () => {
       cancelled = true;
     };
-  }, [refreshKey]);
+  }, [gameMode, refreshKey]);
 
   if (!adminApiConfigured) return null;
 
@@ -156,11 +170,12 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       <section className="section-panel mt-6 p-5 sm:p-6">
         <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
           <ChartIcon size={17} className="text-teal-300" />
-          对局统计
+          {isHaidou ? '海斗对局统计' : '对局统计'}
         </h2>
         <p className="mt-2 text-xs text-slate-400">
-          还没有已结算的对局。管理员登录后，在「分组历史 → 待结算」里给每场抽签记录输赢，
-          这里就会出现玩家胜率、位置胜率、队友/对手和英雄胜率。
+          {isHaidou
+            ? '还没有已结算的海斗对局。管理员登录后，在「海斗分组历史 → 待结算」里给每场记录输赢，这里就会单独统计海斗胜率、搭档与对手。'
+            : '还没有已结算的对局。管理员登录后，在「分组历史 → 待结算」里给每场抽签记录输赢，这里就会出现玩家胜率、位置胜率、队友/对手和英雄胜率。'}
         </p>
       </section>
     );
@@ -171,10 +186,10 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
       <header className="mb-4">
         <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
           <ChartIcon size={17} className="text-teal-300" />
-          对局统计
+          {isHaidou ? '海斗对局统计' : '对局统计'}
         </h2>
         <p className="mt-1 text-xs text-slate-400">
-          只统计已结算的 {overview.settledSessions} 场，和抽签次数分开计算
+          只统计已结算的 {overview.settledSessions} 场{isHaidou ? '海斗对局，与峡谷战绩完全隔离' : '，和抽签次数分开计算'}
         </p>
       </header>
 
@@ -221,7 +236,7 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                 {([
                   ['games', '场次'],
                   ['winRate', '胜率'],
-                  ['weightElo', '均加权'],
+                  ['weightElo', isHaidou ? '均 ELO' : '均加权'],
                 ] as const).map(([key, label]) => {
                   const active = sort?.key === key;
 
@@ -242,7 +257,7 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                     </th>
                   );
                 })}
-                <th className="py-2 font-medium">位置胜率</th>
+                {!isHaidou && <th className="py-2 font-medium">位置胜率</th>}
                 <th className="py-2 pr-1 font-medium">状态</th>
               </tr>
             </thead>
@@ -291,11 +306,13 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
                       <td className="py-2 text-slate-300">
                         {player.avgWeightElo.toFixed(1)}
                       </td>
-                      <td className="py-2 text-[11px] text-slate-400">
-                        {player.positions
-                          .map((item) => `${item.label} ${pct(item.winRate)}（${item.games}）`)
-                          .join(' · ') || '-'}
-                      </td>
+                      {!isHaidou && (
+                        <td className="py-2 text-[11px] text-slate-400">
+                          {player.positions
+                            .map((item) => `${item.label} ${pct(item.winRate)}（${item.games}）`)
+                            .join(' · ') || '-'}
+                        </td>
+                      )}
                       <td className="py-2 pr-1">
                         <StreakBadge streak={player.streak} />
                       </td>
@@ -308,8 +325,28 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
         </div>
       </div>
 
-      {/* 升降级历史（紧跟玩家胜率，方便对照） */}
-      <TierHistorySection />
+      {/* 升降级历史（峡谷展示位置历史；海斗有记录时展示海斗历史） */}
+      {!isHaidou ? (
+        <TierHistorySection />
+      ) : (
+        HAIDOU_TIER_HISTORY.length > 0 && (
+          <div className="mt-6">
+            <h3 className="text-sm font-semibold text-slate-100">海斗升降级历史</h3>
+            <ul className="mt-2 space-y-1.5">
+              {HAIDOU_TIER_HISTORY.map((item, idx) => (
+                <li
+                  key={`${item.date}-${item.player}-${idx}`}
+                  className="rounded-lg border border-slate-400/15 bg-[#161f2e]/70 px-3 py-1.5 text-xs text-slate-300"
+                >
+                  {item.date} · {item.player}：{TIER_INFO[item.from].label} →{' '}
+                  {TIER_INFO[item.to].label}
+                  {item.note ? `（${item.note}）` : ''}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
+      )}
 
       {/* 队友 / 对手 */}
       <div className="mb-6 mt-6 grid gap-6 lg:grid-cols-2">
@@ -368,7 +405,8 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
         </div>
       </div>
 
-      {/* 对位胜率 */}
+      {/* 对位胜率（仅峡谷） */}
+      {!isHaidou && (
       <div className="mb-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
@@ -451,8 +489,10 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
           </div>
         )}
       </div>
+      )}
 
-      {/* 英雄胜率 */}
+      {/* 英雄胜率（仅峡谷） */}
+      {!isHaidou && (
       <div>
         <h3 className="text-sm font-semibold text-slate-100">英雄胜率</h3>
         <p className="mb-2 mt-0.5 text-xs text-slate-400">
@@ -499,6 +539,7 @@ export default function GameStatsSection({ refreshKey = 0 }: { refreshKey?: numb
           </div>
         )}
       </div>
+      )}
     </section>
   );
 }
