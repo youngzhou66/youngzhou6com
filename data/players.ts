@@ -112,4 +112,5 @@ export const PLAYERS: Player[] = [
   { name: '懒无止境',       tags: ['俊生'], positions: { top: 'hangbaole', jungle: 'hangbaole', mid: 'hang', adc: 'hang', support: 'hang' } },
   { name: '黄色怪叫兔',       tags: ['再次抽象'], positions: { top: 'renji', jungle: 'npc', mid: 'npc', adc: 'renshangren', support: 'renshangren' } },
   { name: '恋爱M',           positions: { top: 'npc', jungle: 'npc', mid: 'npc', adc: 'npc', support: 'npc' } },
+  { name: '这一剑叫无双',   tags: ['买电脑的'], haidouTier: 'npc', positions: { top: 'renshangren', jungle: 'lawanle', mid: 'renshangren', adc: 'npc', support: 'npc' } },
 ];
