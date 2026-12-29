@@ -119,11 +119,13 @@ export default function GroupHistorySection({
   gameMode = 'rift',
   refreshKey = 0,
   isAdmin = false,
+  embedded = false,
   onSettled,
 }: {
   gameMode?: GameMode;
   refreshKey?: number;
   isAdmin?: boolean;
+  embedded?: boolean;
   onSettled?: () => void;
 }) {
   const isHaidou = gameMode === 'haidou';
@@ -196,11 +198,14 @@ export default function GroupHistorySection({
   if (!diceApiConfigured) return null;
 
   return (
-    <section id="group-history" className="section-panel mt-6 p-5 sm:p-6">
+    <section
+      id={embedded ? undefined : 'group-history'}
+      className={embedded ? '' : 'section-panel mt-6 p-5 sm:p-6'}
+    >
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
-            <HistoryIcon size={17} className="text-teal-300" />
+          <h2 className="font-display flex items-center gap-2 text-base text-[#f5f0e6]">
+            <HistoryIcon size={16} className="text-[#c89b3c]" />
             {isHaidou ? '海斗分组历史' : '分组历史'}
           </h2>
           <p className="mt-1 text-xs text-slate-400">
@@ -220,7 +225,7 @@ export default function GroupHistorySection({
               }}
               className={`rounded-md px-2.5 py-1 text-xs transition-colors ${
                 filter === item
-                  ? 'bg-teal-400/20 font-medium text-teal-200 ring-1 ring-inset ring-teal-400/35'
+                  ? 'bg-[#c89b3c]/20 font-semibold text-[#f3e4bc] ring-1 ring-inset ring-[#c89b3c]/45'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -250,7 +255,7 @@ export default function GroupHistorySection({
                   <button
                     onClick={() => setPage(Math.max(0, safePage - 1))}
                     disabled={safePage === 0}
-                    className="inline-flex items-center gap-0.5 rounded-lg border border-slate-400/20 bg-[#161f2e] px-2.5 py-1 text-slate-200 transition-colors hover:border-teal-400/40 disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex items-center gap-0.5 rounded-lg border border-slate-400/20 bg-[#121826] px-2.5 py-1 text-slate-200 transition-colors hover:border-[#c89b3c]/45 disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     <ChevronLeftIcon size={13} />
                     上一页
@@ -261,7 +266,7 @@ export default function GroupHistorySection({
                   <button
                     onClick={() => setPage(Math.min(totalPages - 1, safePage + 1))}
                     disabled={safePage >= totalPages - 1}
-                    className="inline-flex items-center gap-0.5 rounded-lg border border-slate-400/20 bg-[#161f2e] px-2.5 py-1 text-slate-200 transition-colors hover:border-teal-400/40 disabled:cursor-not-allowed disabled:opacity-35"
+                    className="inline-flex items-center gap-0.5 rounded-lg border border-slate-400/20 bg-[#121826] px-2.5 py-1 text-slate-200 transition-colors hover:border-[#c89b3c]/45 disabled:cursor-not-allowed disabled:opacity-35"
                   >
                     下一页
                     <ChevronRightIcon size={13} />
@@ -278,7 +283,7 @@ export default function GroupHistorySection({
                 return (
                   <div
                     key={session.id}
-                    className="rounded-xl border border-slate-400/10 bg-[#161f2e]/75 p-3"
+                    className="rounded-xl border border-slate-400/10 bg-[#121826]/80 p-3"
                   >
                     <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
                       <div className="flex flex-wrap items-center gap-2">
@@ -288,7 +293,7 @@ export default function GroupHistorySection({
                         <span
                           className={`rounded-md border px-1.5 py-0.5 text-[11px] font-medium ${
                             session.mode === 'balanced'
-                              ? 'border-teal-400/35 bg-teal-400/10 text-teal-200'
+                              ? 'border-[#c89b3c]/40 bg-[#c89b3c]/10 text-[#f3e4bc]'
                               : 'border-indigo-300/35 bg-indigo-400/10 text-indigo-200'
                           }`}
                         >

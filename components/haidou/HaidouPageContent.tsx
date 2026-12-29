@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from 'react';
-import { motion } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import {
   DEFAULT_HAIDOU_TIER,
   PLAYERS as BASE_PLAYERS,
@@ -41,19 +41,12 @@ import {
   validateNewPlayerName,
 } from '@/lib/players/storage';
 import { normalizeTags } from '@/lib/players/tags';
+import AnnouncementModal from '@/components/group/AnnouncementModal';
 import ArenaBanner from '@/components/group/ArenaBanner';
-import GameStatsSection from '@/components/group/GameStatsSection';
-import GroupHistorySection from '@/components/group/GroupHistorySection';
+import DataCenterTabs from '@/components/group/DataCenterTabs';
 import PairConstraintEditor from '@/components/group/PairConstraintEditor';
 import PlayerSelector from '@/components/group/PlayerSelector';
-import TierTable from '@/components/group/TierTable';
-import styles from '@/components/group/arena.module.css';
-import {
-  HistoryIcon,
-  LockIcon,
-  UnlockIcon,
-  XIcon,
-} from '@/components/ui/Icons';
+import { XIcon } from '@/components/ui/Icons';
 import HaidouSettings from './HaidouSettings';
 import HaidouTeamResult from './HaidouTeamResult';
 
@@ -70,10 +63,12 @@ export default function HaidouPageContent() {
   const [addPlayerError, setAddPlayerError] = useState<string | null>(null);
   const [selected, setSelected] = useState<string[]>([]);
   const [pairConstraints, setPairConstraints] = useState<PairConstraint[]>([]);
+  const [showConstraints, setShowConstraints] = useState(false);
   const [teams, setTeams] = useState<HaidouTeam[] | null>(null);
   const [sortMode, setSortMode] = useState<SortMode>('balanced');
   const [threshold, setThreshold] = useState(DEFAULT_ELO_THRESHOLD);
   const [showAddForm, setShowAddForm] = useState(false);
+  const [showAnnouncement, setShowAnnouncement] = useState(false);
   const [historyRefresh, setHistoryRefresh] = useState(0);
   const [gameStatsRefresh, setGameStatsRefresh] = useState(0);
   const [isAdmin, setIsAdmin] = useState(false);
@@ -184,6 +179,7 @@ export default function HaidouPageContent() {
   const clearAll = () => {
     setSelected([]);
     setPairConstraints([]);
+    setShowConstraints(false);
     setTeams(null);
   };
 
@@ -202,7 +198,6 @@ export default function HaidouPageContent() {
       newPlayerName,
       allPlayers.map((player) => player.name)
     );
-
     if (error) {
       setAddPlayerError(error);
       return;
@@ -275,7 +270,6 @@ export default function HaidouPageContent() {
 
   async function handleAdminLogin() {
     if (!adminPassword.trim()) return;
-
     setAdminBusy(true);
     setAdminError(null);
 
@@ -298,67 +292,82 @@ export default function HaidouPageContent() {
   }
 
   return (
-    <div>
+    <div className="min-h-screen">
       <div className="aurora-bg" />
-      <div className="relative min-h-screen pb-16 text-gray-100">
-        <div className="mx-auto max-w-7xl px-3 sm:px-6 lg:px-8">
-          <ArenaBanner mode="haidou" />
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.08 }}
-            className={`glass mb-6 rounded-2xl p-3 sm:p-6 ${styles.board}`}
-          >
-            <PlayerSelector
-              gameMode="haidou"
-              allPlayers={allPlayers}
-              customPlayers={customPlayers}
-              selected={selected}
-              showAddForm={showAddForm}
-              newPlayerName={newPlayerName}
-              newPlayerTiers={DEFAULT_POSITION_TIERS}
-              newPlayerHaidouTier={newPlayerHaidouTier}
-              newPlayerTags={newPlayerTags}
-              addPlayerError={addPlayerError}
-              searchQuery={searchQuery}
-              onTogglePlayer={togglePlayer}
-              onRandomSelect={randomSelect}
-              onClearAll={clearAll}
-              onToggleAddForm={() => setShowAddForm(!showAddForm)}
-              onNewPlayerNameChange={(value) => {
-                setNewPlayerName(value);
-                setAddPlayerError(null);
-              }}
-              onNewPlayerTierChange={() => {}}
-              onNewPlayerHaidouTierChange={setNewPlayerHaidouTier}
-              onNewPlayerTagsChange={setNewPlayerTags}
-              onAddCustomPlayer={addCustomPlayer}
-              onRemoveCustomPlayer={(name) => removeCustomPlayers([name])}
-              onClearCustomPlayers={() =>
-                removeCustomPlayers(customPlayers.map((player) => player.name))
-              }
-              onSearchQueryChange={setSearchQuery}
-            />
+      <div className="relative flex min-h-screen flex-col">
+        <ArenaBanner
+          mode="haidou"
+          isAdmin={isAdmin}
+          onShowAnnouncement={() => setShowAnnouncement(true)}
+          onShowAdmin={() => setShowAdminLogin(true)}
+        />
+
+        <main className="mx-auto w-full max-w-7xl flex-1 space-y-6 px-3 py-5 sm:px-6 lg:px-8">
+          <section className="grid grid-cols-1 items-start gap-5 lg:grid-cols-[minmax(0,1fr)_350px] xl:grid-cols-[minmax(0,1fr)_372px]">
+            <div className="glass p-4 sm:p-5">
+              <PlayerSelector
+                gameMode="haidou"
+                allPlayers={allPlayers}
+                customPlayers={customPlayers}
+                selected={selected}
+                showAddForm={showAddForm}
+                newPlayerName={newPlayerName}
+                newPlayerTiers={DEFAULT_POSITION_TIERS}
+                newPlayerHaidouTier={newPlayerHaidouTier}
+                newPlayerTags={newPlayerTags}
+                addPlayerError={addPlayerError}
+                searchQuery={searchQuery}
+                onTogglePlayer={togglePlayer}
+                onRandomSelect={randomSelect}
+                onClearAll={clearAll}
+                onToggleAddForm={() => setShowAddForm(!showAddForm)}
+                onNewPlayerNameChange={(value) => {
+                  setNewPlayerName(value);
+                  setAddPlayerError(null);
+                }}
+                onNewPlayerTierChange={() => {}}
+                onNewPlayerHaidouTierChange={setNewPlayerHaidouTier}
+                onNewPlayerTagsChange={setNewPlayerTags}
+                onAddCustomPlayer={addCustomPlayer}
+                onRemoveCustomPlayer={(name) => removeCustomPlayers([name])}
+                onClearCustomPlayers={() =>
+                  removeCustomPlayers(customPlayers.map((p) => p.name))
+                }
+                onSearchQueryChange={setSearchQuery}
+              />
+            </div>
 
             <HaidouSettings
-              selectedCount={selected.length}
+              selected={selected}
+              pairConstraintCount={pairConstraints.length}
               sortMode={sortMode}
               threshold={threshold}
+              showConstraints={showConstraints}
+              onRemoveSelected={togglePlayer}
+              onToggleConstraints={() => setShowConstraints((v) => !v)}
               onSortModeChange={setSortMode}
               onThresholdChange={setThreshold}
               onGenerate={handleGenerate}
             />
-          </motion.div>
+          </section>
 
-          {selectedPlayers.length >= 2 && (
-            <PairConstraintEditor
-              players={selectedPlayers}
-              constraints={pairConstraints}
-              onAddConstraint={addPairConstraint}
-              onRemoveConstraint={removePairConstraint}
-            />
-          )}
+          <AnimatePresence>
+            {showConstraints && selectedPlayers.length >= 2 && (
+              <motion.div
+                initial={{ opacity: 0, y: -8 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -8 }}
+              >
+                <PairConstraintEditor
+                  players={selectedPlayers}
+                  constraints={pairConstraints}
+                  onAddConstraint={addPairConstraint}
+                  onRemoveConstraint={removePairConstraint}
+                />
+              </motion.div>
+            )}
+          </AnimatePresence>
 
           <HaidouTeamResult
             teams={teams}
@@ -366,40 +375,37 @@ export default function HaidouPageContent() {
             resultRef={resultRef}
           />
 
-          <TierTable gameMode="haidou" />
-
-          <GroupHistorySection
+          <DataCenterTabs
             gameMode="haidou"
-            refreshKey={historyRefresh}
+            historyRefresh={historyRefresh}
+            gameStatsRefresh={gameStatsRefresh}
             isAdmin={isAdmin}
             onSettled={() => setGameStatsRefresh((value) => value + 1)}
           />
+        </main>
 
-          <GameStatsSection gameMode="haidou" refreshKey={gameStatsRefresh} />
-
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-x-6 gap-y-2 border-t border-slate-400/10 pt-5">
-            <a
-              href="#group-history"
-              className="inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-slate-100"
+        <footer className="mx-auto mt-8 flex w-full max-w-7xl flex-wrap items-center justify-between gap-3 border-t border-[#c89b3c]/15 px-3 py-5 text-xs text-slate-500 sm:px-6 lg:px-8">
+          <span className="tnum">海斗智能分组 · 独立战绩库</span>
+          <div className="flex flex-wrap items-center gap-4">
+            <button
+              onClick={() => setShowAnnouncement(true)}
+              className="hover:text-[#e6c678]"
             >
-              <HistoryIcon size={14} />
-              海斗分组历史
-            </a>
-
+              版本公告
+            </button>
             <button
               onClick={() => setShowAdminLogin(true)}
-              className="inline-flex items-center gap-1.5 text-sm text-slate-400 transition-colors hover:text-slate-100"
+              className="hover:text-[#e6c678]"
             >
-              {isAdmin ? <UnlockIcon size={14} /> : <LockIcon size={14} />}
               {isAdmin ? '退出管理员' : '管理员登录'}
             </button>
           </div>
-        </div>
+        </footer>
       </div>
 
       {showAdminLogin && (
         <div
-          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/70 p-4 backdrop-blur-sm"
+          className="fixed inset-0 z-[80] flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
           onClick={() => setShowAdminLogin(false)}
         >
           <div
@@ -408,17 +414,17 @@ export default function HaidouPageContent() {
           >
             <div className="flex items-start justify-between gap-3">
               <div>
-                <h3 className="font-display text-lg text-slate-100">
+                <h3 className="font-display text-lg text-[#f5f0e6]">
                   管理员登录
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">
-                  登录后可在「海斗分组历史」里结算每场输赢（与峡谷共用登录态）
+                  登录后可在「海斗历史」里结算每场输赢（与峡谷共用登录态）
                 </p>
               </div>
               <button
                 onClick={() => setShowAdminLogin(false)}
                 aria-label="关闭登录弹窗"
-                className="rounded-lg p-1 text-slate-400 transition-colors hover:bg-white/10 hover:text-white"
+                className="rounded-lg p-1 text-slate-400 hover:bg-white/10 hover:text-white"
               >
                 <XIcon size={16} />
               </button>
@@ -431,7 +437,7 @@ export default function HaidouPageContent() {
                 </p>
                 <button
                   onClick={handleAdminLogout}
-                  className="w-full rounded-lg border border-slate-400/20 py-2 text-sm text-slate-200 transition-colors hover:border-rose-400/45 hover:text-rose-300"
+                  className="w-full rounded-lg border border-slate-400/20 py-2 text-sm text-slate-200 hover:border-rose-400/45 hover:text-rose-300"
                 >
                   退出登录
                 </button>
@@ -449,7 +455,7 @@ export default function HaidouPageContent() {
                     if (event.key === 'Enter') void handleAdminLogin();
                   }}
                   placeholder="管理员密码"
-                  className="glass-inset w-full px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-teal-400/60 focus:outline-none"
+                  className="glass-inset w-full px-3 py-2 text-sm text-slate-100 placeholder:text-slate-500 focus:border-[#c89b3c]/60 focus:outline-none"
                 />
                 {adminError && (
                   <p className="text-xs text-rose-300">{adminError}</p>
@@ -457,7 +463,7 @@ export default function HaidouPageContent() {
                 <button
                   onClick={() => void handleAdminLogin()}
                   disabled={adminBusy || !adminPassword.trim()}
-                  className="w-full rounded-lg bg-[#35d0b3] py-2 text-sm font-semibold text-[#06211d] transition-colors hover:bg-[#5eead4] disabled:cursor-not-allowed disabled:opacity-45"
+                  className="btn-gold w-full rounded-lg py-2 text-sm"
                 >
                   {adminBusy ? '登录中…' : '登录'}
                 </button>
@@ -466,6 +472,11 @@ export default function HaidouPageContent() {
           </div>
         </div>
       )}
+
+      <AnnouncementModal
+        isOpen={showAnnouncement}
+        onClose={() => setShowAnnouncement(false)}
+      />
     </div>
   );
 }

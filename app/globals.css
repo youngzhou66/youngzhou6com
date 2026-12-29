@@ -5,31 +5,41 @@
 @tailwind utilities;
 
 /* =====================================================================
- * 统一设计 Token（暗色电竞工具风 · 单一强调色）
- * 全站唯一视觉真相来源：不再叠加多代风格覆盖
+ * LCK / Riot 赛事黑金设计系统（v2.6.0）
+ * 曜石黑底 + 哑光海克斯鎏金主强调 + 蓝红阵营语义色 + 1px 精密暗金细线
  * ===================================================================== */
 :root {
-  --bg-base: #0a0f17;
-  --surface-panel: #111824;
-  --surface-card: #161f2e;
-  --surface-raised: #1c2738;
-  --surface-inset: #0b111b;
+  --bg-base: #06080d;
+  --surface-panel: #0d111a;
+  --surface-card: #121826;
+  --surface-raised: #172033;
+  --surface-inset: #080b12;
 
-  --border-subtle: rgba(148, 163, 184, 0.14);
-  --border-default: rgba(148, 163, 184, 0.22);
-  --border-strong: rgba(148, 163, 184, 0.34);
+  --border-subtle: rgba(200, 155, 60, 0.14);
+  --border-default: rgba(200, 155, 60, 0.24);
+  --border-strong: rgba(212, 170, 79, 0.44);
+  --border-neutral: rgba(148, 163, 184, 0.12);
 
-  --text-primary: #f1f5f9;
-  --text-secondary: #cbd5e1;
-  --text-muted: #94a3b8;
+  --text-primary: #f5f0e6;
+  --text-secondary: #cbc5b9;
+  --text-muted: #8b8d98;
 
-  --accent: #35d0b3;
-  --accent-bright: #5eead4;
-  --accent-soft: rgba(53, 208, 179, 0.14);
-  --accent-border: rgba(53, 208, 179, 0.36);
+  --gold: #c89b3c;
+  --gold-bright: #e6c678;
+  --gold-pale: #f3e4bc;
+  --gold-soft: rgba(200, 155, 60, 0.14);
+  --gold-border: rgba(200, 155, 60, 0.36);
 
-  --team-blue: #4f8cff;
-  --team-red: #f06575;
+  /* 兼容旧变量别名 */
+  --accent: var(--gold);
+  --accent-bright: var(--gold-bright);
+  --accent-soft: var(--gold-soft);
+  --accent-border: var(--gold-border);
+
+  --team-blue: #3b82f6;
+  --team-blue-soft: rgba(59, 130, 246, 0.14);
+  --team-red: #ef4444;
+  --team-red-soft: rgba(239, 68, 68, 0.14);
 }
 
 * {
@@ -68,9 +78,9 @@ textarea {
 }
 
 button {
-  border-radius: 9px;
-  transition: background-color 160ms ease, border-color 160ms ease,
-    color 160ms ease, transform 140ms ease, box-shadow 160ms ease;
+  border-radius: 8px;
+  transition: background-color 150ms ease, border-color 150ms ease,
+    color 150ms ease, transform 130ms ease, box-shadow 150ms ease;
 }
 
 button:active:enabled {
@@ -81,23 +91,23 @@ input[type='text'],
 input[type='password'],
 select,
 textarea {
-  border-radius: 9px;
+  border-radius: 8px;
 }
 
 ::selection {
-  background-color: rgba(53, 208, 179, 0.28);
+  background-color: rgba(200, 155, 60, 0.32);
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid rgba(53, 208, 179, 0.65);
+  outline: 2px solid rgba(230, 198, 120, 0.72);
   outline-offset: 2px;
   border-radius: 6px;
 }
 
 ::-webkit-scrollbar {
-  width: 9px;
-  height: 9px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
@@ -105,61 +115,87 @@ textarea {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(148, 163, 184, 0.2);
+  background: rgba(200, 155, 60, 0.22);
   border: 2px solid transparent;
   background-clip: content-box;
   border-radius: 999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(148, 163, 184, 0.34);
+  background: rgba(200, 155, 60, 0.4);
   background-clip: content-box;
 }
 
 @layer components {
-  /* 主面板：实色分层 + 细边框 + 顶部微高光 */
+  /* 赛事级主面板：深曜石渐变 + 1px 暗金发丝线 + 顶部微金高光 */
   .glass {
-    background: linear-gradient(180deg, #141c2a 0%, var(--surface-panel) 100%);
+    background: linear-gradient(180deg, #101522 0%, var(--surface-panel) 100%);
     border: 1px solid var(--border-subtle);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.045),
-      0 18px 40px -28px rgba(0, 0, 0, 0.85);
-    border-radius: 16px;
+      inset 0 1px 0 rgba(230, 198, 120, 0.08),
+      0 22px 48px -32px rgba(0, 0, 0, 0.95);
+    border-radius: 12px;
   }
 
-  /* 弹窗与悬浮摘要条：细腻毛玻璃 + 清晰描边 */
+  /* 弹窗与悬浮摘要：厚重黑金磨砂玻璃 */
   .glass-strong {
     background: linear-gradient(
       180deg,
-      rgba(22, 31, 46, 0.94) 0%,
-      rgba(15, 22, 34, 0.96) 100%
+      rgba(17, 22, 35, 0.96) 0%,
+      rgba(10, 13, 21, 0.98) 100%
     );
-    -webkit-backdrop-filter: blur(20px) saturate(135%);
-    backdrop-filter: blur(20px) saturate(135%);
+    -webkit-backdrop-filter: blur(20px) saturate(130%);
+    backdrop-filter: blur(20px) saturate(130%);
     border: 1px solid var(--border-default);
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.08),
-      0 32px 64px -28px rgba(0, 0, 0, 0.9);
+      inset 0 1px 0 rgba(230, 198, 120, 0.14),
+      0 32px 68px -28px rgba(0, 0, 0, 0.95);
   }
 
-  /* 凹陷容器（输入框、分段控件、列表底槽） */
+  /* 凹槽容器（输入框、分段控件、中轴槽位） */
   .glass-inset {
     background-color: var(--surface-inset);
-    border: 1px solid var(--border-subtle);
-    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.4);
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.55);
   }
 
-  /* 次级统计/历史区块面板 */
+  /* 次级数据中心面板 */
   .section-panel {
-    background: linear-gradient(180deg, #131b29 0%, #101723 100%);
+    background: linear-gradient(180deg, #0f1420 0%, #0b0f18 100%);
     border: 1px solid var(--border-subtle);
-    border-radius: 16px;
+    border-radius: 12px;
     box-shadow:
-      inset 0 1px 0 rgba(255, 255, 255, 0.04),
-      0 16px 36px -28px rgba(0, 0, 0, 0.85);
+      inset 0 1px 0 rgba(230, 198, 120, 0.07),
+      0 20px 44px -30px rgba(0, 0, 0, 0.92);
   }
 
-  /* 标题排版：统一无衬线字体族与清晰字重 */
+  /* 哑光金属拉丝鎏金主 CTA 按钮 */
+  .btn-gold {
+    background: linear-gradient(180deg, #e5c069 0%, #c69638 56%, #a37723 100%);
+    color: #0e0a03;
+    border: 1px solid rgba(246, 224, 165, 0.55);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 248, 224, 0.45),
+      0 14px 32px -14px rgba(200, 155, 60, 0.72);
+    font-weight: 700;
+  }
+
+  .btn-gold:hover:enabled {
+    background: linear-gradient(180deg, #efd081 0%, #d3a344 56%, #b28228 100%);
+    box-shadow:
+      inset 0 1px 0 rgba(255, 250, 232, 0.6),
+      0 16px 36px -12px rgba(230, 198, 120, 0.85);
+  }
+
+  .btn-gold:disabled {
+    background: #141925;
+    color: #6b7280;
+    border: 1px solid rgba(148, 163, 184, 0.14);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+
+  /* 标题排版 */
   .font-display {
     font-family: system-ui, -apple-system, 'Segoe UI', 'PingFang SC',
       'HarmonyOS Sans SC', 'Microsoft YaHei', sans-serif;
@@ -167,7 +203,7 @@ textarea {
     letter-spacing: -0.02em;
   }
 
-  /* 数字对齐：Space Grotesk + 等宽数字 */
+  /* 等宽数字 */
   .tnum {
     font-family: 'Space Grotesk', system-ui, -apple-system, 'Segoe UI',
       'PingFang SC', 'Microsoft YaHei', sans-serif;
@@ -175,14 +211,24 @@ textarea {
     font-feature-settings: 'tnum' 1;
   }
 
-  /* 兼容 /stats 与 StatsPanel 的语义类（单一定义，与主站视觉统一） */
+  /* 赛事级英文字标 */
+  .esports-kicker {
+    font-family: 'Space Grotesk', Consolas, monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--gold-bright);
+  }
+
+  /* 兼容 /stats 与 StatsPanel 的海克斯语义类（与主站黑金完全融合） */
   .hex-panel,
   .hex-card {
     background: var(--surface-card);
     border: 1px solid var(--border-subtle);
-    border-radius: 12px;
+    border-radius: 10px;
     color: var(--text-primary);
-    box-shadow: 0 14px 30px -26px rgba(0, 0, 0, 0.9);
+    box-shadow: 0 16px 34px -26px rgba(0, 0, 0, 0.95);
   }
 
   .hex-card {
@@ -199,7 +245,7 @@ textarea {
       'Microsoft YaHei', sans-serif;
     font-weight: 650;
     letter-spacing: -0.02em;
-    color: var(--text-primary);
+    color: var(--gold-pale);
   }
 
   .hex-tech {
@@ -210,14 +256,14 @@ textarea {
 
   .hex-label {
     font-size: 11px;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: var(--text-muted);
   }
 
   .hex-divider {
     height: 1px;
-    background: var(--border-subtle);
+    background: linear-gradient(90deg, transparent, var(--border-default), transparent);
   }
 
   .hex-tab {
@@ -225,21 +271,21 @@ textarea {
     font-size: 12px;
     color: var(--text-muted);
     border: 1px solid transparent;
-    border-radius: 8px;
+    border-radius: 7px;
     transition: color 150ms ease, border-color 150ms ease,
       background-color 150ms ease;
   }
 
   .hex-tab-active {
-    color: #d9fff5;
-    background: var(--accent-soft);
-    border-color: var(--accent-border);
+    color: var(--gold-pale);
+    background: var(--gold-soft);
+    border-color: var(--gold-border);
   }
 
   .hex-bar {
     height: 4px;
     border-radius: 999px;
-    background: rgba(148, 163, 184, 0.16);
+    background: rgba(200, 155, 60, 0.14);
     overflow: hidden;
   }
 
@@ -247,7 +293,7 @@ textarea {
     display: block;
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, var(--accent), var(--accent-bright));
+    background: linear-gradient(90deg, var(--gold), var(--gold-bright));
   }
 
   .hex-pos {
@@ -260,52 +306,52 @@ textarea {
   }
 
   .hex-pos-top {
-    background: rgba(217, 134, 78, 0.18);
-    color: #e9a372;
-    border: 1px solid rgba(217, 134, 78, 0.3);
+    background: rgba(229, 154, 106, 0.16);
+    color: #e59a6a;
+    border: 1px solid rgba(229, 154, 106, 0.3);
   }
 
   .hex-pos-jungle {
-    background: rgba(53, 208, 179, 0.16);
+    background: rgba(79, 209, 197, 0.15);
     color: #5eead4;
-    border: 1px solid rgba(53, 208, 179, 0.28);
+    border: 1px solid rgba(79, 209, 197, 0.3);
   }
 
   .hex-pos-mid {
-    background: rgba(167, 139, 250, 0.16);
+    background: rgba(183, 156, 247, 0.16);
     color: #c4b5fd;
-    border: 1px solid rgba(167, 139, 250, 0.28);
+    border: 1px solid rgba(183, 156, 247, 0.3);
   }
 
   .hex-pos-bottom {
-    background: rgba(244, 114, 128, 0.16);
+    background: rgba(242, 156, 176, 0.16);
     color: #fda4af;
-    border: 1px solid rgba(244, 114, 128, 0.28);
+    border: 1px solid rgba(242, 156, 176, 0.3);
   }
 
   .hex-pos-support {
-    background: rgba(96, 165, 250, 0.16);
+    background: rgba(124, 196, 250, 0.16);
     color: #93c5fd;
-    border: 1px solid rgba(96, 165, 250, 0.28);
+    border: 1px solid rgba(124, 196, 250, 0.3);
   }
 
   .hex-side-blue {
-    background: linear-gradient(90deg, rgba(79, 140, 255, 0.12), rgba(79, 140, 255, 0.01));
-    border-left: 2px solid rgba(79, 140, 255, 0.65);
+    background: linear-gradient(90deg, rgba(59, 130, 246, 0.12), rgba(59, 130, 246, 0.01));
+    border-left: 2px solid rgba(59, 130, 246, 0.7);
   }
 
   .hex-side-red {
-    background: linear-gradient(90deg, rgba(240, 101, 117, 0.12), rgba(240, 101, 117, 0.01));
-    border-left: 2px solid rgba(240, 101, 117, 0.65);
+    background: linear-gradient(90deg, rgba(239, 68, 68, 0.12), rgba(239, 68, 68, 0.01));
+    border-left: 2px solid rgba(239, 68, 68, 0.7);
   }
 
   .hex-row {
-    border-bottom: 1px solid var(--border-subtle);
+    border-bottom: 1px solid rgba(148, 163, 184, 0.1);
     transition: background-color 120ms ease;
   }
 
   .hex-row:hover {
-    background: rgba(53, 208, 179, 0.05);
+    background: rgba(200, 155, 60, 0.06);
   }
 
   .hex-badge {
@@ -319,18 +365,18 @@ textarea {
   }
 
   .hex-badge-mvp {
-    color: #171204;
-    background: #eab308;
+    color: #140f03;
+    background: #e5c069;
   }
 
   .hex-badge-svp {
-    color: #06201c;
-    background: #35d0b3;
+    color: #061420;
+    background: #60a5fa;
   }
 }
 
 @layer utilities {
-  /* 背景氛围：顶部极淡青蓝光晕 + 渐隐细网格 */
+  /* 赛事舞台氛围背景：顶部极淡鎏金聚光 + 两侧微妙蓝红舞台光 + 渐隐战术网格 */
   .aurora-bg {
     position: fixed;
     inset: 0;
@@ -338,8 +384,9 @@ textarea {
     overflow: hidden;
     pointer-events: none;
     background:
-      radial-gradient(75% 48% at 50% -12%, rgba(53, 208, 179, 0.1), transparent 72%),
-      radial-gradient(45% 36% at 88% 8%, rgba(79, 140, 255, 0.06), transparent 70%);
+      radial-gradient(64% 38% at 50% -10%, rgba(200, 155, 60, 0.13), transparent 72%),
+      radial-gradient(38% 30% at 8% 12%, rgba(59, 130, 246, 0.07), transparent 70%),
+      radial-gradient(38% 30% at 92% 12%, rgba(239, 68, 68, 0.06), transparent 70%);
   }
 
   .aurora-bg::before {
@@ -347,11 +394,11 @@ textarea {
     position: absolute;
     inset: 0;
     background-image:
-      linear-gradient(rgba(148, 163, 184, 0.03) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
-    background-size: 72px 72px;
-    -webkit-mask-image: linear-gradient(to bottom, black, transparent 52%);
-    mask-image: linear-gradient(to bottom, black, transparent 52%);
+      linear-gradient(rgba(200, 155, 60, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(200, 155, 60, 0.035) 1px, transparent 1px);
+    background-size: 64px 64px;
+    -webkit-mask-image: linear-gradient(to bottom, black, transparent 48%);
+    mask-image: linear-gradient(to bottom, black, transparent 48%);
   }
 }
 

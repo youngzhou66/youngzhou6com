@@ -24,8 +24,10 @@ function percent(part: number, total: number): string {
 
 export default function DiceStatsSection({
   refreshKey = 0,
+  embedded = false,
 }: {
   refreshKey?: number;
+  embedded?: boolean;
 }) {
   const [filter, setFilter] = useState<Filter>('settled');
   const [positionStats, setPositionStats] = useState<DicePositionStat[]>([]);
@@ -73,11 +75,11 @@ export default function DiceStatsSection({
     !loading && positionStats.length === 0 && championStats.length === 0;
 
   return (
-    <section className="section-panel mt-6 p-5 sm:p-6">
+    <section className={embedded ? '' : 'section-panel mt-6 p-5 sm:p-6'}>
       <header className="mb-4 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
-            <DiceIcon size={17} className="text-teal-300" />
+          <h2 className="font-display flex items-center gap-2 text-base text-[#f5f0e6]">
+            <DiceIcon size={16} className="text-[#c89b3c]" />
             抽签数据
           </h2>
           <p className="mt-1 text-xs text-slate-400">
@@ -92,7 +94,7 @@ export default function DiceStatsSection({
               onClick={() => setFilter(item)}
               className={`rounded-md px-2.5 py-1 text-xs transition-colors ${
                 filter === item
-                  ? 'bg-teal-400/20 font-medium text-teal-200 ring-1 ring-inset ring-teal-400/35'
+                  ? 'bg-[#c89b3c]/20 font-semibold text-[#f3e4bc] ring-1 ring-inset ring-[#c89b3c]/45'
                   : 'text-slate-400 hover:text-slate-200'
               }`}
             >
@@ -214,7 +216,7 @@ export default function DiceStatsSection({
                         <td className="py-2">
                           <div className="flex items-center gap-2">
                             <span
-                              className="h-1.5 rounded-full bg-teal-400/75"
+                              className="h-1.5 rounded-full bg-gradient-to-r from-[#c89b3c] to-[#e6c678]"
                               style={{
                                 width: `${Math.max(
                                   6,

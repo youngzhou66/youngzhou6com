@@ -48,8 +48,8 @@ export default function ChampionPoolModal({
           >
             <div className="mb-1 flex items-start justify-between gap-4">
               <div>
-                <h3 className="font-display flex items-center gap-2 text-xl text-slate-100">
-                  <LayersIcon size={18} className="text-teal-300" />
+                <h3 className="font-display flex items-center gap-2 text-xl text-[#f5f0e6]">
+                  <LayersIcon size={18} className="text-[#c89b3c]" />
                   当前英雄池
                 </h3>
                 <p className="mt-1 text-xs text-slate-400">
@@ -94,7 +94,7 @@ export default function ChampionPoolModal({
                         <div
                           key={champion.key}
                           title={champion.name}
-                          className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-400/10 bg-[#0b111b]/60 p-2 transition-colors hover:border-teal-400/30 hover:bg-[#161f2e]"
+                          className="flex flex-col items-center gap-1.5 rounded-lg border border-slate-400/10 bg-[#080b12]/70 p-2 transition-colors hover:border-[#c89b3c]/40 hover:bg-[#121826]"
                         >
                           {/* eslint-disable-next-line @next/next/no-img-element */}
                           <img

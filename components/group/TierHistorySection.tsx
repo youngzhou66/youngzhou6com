@@ -36,8 +36,8 @@ export default function TierHistorySection() {
 
   return (
     <div className="mt-6">
-      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
-        <TrendUpIcon size={15} className="text-teal-300" />
+      <h3 className="flex items-center gap-1.5 text-sm font-semibold text-[#f5f0e6]">
+        <TrendUpIcon size={15} className="text-[#c89b3c]" />
         升降级历史
       </h3>
       <p className="mb-3 mt-0.5 text-xs text-slate-400">
@@ -48,7 +48,7 @@ export default function TierHistorySection() {
         {groups.map((group) => (
           <div key={group.date}>
             <div className="mb-2 flex items-center gap-2.5">
-              <span className="tnum rounded-md border border-slate-400/20 bg-[#161f2e] px-2 py-0.5 text-[11px] font-medium text-slate-300">
+              <span className="tnum rounded-md border border-[#c89b3c]/25 bg-[#121826] px-2 py-0.5 text-[11px] font-medium text-[#f3e4bc]">
                 {formatDate(group.date)}
               </span>
               <span className="h-px flex-1 bg-slate-400/10" />

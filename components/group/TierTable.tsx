@@ -10,9 +10,13 @@ const MAX_ELO = Math.max(...Object.values(TIER_INFO).map((item) => item.elo));
 
 interface TierTableProps {
   gameMode?: GameMode;
+  embedded?: boolean;
 }
 
-export default function TierTable({ gameMode = 'rift' }: TierTableProps) {
+export default function TierTable({
+  gameMode = 'rift',
+  embedded = false,
+}: TierTableProps) {
   const isHaidou = gameMode === 'haidou';
   const entries = Object.entries(TIER_INFO) as [
     TierKey,
@@ -23,11 +27,11 @@ export default function TierTable({ gameMode = 'rift' }: TierTableProps) {
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
-      transition={{ delay: 0.2 }}
-      className="section-panel mt-6 p-5 sm:p-6"
+      transition={{ delay: 0.1 }}
+      className={embedded ? '' : 'section-panel mt-6 p-5 sm:p-6'}
     >
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h3 className="font-display text-lg text-slate-100">
+        <h3 className="font-display text-base text-[#f5f0e6]">
           {isHaidou ? '海斗档次对照表' : '档次对照表'}
         </h3>
         <p className="text-xs text-slate-400">
@@ -46,7 +50,7 @@ export default function TierTable({ gameMode = 'rift' }: TierTableProps) {
           return (
             <div
               key={key}
-              className="group relative flex flex-col items-center overflow-hidden rounded-xl border bg-[#141d2b]/90 px-2.5 pb-3 pt-3.5 text-center transition-all duration-200 hover:-translate-y-0.5"
+              className="group relative flex flex-col items-center overflow-hidden rounded-xl border bg-[#121826]/90 px-2.5 pb-3 pt-3.5 text-center transition-all duration-200 hover:-translate-y-0.5"
               style={{ borderColor: style.cardBorder }}
             >
               {/* 顶部柔光晕 */}

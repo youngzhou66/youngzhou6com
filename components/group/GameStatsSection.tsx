@@ -59,9 +59,11 @@ function StreakBadge({ streak }: { streak: number }) {
 export default function GameStatsSection({
   gameMode = 'rift',
   refreshKey = 0,
+  embedded = false,
 }: {
   gameMode?: GameMode;
   refreshKey?: number;
+  embedded?: boolean;
 }) {
   const isHaidou = gameMode === 'haidou';
   const [stats, setStats] = useState<GameStats | null>(null);
@@ -122,9 +124,11 @@ export default function GameStatsSection({
 
   if (!adminApiConfigured) return null;
 
+  const panelClass = embedded ? '' : 'section-panel mt-6 p-5 sm:p-6';
+
   if (loading && !stats) {
     return (
-      <section className="section-panel mt-6 p-5 sm:p-6">
+      <section className={panelClass}>
         <p className="py-6 text-center text-xs text-slate-400">正在读取对局统计…</p>
       </section>
     );
@@ -132,7 +136,7 @@ export default function GameStatsSection({
 
   if (error) {
     return (
-      <section className="section-panel mt-6 p-5 sm:p-6">
+      <section className={panelClass}>
         <p className="py-6 text-center text-xs text-rose-300">{error}</p>
       </section>
     );
@@ -167,14 +171,14 @@ export default function GameStatsSection({
 
   if (!overview || overview.settledSessions === 0) {
     return (
-      <section className="section-panel mt-6 p-5 sm:p-6">
-        <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
-          <ChartIcon size={17} className="text-teal-300" />
+      <section className={panelClass}>
+        <h2 className="font-display flex items-center gap-2 text-base text-[#f5f0e6]">
+          <ChartIcon size={16} className="text-[#c89b3c]" />
           {isHaidou ? '海斗对局统计' : '对局统计'}
         </h2>
         <p className="mt-2 text-xs text-slate-400">
           {isHaidou
-            ? '还没有已结算的海斗对局。管理员登录后，在「海斗分组历史 → 待结算」里给每场记录输赢，这里就会单独统计海斗胜率、搭档与对手。'
+            ? '还没有已结算的海斗对局。管理员登录后，在「海斗历史 → 待结算」里给每场记录输赢，这里就会单独统计海斗胜率、搭档与对手。'
             : '还没有已结算的对局。管理员登录后，在「分组历史 → 待结算」里给每场抽签记录输赢，这里就会出现玩家胜率、位置胜率、队友/对手和英雄胜率。'}
         </p>
       </section>
@@ -182,10 +186,10 @@ export default function GameStatsSection({
   }
 
   return (
-    <section className="section-panel mt-6 p-5 sm:p-6">
+    <section className={panelClass}>
       <header className="mb-4">
-        <h2 className="font-display flex items-center gap-2 text-lg text-slate-100">
-          <ChartIcon size={17} className="text-teal-300" />
+        <h2 className="font-display flex items-center gap-2 text-base text-[#f5f0e6]">
+          <ChartIcon size={16} className="text-[#c89b3c]" />
           {isHaidou ? '海斗对局统计' : '对局统计'}
         </h2>
         <p className="mt-1 text-xs text-slate-400">
@@ -195,24 +199,24 @@ export default function GameStatsSection({
 
       {/* 总览 */}
       <div className="mb-6 grid gap-3 sm:grid-cols-3">
-        <div className="rounded-xl border border-slate-400/10 bg-[#161f2e] p-4">
+        <div className="rounded-xl border border-[#c89b3c]/20 bg-[#121826] p-4">
           <div className="text-xs text-slate-400">已结算对局</div>
-          <div className="tnum mt-1 text-2xl font-bold text-white">
+          <div className="tnum mt-1 text-2xl font-bold text-[#f5f0e6]">
             {overview.settledSessions}
           </div>
         </div>
-        <div className="rounded-xl border border-slate-400/10 bg-[#161f2e] p-4">
+        <div className="rounded-xl border border-[#c89b3c]/20 bg-[#121826] p-4">
           <div className="text-xs text-slate-400">赛前预测命中</div>
-          <div className="tnum mt-1 text-2xl font-bold text-teal-300">
+          <div className="tnum mt-1 text-2xl font-bold text-[#e6c678]">
             {overview.predict.samples > 0 ? pct(overview.predict.hitRate) : '-'}
           </div>
           <div className="mt-0.5 text-[11px] text-slate-400">
             {overview.predict.hits}/{overview.predict.samples} 场（分差为 0 不计）
           </div>
         </div>
-        <div className="rounded-xl border border-slate-400/10 bg-[#161f2e] p-4">
+        <div className="rounded-xl border border-[#c89b3c]/20 bg-[#121826] p-4">
           <div className="text-xs text-slate-400">参战玩家</div>
-          <div className="tnum mt-1 text-2xl font-bold text-white">{players.length}</div>
+          <div className="tnum mt-1 text-2xl font-bold text-[#f5f0e6]">{players.length}</div>
         </div>
       </div>
 
@@ -245,7 +249,7 @@ export default function GameStatsSection({
                       <button
                         onClick={() => cycleSort(key)}
                         className={`inline-flex items-center gap-0.5 transition-colors hover:text-slate-100 ${
-                          active ? 'text-teal-300' : ''
+                          active ? 'text-[#e6c678]' : ''
                         }`}
                         title={`按${label}排序`}
                       >
@@ -361,7 +365,7 @@ export default function GameStatsSection({
               {teammates.slice(0, 8).map((pair) => (
                 <li
                   key={`${pair.a}-${pair.b}`}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-400/10 bg-[#161f2e]/70 px-3 py-1.5 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-400/10 bg-[#121826]/80 px-3 py-1.5 text-xs"
                 >
                   <span className="text-slate-200">
                     {pair.a} + {pair.b}
@@ -389,7 +393,7 @@ export default function GameStatsSection({
               {opponents.slice(0, 8).map((pair) => (
                 <li
                   key={`${pair.a}-${pair.b}`}
-                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-400/10 bg-[#161f2e]/70 px-3 py-1.5 text-xs"
+                  className="flex items-center justify-between gap-2 rounded-lg border border-slate-400/10 bg-[#121826]/80 px-3 py-1.5 text-xs"
                 >
                   <span className="text-slate-200">
                     {pair.a} vs {pair.b}
@@ -410,7 +414,7 @@ export default function GameStatsSection({
       <div className="mb-6">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h3 className="flex items-center gap-1.5 text-sm font-semibold text-slate-100">
-            <SwordsIcon size={14} className="text-teal-300" />
+            <SwordsIcon size={14} className="text-[#c89b3c]" />
             对位胜率
           </h3>
           <div className="glass-inset flex flex-wrap gap-1 rounded-lg p-1">
@@ -420,7 +424,7 @@ export default function GameStatsSection({
                 onClick={() => setMatchupPos(value)}
                 className={`rounded-md px-2 py-0.5 text-[11px] transition-colors ${
                   matchupPos === value
-                    ? 'bg-teal-400/20 font-medium text-teal-200 ring-1 ring-inset ring-teal-400/35'
+                    ? 'bg-[#c89b3c]/20 font-semibold text-[#f3e4bc] ring-1 ring-inset ring-[#c89b3c]/45'
                     : 'text-slate-400 hover:text-slate-200'
                 }`}
               >

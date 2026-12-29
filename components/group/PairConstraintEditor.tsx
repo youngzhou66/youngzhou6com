@@ -52,12 +52,12 @@ export default function PairConstraintEditor({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.2 }}
-      className="glass mb-6 p-4 sm:p-6"
+      className="glass p-4 sm:p-5"
     >
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-center gap-2">
-          <UsersIcon size={16} className="text-teal-300" />
-          <h3 className="font-display text-lg text-slate-100">
+          <UsersIcon size={15} className="text-[#c89b3c]" />
+          <h3 className="font-display text-base text-[#f5f0e6]">
             同队约束（可选）
           </h3>
         </div>
@@ -72,7 +72,7 @@ export default function PairConstraintEditor({
           <select
             value={playerA}
             onChange={(event) => setPlayerA(event.target.value)}
-            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-teal-400/60 focus:outline-none"
+            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-[#c89b3c]/60 focus:outline-none"
           >
             {players.map((player) => (
               <option key={player.name} value={player.name}>
@@ -89,7 +89,7 @@ export default function PairConstraintEditor({
             onChange={(event) =>
               setType(event.target.value as PairConstraintType)
             }
-            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-teal-400/60 focus:outline-none"
+            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-[#c89b3c]/60 focus:outline-none"
           >
             {CONSTRAINT_OPTIONS.map((option) => (
               <option key={option.id} value={option.id}>
@@ -104,7 +104,7 @@ export default function PairConstraintEditor({
           <select
             value={playerB}
             onChange={(event) => setPlayerB(event.target.value)}
-            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-teal-400/60 focus:outline-none"
+            className="glass-inset w-full px-3 py-2 text-sm text-slate-100 focus:border-[#c89b3c]/60 focus:outline-none"
           >
             {players.map((player) => (
               <option key={player.name} value={player.name}>
@@ -117,11 +117,7 @@ export default function PairConstraintEditor({
         <button
           onClick={() => onAddConstraint(playerA, playerB, type)}
           disabled={!canAdd}
-          className={`inline-flex h-[38px] items-center gap-1.5 rounded-lg px-4 text-sm font-semibold transition-all ${
-            canAdd
-              ? 'bg-[#35d0b3] text-[#06211d] hover:bg-[#5eead4]'
-              : 'cursor-not-allowed border border-slate-500/20 bg-slate-800/60 text-slate-400'
-          }`}
+          className="btn-gold inline-flex h-[38px] items-center gap-1.5 rounded-lg px-4 text-xs"
         >
           <PlusIcon size={14} />
           添加约束
@@ -138,7 +134,7 @@ export default function PairConstraintEditor({
             return (
               <div
                 key={constraint.id}
-                className="flex items-center justify-between gap-3 rounded-xl border border-slate-400/15 bg-[#161f2e] px-4 py-2.5"
+                className="flex items-center justify-between gap-3 rounded-xl border border-slate-400/15 bg-[#121826] px-4 py-2.5"
               >
                 <div className="min-w-0">
                   <div className="flex flex-wrap items-center gap-2 text-sm text-slate-200">

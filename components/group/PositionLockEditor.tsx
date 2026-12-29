@@ -28,12 +28,12 @@ export default function PositionLockEditor({
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ delay: 0.15 }}
-      className="glass mb-6 p-4 sm:p-6"
+      className="glass p-4 sm:p-5"
     >
       <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
         <div className="flex items-center gap-2">
-          <LockIcon size={16} className="text-teal-300" />
-          <h3 className="font-display text-lg text-slate-100">
+          <LockIcon size={15} className="text-[#c89b3c]" />
+          <h3 className="font-display text-base text-[#f5f0e6]">
             位置锁定（可选）
           </h3>
         </div>
@@ -42,7 +42,7 @@ export default function PositionLockEditor({
         </p>
       </div>
 
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-3 lg:grid-cols-5">
+      <div className="grid grid-cols-2 gap-2.5 md:grid-cols-3 lg:grid-cols-5">
         {players.map((player) => {
           const locked = lockedPositions[player.name] || [];
 
@@ -51,21 +51,21 @@ export default function PositionLockEditor({
               key={player.name}
               className={`rounded-xl border p-3 transition-colors ${
                 locked.length > 0
-                  ? 'border-teal-400/40 bg-teal-400/[0.05]'
-                  : 'border-slate-400/15 bg-[#161f2e]'
+                  ? 'border-[#c89b3c]/45 bg-[#c89b3c]/[0.06]'
+                  : 'border-slate-400/15 bg-[#121826]'
               }`}
             >
               <div className="mb-2.5 flex items-center justify-between gap-1.5">
                 <span
                   className={`truncate text-sm font-semibold ${
-                    locked.length > 0 ? 'text-teal-200' : 'text-slate-100'
+                    locked.length > 0 ? 'text-[#f3e4bc]' : 'text-[#f5f0e6]'
                   }`}
                   title={player.name}
                 >
                   {player.name}
                 </span>
                 {locked.length > 0 && (
-                  <span className="tnum shrink-0 rounded-full border border-teal-400/35 bg-teal-400/15 px-1.5 py-0.5 text-[10px] font-medium text-teal-200">
+                  <span className="tnum shrink-0 rounded-full border border-[#c89b3c]/40 bg-[#c89b3c]/15 px-1.5 py-0.5 text-[10px] font-medium text-[#f3e4bc]">
                     锁 {locked.length}
                   </span>
                 )}

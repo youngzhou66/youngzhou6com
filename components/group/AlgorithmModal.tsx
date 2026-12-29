@@ -32,7 +32,7 @@ export default function AlgorithmModal({
           >
             <div className="mb-4 flex items-center justify-between border-b border-slate-400/15 pb-3">
               <h3 className="font-display flex items-center gap-2 text-xl text-slate-100">
-                <BookIcon size={18} className="text-teal-300" />
+                <BookIcon size={18} className="text-[#e6c678]" />
                 算法原理
               </h3>
               <button
@@ -45,7 +45,7 @@ export default function AlgorithmModal({
             </div>
             <div className="space-y-4 text-sm leading-relaxed text-slate-300">
               <div>
-                <div className="mb-1 font-semibold text-teal-300">目标</div>
+                <div className="mb-1 font-semibold text-[#e6c678]">目标</div>
                 <p className="text-slate-300">
                   把 10 人分成两队，每队 5 人，让两队按位置加权后的 ELO
                   总分尽量接近；
@@ -54,7 +54,7 @@ export default function AlgorithmModal({
               </div>
 
               <div>
-                <div className="mb-1 font-semibold text-teal-300">
+                <div className="mb-1 font-semibold text-[#e6c678]">
                   ELO 位置权重
                 </div>
                 <p className="text-slate-400">
@@ -71,7 +71,7 @@ export default function AlgorithmModal({
                 </p>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">步骤</div>
+                <div className="mb-1 font-semibold text-[#e6c678]">步骤</div>
                 <ol className="list-inside list-decimal space-y-1 text-slate-400">
                   <li>随机把 10 人匹配到 10 个位置名额（每个位置恰好 2 人）</li>
                   <li>每个位置的两人分别进入蓝方和红方</li>
@@ -82,7 +82,7 @@ export default function AlgorithmModal({
                 </ol>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">举例</div>
+                <div className="mb-1 font-semibold text-[#e6c678]">举例</div>
                 <p className="text-slate-400">
                   羊羊可打：上单 顶级(160) / 打野 夯(190) / 中单 夯(190) /
                   AD 人上人(130) / 辅助 人上人(130)
@@ -94,7 +94,7 @@ export default function AlgorithmModal({
                 </p>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">实测结论</div>
+                <div className="mb-1 font-semibold text-[#e6c678]">实测结论</div>
                 <p className="text-slate-400">
                   5 个位置各 2 人、共 32 种蓝红切分，让“总分差”变成了一个
                   <span className="text-slate-100">很容易精确凑到 0</span> 的子集和问题：
@@ -110,7 +110,7 @@ export default function AlgorithmModal({
                 </p>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">两种模式</div>
+                <div className="mb-1 font-semibold text-[#e6c678]">两种模式</div>
                 <p className="text-slate-400">
                   <span className="text-slate-100">智能平衡</span>
                   ：随机生成 300 套位置分配，
@@ -121,7 +121,7 @@ export default function AlgorithmModal({
                 </p>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">
+                <div className="mb-1 font-semibold text-[#e6c678]">
                   英雄抽取
                 </div>
                 <p className="text-slate-400">
@@ -148,13 +148,13 @@ export default function AlgorithmModal({
                 </p>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">位置锁定</div>
+                <div className="mb-1 font-semibold text-[#e6c678]">位置锁定</div>
                 <p className="text-slate-400">
                   锁定位置后，系统只从锁定的位置中分配，确保位置不跑偏。
                 </p>
               </div>
               <div>
-                <div className="mb-1 font-semibold text-teal-300">
+                <div className="mb-1 font-semibold text-[#e6c678]">
                   为什么要打乱？
                 </div>
                 <p className="text-slate-400">

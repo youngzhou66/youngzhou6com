@@ -30,11 +30,11 @@ export default function AnnouncementModal({
             className="glass-strong rounded-2xl p-6 max-w-xl w-full max-h-[85vh] overflow-y-auto"
             onClick={(event) => event.stopPropagation()}
           >
-            <div className="mb-4 flex items-start justify-between gap-4 border-b border-slate-400/15 pb-3">
+            <div className="mb-4 flex items-start justify-between gap-4 border-b border-[#c89b3c]/20 pb-3">
               <div>
-                <h3 className="font-display text-xl text-slate-100">版本公告</h3>
+                <h3 className="font-display text-xl text-[#f5f0e6]">版本公告</h3>
                 <p className="mt-1 text-xs text-slate-400">
-                  当前版本 v2.5.0 · 2026-12-23
+                  当前版本 v2.6.0 · 2026-12-29
                 </p>
               </div>
               <button
@@ -47,13 +47,52 @@ export default function AnnouncementModal({
             </div>
 
             <div className="space-y-3">
-              <div className="rounded-xl border border-teal-400/35 bg-teal-400/[0.06] p-4">
+              <div className="rounded-xl border border-[#c89b3c]/45 bg-[#c89b3c]/[0.08] p-4">
                 <div className="flex items-center justify-between gap-2">
-                  <span className="text-sm font-bold text-teal-200">
-                    v2.5.0 · 2026-12-23
+                  <span className="text-sm font-bold text-[#f3e4bc]">
+                    v2.6.0 · 2026-12-29
                   </span>
-                  <span className="rounded-full border border-teal-400/35 bg-teal-400/15 px-2 py-0.5 text-[10px] font-medium text-teal-200">
-                    新模式喵
+                  <span className="rounded-full border border-[#c89b3c]/45 bg-[#c89b3c]/20 px-2 py-0.5 text-[10px] font-semibold text-[#f3e4bc]">
+                    大改版喵
+                  </span>
+                </div>
+
+                <p className="mt-2 text-xs text-slate-200">
+                  叮咚～这回不只是换皮肤啦！整个小站直接按 LCK 赛事黑金标准脱胎换骨，开黑仪式感拉满喵！
+                </p>
+
+                <div className="mt-3 text-xs font-semibold text-[#e6c678]">
+                  视觉与骨相全面重塑
+                </div>
+                <ul className="mt-1.5 list-inside list-disc space-y-1 text-sm text-slate-300">
+                  <li>
+                    <span className="text-white">LCK / Riot 赛事黑金风</span>
+                    ：全面切换曜石黑底 + 哑光海克斯鎏金主调 + 1px 暗金发丝线，砍掉占屏旧横幅，顶栏吸顶更利落
+                  </li>
+                  <li>
+                    <span className="text-white">双栏开黑大厅工作台</span>
+                    ：左边选人名册（直接展示每位大佬的招牌最高位置与段位徽章），右边吸顶停靠「10 人实时入场槽位 + 规则设置 + 鎏金开战按钮」，选谁就啪地进坑位
+                  </li>
+                  <li>
+                    <span className="text-white">赛事级对称对位转播板</span>
+                    ：告别两张各摆各的列表！蓝方左、红方右、中轴五路标出单路分差，英雄头像更大更清楚，还新增
+                    <span className="text-[#f3e4bc]">「一键复制文字发群」</span>
+                  </li>
+                  <li>
+                    <span className="text-white">底部数据中心 Tabs</span>
+                    ：把分组历史、对局统计、抽签数据、档次对照表统一收进标签面板，告别几千像素超长滚动；海斗页同步焕新
+                  </li>
+                  <li>
+                    <span className="text-white">英雄数据刷新</span>
+                    ：同步至 OP.GG 最新快照（Patch 16.24 · 上单 63 / 打野 62 / 中单 54 / AD 41 / 辅助 46）
+                  </li>
+                </ul>
+              </div>
+
+              <div className="rounded-xl border border-slate-400/20 bg-white/[0.02] p-4">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-sm font-bold text-slate-200">
+                    v2.5.0 · 2026-12-23
                   </span>
                 </div>
 
